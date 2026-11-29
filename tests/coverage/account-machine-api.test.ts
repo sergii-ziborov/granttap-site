@@ -69,7 +69,7 @@ describe("account machine HTTP boundary", () => {
     expect(created?.status).toBe(201);
     const machine = await created?.json() as { id: string; machineToken: string };
     expect(await (await call("machine/identity", "GET", undefined, machine.machineToken))?.json())
-      .toEqual({ accountId: "owner", machineId: machine.id });
+      .toEqual({ accountId: "owner", machineId: machine.id, automatic: false });
     expect((await call("machine/self", "PATCH", { name: "Serhii’s MacBook Pro" },
       machine.machineToken))?.status).toBe(200);
     expect(await (await call("machines"))?.json()).toMatchObject({
@@ -92,7 +92,8 @@ describe("account machine HTTP boundary", () => {
     const request = await opened?.json() as { id: string };
     expect((await call(`requests/${request.id}`))?.status).toBe(202);
     const pending = await call("machine/requests", "GET", undefined, machine.machineToken);
-    expect(await pending?.json()).toMatchObject({ requests: [{ id: request.id, phonePublicKey }] });
+    expect(await pending?.json()).toMatchObject({ accountId: "owner", automatic: false,
+      requests: [{ id: request.id, phonePublicKey }] });
     expect((await call(`machine/requests/${request.id}/offer`, "POST", {}, machine.machineToken))?.status).toBe(400);
     expect((await call(`machine/requests/${request.id}/offer`, "POST", { encryptedOffer: "sealed" }, machine.machineToken))?.status).toBe(200);
     expect((await call(`machine/requests/${request.id}/offer`, "POST", { encryptedOffer: "again" }, machine.machineToken))?.status).toBe(404);

@@ -53,3 +53,13 @@ test("a failed removal of older sign-ins says so", async () => {
   await userEvent.click(screen.getByRole("button", { name: "Удалить 1 прежний вход" }));
   expect((await screen.findByRole("alert")).textContent).toMatch(/Не удалось изменить устройства/);
 });
+
+test("a phone that joined by scanning a computer's QR names how it signed in", () => {
+  const joined = session("3b0e6a59-2c55-4d55-9a8f-2d2f8b8c1c13", { kind: "app", name: "GrantTap app", signIn: "pairing",
+    delegated: true });
+  render(<AccountDevices locale="en" devices={[here, joined]} onChanged={() => {}} onSignedOut={() => {}} />);
+  expect(screen.getByText(/GrantTap app · joined by scanning a computer's QR/)).toBeTruthy();
+  cleanup();
+  render(<AccountDevices locale="ru" devices={[here, joined]} onChanged={() => {}} onSignedOut={() => {}} />);
+  expect(screen.getByText(/вход по QR-коду компьютера/)).toBeTruthy();
+});

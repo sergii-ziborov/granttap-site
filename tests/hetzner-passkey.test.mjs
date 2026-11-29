@@ -6,6 +6,7 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { encodeCBOR } from "@levischuck/tiny-cbor";
 
 const credentialId = randomBytes(32);
@@ -43,8 +44,8 @@ function registration(challenge) {
     clientExtensionResults: {} };
 }
 
-function assertion(challenge) {
-  const authData = authenticatorData(1, 0x05);
+function assertion(challenge, counter = 1) {
+  const authData = authenticatorData(counter, 0x05);
   const client = clientData("webauthn.get", challenge);
   const signer = createSign("SHA256");
   signer.update(Buffer.concat([authData,
@@ -68,13 +69,19 @@ test("live Hetzner connect service exposes account ceremonies but cannot forge p
   const port = await freePort();
   const origin = `http://127.0.0.1:${port}`;
   const child = spawn(process.execPath, ["--import", "tsx", "hetzner/server.mjs"], {
-    cwd: new URL("../", import.meta.url).pathname,
+    cwd: fileURLToPath(new URL("../", import.meta.url)),
     env: { ...process.env, PORT: String(port), HOST: "127.0.0.1",
       GRANTTAP_ACCOUNT_DB: join(directory, "accounts.sqlite"),
       GRANTTAP_CONNECT_STORE: join(directory, "connect.json") },
     stdio: "ignore",
   });
-  t.after(async () => { child.kill(); await rm(directory, { recursive: true, force: true }); });
+  t.after(async () => {
+    // Windows keeps the database locked until the server has exited.
+    const exited = child.exitCode === null ? new Promise(resolve => child.once("exit", resolve)) : null;
+    child.kill();
+    await exited;
+    await rm(directory, { recursive: true, force: true });
+  });
   for (let attempt = 0; attempt < 200; attempt++) {
     if (child.exitCode !== null) throw new Error("Hetzner server exited before startup");
     try { if ((await fetch(`${origin}/healthz`)).ok) break; } catch { /* starting */ }
@@ -152,4 +159,63 @@ test("live Hetzner connect service exposes account ceremonies but cannot forge p
   assert.equal((await fetch(`${origin}/api/account/machine/requests`, {
     headers: { authorization: `Bearer ${privateRow.machineToken}` },
   })).status, 200);
+
+  // A computer in its own automatic account: the page offers a first credential, and the passkey above
+  // merges that account into its own, keeping the computer's machine and token.
+  const { accountId } = await account.json();
+  const nativePost = async (path, body) => fetch(`${origin}/api/account/${path}`, {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const identity = async token => (await fetch(`${origin}/api/account/machine/identity`, {
+    headers: { authorization: `Bearer ${token}` } })).json();
+  // The computer proves the machine ID it names with its machine token; without it the page offers nothing.
+  const automaticRequest = async (requestUrl, name, proof = true) => {
+    const pc = await (await nativePost("machines/automatic", { name })).json();
+    assert.equal((await fetch(requestUrl, { method: "PUT", headers: { "content-type": "application/json",
+      authorization: `Bearer ${requestSecret}`, ...proof ? { "x-granttap-machine": pc.machineToken } : {} },
+      body: JSON.stringify({ clientName: "Codex", computerName: name, passkeyCapable: true, purpose: "account-link",
+        machineId: pc.machineId, machineVerified: true }) })).status, 200);
+    return pc;
+  };
+  const spoofId = "e5555555-5555-4555-8555-555555555555";
+  const victim = await automaticRequest(`${origin}/api/connect/requests/${spoofId}`, "Victim PC", false);
+  assert.equal((await (await fetch(`${origin}/api/connect/requests/${spoofId}`)).json()).accountAutomatic, false);
+  assert.equal((await jsonPost(`/api/connect/requests/${spoofId}/add-password`, {
+    login: "spoof.fixture", password: "A fixture passphrase for testing 2026" })).status, 409);
+  const spoofLogin = await (await jsonPost("/api/account/authentication/options", {})).json();
+  assert.equal((await jsonPost(`/api/connect/requests/${spoofId}/passkey`, {
+    ceremonyId: spoofLogin.ceremonyId, response: assertion(spoofLogin.options.challenge, 2) })).status, 409);
+  assert.deepEqual(await identity(victim.machineToken), { accountId: victim.accountId, machineId: victim.machineId,
+    automatic: true });
+  const mergeId = "c3333333-3333-4333-8333-333333333333";
+  const pc = await automaticRequest(`${origin}/api/connect/requests/${mergeId}`, "Unsigned PC");
+  const offered = await (await fetch(`${origin}/api/connect/requests/${mergeId}`)).json();
+  assert.equal(offered.accountAutomatic, true);
+  assert.equal(offered.machineId, undefined);
+  const again = await (await jsonPost("/api/account/authentication/options", {})).json();
+  const merged = await jsonPost(`/api/connect/requests/${mergeId}/passkey`, {
+    ceremonyId: again.ceremonyId, response: assertion(again.options.challenge, 3),
+  });
+  assert.deepEqual(await merged.json(), { ok: true, decision: "passkey", outcome: "merged" });
+  const mergedRow = await (await fetch(`${origin}/api/connect/requests/${mergeId}`, {
+    headers: { authorization: `Bearer ${requestSecret}` } })).json();
+  assert.equal(mergedRow.accountId, accountId);
+  assert.equal(mergedRow.machineId, pc.machineId);
+  assert.equal(mergedRow.machineToken, undefined);
+  assert.equal(mergedRow.accountAutomatic, false);
+  assert.deepEqual(await identity(pc.machineToken), { accountId, machineId: pc.machineId, automatic: false });
+
+  // Or the page sets the automatic account's first login and password; the computer stays in it.
+  const addId = "d4444444-4444-4444-8444-444444444444";
+  const own = await automaticRequest(`${origin}/api/connect/requests/${addId}`, "Second PC");
+  const added = await jsonPost(`/api/connect/requests/${addId}/add-password`, {
+    login: "second.fixture", password: "A fixture passphrase for testing 2026" });
+  assert.equal(added.status, 200);
+  assert.match(added.headers.get("set-cookie") ?? "", /HttpOnly/);
+  assert.equal((await added.json()).outcome, "added");
+  assert.equal((await (await fetch(`${origin}/api/connect/requests/${addId}`, {
+    headers: { authorization: `Bearer ${requestSecret}` } })).json()).accountId, own.accountId);
+  assert.deepEqual(await identity(own.machineToken), { accountId: own.accountId, machineId: own.machineId,
+    automatic: false });
+  assert.equal((await jsonPost(`/api/connect/requests/${addId}/password`, {
+    login: "second.fixture", password: "A fixture passphrase for testing 2026" })).status, 409);
 });

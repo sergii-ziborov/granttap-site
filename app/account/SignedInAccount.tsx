@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
-import { accountApi, loadSignedIn, shortDate, type Device, type Summary, type WebKeyStatus } from "./client";
+import { accountApi, canDeleteAccount, loadSignedIn, shortDate, type Device, type Summary, type WebKeyStatus } from "./client";
 import { ComputerPublishing } from "./ComputerPublishing";
 import { ConfirmAction } from "./ConfirmAction";
 import { accountCopy } from "./copy";
@@ -49,6 +49,7 @@ export function SignedInAccount({ locale, accountId, notice, onSignedOut }: { lo
   const { summary, devices, key } = data;
   const computers = devices.filter(device => device.type === "computer");
   const method = summary.session.signIn ? t.sessionMethods[summary.session.signIn] : null;
+  const canDelete = canDeleteAccount(summary.session);
   return <>
     <header className="account-head">
       <h1>{t.title}</h1>
@@ -95,8 +96,8 @@ export function SignedInAccount({ locale, accountId, notice, onSignedOut }: { lo
         </Section>
         <Section id="danger" title={t.nav.danger}>
           <div className="account-danger-row"><div><h3>{t.deleteTitle}</h3><p className="account-note">
-            {summary.session.signIn === "qr" ? t.deleteDelegated : t.deleteLead}</p></div>
-            {summary.session.signIn !== "qr" && <ConfirmAction label={t.deleteTitle} question={t.deleteConfirm}
+            {!canDelete ? summary.session.signIn === "qr" ? t.deleteDelegated : t.deleteLimited : t.deleteLead}</p></div>
+            {canDelete && <ConfirmAction label={t.deleteTitle} question={t.deleteConfirm}
               confirmLabel={t.deleteTitle} cancelLabel={t.cancel} danger onConfirm={remove} />}</div>
         </Section>
       </div>

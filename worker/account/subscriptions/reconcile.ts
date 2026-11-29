@@ -20,7 +20,8 @@ export async function reconcileSubscription(ledger: ManagedSubscriptions, receip
     const records = (await receipts.refresh!(original)).filter(isManagedSubscription);
     if (!records.length) throw new Error("Apple returned no verified subscription status.");
     for (const receipt of records) {
-      if (receipt.appAccountToken?.toLowerCase() !== accountId.toLowerCase()) {
+      // A purchase made in an automatic account keeps that account's UUID after the account is merged here.
+      if (!await ledger.belongsTo(accountId, receipt)) {
         throw new Error("Apple subscription account scope mismatch.");
       }
       await ledger.acceptVerified(accountId, receipt);

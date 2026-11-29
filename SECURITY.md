@@ -27,5 +27,26 @@ Browser sign-in by phone QR is in scope too: report a way to approve, redeem
 or replay a request without the phone owner's explicit approval, or to read
 the sealed key without the browser's ephemeral key.
 
+Account creation and hand-offs are in scope as well. Report a way to:
+
+- create automatic accounts past the rate limits or from a browser
+  (`/api/account/machines/automatic`);
+- redeem a computer's pairing grant twice, after it expired, or without the
+  sealed QR payload (`/api/account/machine/pairing-grants`,
+  `/api/account/pairing-grants/redeem`);
+- merge or move an account that has a passkey or login, merge a phone's
+  automatic account without its confirmation, or receive another person's
+  computers or purchases by scanning one computer's QR;
+- get more than read access from a session that never presented the account's
+  credential (a phone that joined by a computer's QR, or a session an automatic
+  account carried into an account with a credential): reaching another
+  computer, signing devices out, deleting the account or reading the web key;
+- turn a machine token into a full account session, or sign a computer in with
+  `/api/account/machine/sign-in` without a full session of the target account;
+- merge, move or add a credential to an account through
+  `/api/connect/requests/:id/*` (`password`, `add-passkey-options`,
+  `add-passkey`, `add-password`, `passkey`) without the computer's own
+  one-use page and machine token.
+
 Product vulnerabilities in the MCP bridge or relay should be reported
 to the matching repository's private advisory form.

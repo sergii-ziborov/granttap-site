@@ -1,4 +1,4 @@
-import type { AccountAuth } from "../auth";
+import { isLimitedSession, type AccountAuth } from "../auth";
 import type { AccountMachines } from "../machines";
 import { json, sessionToken } from "../http";
 import { ManagedSubscriptions } from ".";
@@ -11,8 +11,13 @@ export async function routeManagedComputers(request: Request, ledger: ManagedSub
   const url = new URL(request.url), base = "/api/account/subscriptions/computers";
   const leaf = new RegExp(`^${base}/([0-9a-f-]{36})$`).exec(url.pathname);
   if (url.pathname !== base && !leaf) return null;
-  const account = await auth.accountForToken(sessionToken(request));
-  if (!account) return json(401, { error: "Sign in required." });
+  const session = await auth.sessionInfo(sessionToken(request));
+  if (!session) return json(401, { error: "Sign in required." });
+  const account = session.accountId;
+  if (leaf && isLimitedSession(session)) {
+    return json(403, { code: "full_session_required",
+      error: "Sign in with your passkey or password to turn this account's computers on or off." });
+  }
   if (!leaf) {
     if (request.method !== "GET") return json(405, { error: "Method not allowed." });
     const page = await machines.listPage(account, url.searchParams.get("cursor") ?? undefined, 90);

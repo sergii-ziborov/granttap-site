@@ -4,7 +4,7 @@ import type {D1Database} from '@cloudflare/workers-types';
 import {SqliteD1} from '../../../../tests/coverage/account-sqlite';
 import {handleAccountApi} from '../../api';
 import {hashPassword,normalizeLogin,validPassword,verifyPassword} from '../passwords';
-import {reservePasswordAttempt} from '../rate-limit';
+import {addressKeys,reserveAttempts,reservePasswordAttempt} from '../rate-limit';
 import {AccountPasswords} from '../store';
 const password='A fixture passphrase for testing 2026';
 function database(){const db=new SqliteD1();return {db,wire:db as unknown as D1Database};}
@@ -48,10 +48,23 @@ test('attempt reservations are persistent, expire, and enforce both login and pr
  expect(denied!.status).toBe(429);expect(denied!.headers.get('retry-after')).toBe('900');
 });
 
+test('addresses are counted by host and network, an IPv6 host being its /64 in any spelling',()=>{
+ expect(addressKeys('203.0.113.7')).toEqual({host:'203.0.113.7',network:'203.0.113.0/24'});
+ expect(addressKeys('::ffff:203.0.113.7')).toEqual({host:'203.0.113.7',network:'203.0.113.0/24'});
+ for(const spelling of ['2001:db8:a:b::1','2001:0DB8:000a:000b:ffff:ffff:ffff:ffff','[2001:db8:a:b:0:0:0:2]','2001:db8:a:b::1%eth0'])
+  expect(addressKeys(spelling)).toEqual({host:'2001:db8:a:b::/64',network:'2001:db8:a::/48'});
+ expect(addressKeys('::1')).toEqual({host:'0:0:0:0::/64',network:'0:0:0::/48'});
+ for(const other of ['unavailable','1:2:3:4:5:6:7:8:9','1::2::3','2001:db8:zz::1'])expect(addressKeys(other)).toEqual({host:other,network:other});
+});
+
 test('the attempt table has a bounded size and the API rejects malformed and cross-site input',async()=>{
  const {db,wire}=database();
- db.sqlite.exec("WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM n WHERE x<10000) INSERT INTO account_password_attempts SELECT 'fixture:'||x,1,"+(Date.now()+900000)+" FROM n;");
- expect(await reservePasswordAttempt(wire,'fixture.login','fixture.ip')).toBe(false);
+ // Each scope holds at most 10,000 live counters; a flood in another scope leaves password sign-in its own.
+ db.sqlite.exec("WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM n WHERE x<10000) INSERT INTO account_password_attempts SELECT 'automatic-account:'||x,1,"+(Date.now()+900000)+" FROM n;");
+ expect(await reservePasswordAttempt(wire,'fixture.login','fixture.ip')).toBe(true);
+ expect(await reserveAttempts(wire,[['automatic-account','fixture.ip',10]])).toBe(false);
+ db.sqlite.exec("WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM n WHERE x<10000) INSERT INTO account_password_attempts SELECT 'address:'||x,1,"+(Date.now()+900000)+" FROM n;");
+ expect(await reservePasswordAttempt(wire,'other.login','other.ip')).toBe(false);
  const empty=database();
  for(const req of [request('missing'),request('sign-in','GET')])expect((await handleAccountApi(req,empty.wire))!.status).toBe(405);
  for(const body of [{login:'fixture.login',password:null},{login:'fixture.login',password:'x'.repeat(129)},{login:null,password}])expect((await handleAccountApi(request('sign-in','POST',body),empty.wire))!.status).toBe(400);

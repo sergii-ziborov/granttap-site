@@ -66,18 +66,33 @@ remains separate. [Open a sign-in link](https://granttap.com/sign-in).
 
 ## Account Mesh and Project Mesh
 
-A passkey creates or joins an Account Mesh on the relay before any computer is
-connected. Its **Devices** view lists computers by their user-assigned names;
-one account can contain many computers and Project Meshes. The same passkey in
-the Mac app or MCP connection card joins the existing account. Each computer
-running GrantTap MCP contributes its own encrypted connection and Task catalog;
-the phone combines those catalogs without changing the computer route of any
-Task. A registered computer may be online in the account before its secure
-chat link is ready on the phone. Project Meshes remain separate project scopes.
+The first QR scan creates or joins an Account Mesh. Scanning a computer's
+pairing QR with GrantTap signs the computer in to the phone's account, or the
+phone in to the computer's; when neither has one, both share an *automatic*
+account with no passkey or password. A passkey or login is optional and can
+come later: entered on either device, it merges an automatic account into the
+account it belongs to, or is added to the automatic account when that account
+is new. Its **Devices** view lists computers by their user-assigned names; one
+account can contain many computers and Project Meshes. Each computer running
+GrantTap MCP contributes its own encrypted connection and Task catalog; the
+phone combines those catalogs without changing the computer route of any Task.
+A registered computer may be online in the account before its secure chat link
+is ready on the phone. Project Meshes remain separate project scopes.
 
-QR remains a direct device-pairing option without an account. The Mac
-app needs the separately installed local helper to show agent work; installing
-the app alone still lets you join the Account Mesh.
+A scan never hands over more than it should. A phone that joins an account
+with a passkey or login by scanning one computer's QR is signed in with limited
+rights: it cannot reach the account's other computers, sign devices out or read
+the web key until it signs in with that passkey or login; the same holds for a
+phone that scans the computer of an automatic account that already has other
+devices or a subscription. A computer's automatic account that also holds
+other devices or a subscription stays where it is when a signed-in phone scans
+it, and only the scanned computer moves; a phone whose automatic account
+holds computers or a subscription asks before moving it into the computer's
+account.
+
+On GrantTap's relay the QR is also the sign-in; with your own relay it pairs
+without an account. The Mac app needs the separately installed local helper to
+show agent work; installing the app alone still lets you join the Account Mesh.
 
 ## One Project Mesh for connected work
 
@@ -113,17 +128,21 @@ granttap setup
 
 ## Connect your devices
 
-1. Open **Devices** in the iPhone, iPad, or Mac app and sign in with a passkey.
-   This opens the Account Mesh even if there are no computers yet.
-2. Install the local helper and run `granttap setup`. In the MCP connection
-   card, use the same passkey to link that computer to your Account Mesh.
-3. Open Now to see active work and decisions. For a direct device link instead,
-   choose **Add a device** in the connection card and scan its one-time QR.
+1. Install the local helper and run `granttap setup`.
+2. Scan the QR it shows, or the one behind **Add a phone** in the MCP connection
+   card, with GrantTap on the phone (**Devices → Add a device (Scan QR)**). The
+   scan pairs the phone and signs both devices in to one account.
+3. Optionally add a passkey or login: **Add a passkey or login** on the card,
+   `granttap sign-in` on the computer, or **Devices** in the app. On
+   granttap.com/connect the computer's one-use page also takes an existing
+   account's login and password. Then open Now to see active work and
+   decisions.
 
 Managed hosting requires a GrantTap account with a verified subscription in every
 build, TestFlight included, where Apple does not charge for it; every plan starts
-with Apple's 7-day free trial for new subscribers. QR pairing creates a direct
-device link; it does not grant managed service rights. Local control and an own relay use the separate Mac Local license.
+with Apple's 7-day free trial for new subscribers. An automatic account has no
+subscription of its own: buy one on the phone, or scan the QR with a phone whose
+account has one. QR pairing alone does not grant managed service rights. Local control and an own relay use the separate Mac Local license.
 Passkey sign-in can also approve a coding-app connection on a Mac with the local
 bridge. Joining the Account Mesh and approving a coding app are different
 steps. [Connection

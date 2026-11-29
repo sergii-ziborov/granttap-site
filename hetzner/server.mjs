@@ -21,6 +21,7 @@ import { configuredBilling } from "./billing.ts";
 import { startAuthorityCapacity } from './capacity/index.mjs';
 import { accountClientAccess } from './client-access.mjs';
 import { reviewAccess } from '../worker/account/review-access.ts';
+import { purgeAutomaticAccounts } from '../worker/account/automatic/gc.ts';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const PAGE = readFileSync(join(ROOT, "public", "connect.html"), "utf8");
@@ -43,6 +44,10 @@ function purgeExpiredAccountState() {
   accountDb.sqlite.prepare("DELETE FROM sessions WHERE expires_at<=?").run(Date.now());
   accountDb.sqlite.prepare("DELETE FROM account_qr_requests WHERE expires_at<=? AND (deposit_until IS NULL OR deposit_until<=?)")
     .run(Date.now(), Date.now());
+  // Expired pairing grants, and automatic accounts nobody has used for 30 days.
+  purgeAutomaticAccounts(accountDb, Date.now()).then(removed => {
+    if (removed) process.stdout.write(`[granttap-web] removed ${removed} unused automatic accounts\n`);
+  }, error => process.stderr.write(`[granttap-web] automatic account cleanup failed: ${error?.message ?? error}\n`));
 }
 purgeExpiredAccountState();
 setInterval(purgeExpiredAccountState, 10 * 60_000).unref();
@@ -87,7 +92,8 @@ const server = createServer(async (req, res) => {
   }
 
   if (url.pathname.startsWith("/api/connect/requests/")) {
-    await routeConnectRequest(req, res, url, { records: requests, auth: accountAuth, machines: accountMachines });
+    await routeConnectRequest(req, res, url, { records: requests, auth: accountAuth, machines: accountMachines,
+      db: accountDb });
     return;
   }
 

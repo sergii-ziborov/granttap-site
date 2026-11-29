@@ -1,5 +1,5 @@
 import type { D1Database } from "@cloudflare/workers-types";
-import { tokenHash, type AccountAuth } from "../auth";
+import { isLimitedSession, tokenHash, type AccountAuth } from "../auth";
 import { describeClient, isNativeClient } from "../devices/client";
 import { boundedJSON, json, problem, sameOriginBrowser, sessionToken, UUID } from "../http";
 import { QrSignInRequests } from "../qr-sign-in/store";
@@ -16,6 +16,11 @@ export async function routeWebKey(request: Request, db: D1Database, auth: Accoun
   if (!native && !sameOriginBrowser(request)) return problem(403, "same-origin-required", "Open your account on granttap.com.");
   const token = sessionToken(request), session = await auth.sessionInfo(token);
   if (!session) return problem(401, "sign-in-required", "Sign in required.");
+  // The key opens every computer's chats: only a session that presented the credential, App Review's token or a
+  // browser the account's phone approved may read, store or remove it.
+  if (request.method !== "GET" && isLimitedSession(session)) {
+    return problem(403, "full-session-required", "Sign in with a passkey or password to use the account key.");
+  }
   const keys = new AccountWebKeys(db, storageSecret);
   if (path.endsWith("/material")) {
     if (request.method !== "POST") return problem(405, "method", "Method not allowed.");

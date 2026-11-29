@@ -7,7 +7,9 @@ single-use challenges, and hashes of session tokens through a prepared SQLite
 interface. The live Hetzner connect service uses `sqlite.ts` with a durable
 database volume; the optional Cloudflare Worker uses D1.
 
-`machines.ts` stores opt-in computer links with hashed machine bearer tokens.
+`machines.ts` stores computer links (from a passkey or login sign-in, or the
+automatic account a computer creates for its first QR) with hashed machine
+bearer tokens.
 `machine-api.ts` lets the account list or revoke those links, opens a five-minute
 recovery request bound to one computer and an ephemeral phone public key, and
 delivers one opaque sealed offer from that computer. Claims consume offers
@@ -21,8 +23,9 @@ command, transcript, or provider credential. Only if the owner opts in on the
 iPhone does it hold a chat key for the account's browsers, encrypted at rest
 (`web-key/`). It temporarily stores an opaque
 encrypted pairing offer. Account authentication authorizes a recovery request,
-so the service is part of the recovery trust boundary. The standard QR pairing
-path remains independent of the account service. The computer poller, encrypted
+so the service is part of the recovery trust boundary. On GrantTap's relay the
+QR pairing also carries a one-time account grant redeemed here (`automatic/`);
+the pairing keys themselves never reach the account service. The computer poller, encrypted
 offer producer, and iPhone recovery UI are now present in the companion MCP and
 Apple app. Native passkey and encrypted offer delivery still require a live Mac
 service and a signed app with the `webcredentials:granttap.com` entitlement.
@@ -33,6 +36,51 @@ redemption consumes it atomically and creates a separate session for the new
 device. At most five codes can be outstanding per account. Deleting the account
 invalidates all codes. The QR grants the whole account, so a computer-only QR
 and a role-limited Project Mesh invite remain separate choices in the app.
+
+`automatic/` lets a computer that is not signed in create an *automatic*
+account for itself (no passkey, no password) and seal a one-use, fifteen-minute
+account grant into its pairing QR. The phone that opens the QR redeems the grant
+here: with no session it signs in to the computer's account (a full session
+while that account is automatic and holds nothing but that computer, a
+delegated one otherwise);
+with a full session, the automatic account of the two joins the other one, and
+two different credentialed accounts are refused with nothing changed. A
+computer's automatic account that holds more than that computer stays where it
+is and only the scanned computer moves; a phone's automatic account that holds a
+computer or a purchase moves only after the phone confirms (`409
+confirm_merge`, then `confirm: true`). `GET machine/identity` and
+`GET machine/requests` now carry `accountId` and `automatic`, so a computer
+follows such a move. Unused automatic accounts are deleted after 30 days.
+`merge/` folds an automatic account into another one in one transaction
+(machines, sessions, seats, receipts and every other account-owned table; the
+old ID stays as an alias for Apple receipts) and moves a single computer
+between accounts. A credentialed account is never merged away.
+
+A session that never presented the account's passkey or password is delegated:
+one a phone gets by scanning a computer's QR of an account with a credential,
+or of an automatic account that already holds more than that computer (sign-in
+`pairing`), and every session an automatic account carries into such
+an account or holds when it gets its first credential (`merge/`
+`credentialBoundary`). Besides what every delegated session cannot do (manage
+credentials, issue invites or sign-in tokens, approve browser QR sign-ins), it
+cannot open recovery requests to the account's computers, sign devices out,
+remove or turn off computers, delete the account, or read, store or remove the
+web key (`auth.ts` `isLimitedSession`). App Review's sign-in token and a browser
+the account's phone approved by QR keep what they could do before.
+
+`credential-entry/` handles a passkey, a login and password, or a full session
+entered on a device that is already in an account. `POST machine/sign-in` signs
+a computer in to the account of a full session it holds (`same`, `merged` or
+`moved`). `authentication/verify` and `password/sign-in` accept
+`X-GrantTap-Current-Session` and merge the device's automatic account into the
+one signed in to (`"merged": true`). `registration/options` with a full session
+of an automatic account adds the passkey to that account instead of creating
+one. `GET me` and `GET summary` carry `automatic`. The computer's connect page
+(`/api/connect/requests/:id/passkey`, `/password`, `/add-passkey-options`,
+`/add-passkey`, `/add-password`) merges or moves the computer, or gives its
+automatic account a first passkey or login, but only for a machine ID the
+computer proved with its machine token (`X-GrantTap-Machine`) when it published
+the request; any other request signs in as before accounts could merge.
 
 `qr-sign-in/` signs a browser in when an already signed-in phone scans its QR
 and approves; the phone may also hand the account a chat key (`web-key/`), which
@@ -56,8 +104,11 @@ the `webcredentials:granttap.com` entitlement and a matching provisioning
 profile before it can use this relying party.
 
 The Hetzner server exposes `/api/account/` and accepts a fresh account passkey
-assertion at `/api/connect/requests/:id/passkey`. The normal QR path stays
-independent. `hetzner/nginx.conf` routes account APIs to port 3210; the
+assertion, or a login and password, on the computer's connect page
+(`/api/connect/requests/:id/...`, see `credential-entry/` and `hetzner/connect`).
+On GrantTap's relay the QR pairing also carries a one-time account grant
+redeemed here (`automatic/`); the pairing keys themselves never reach the
+account service. `hetzner/nginx.conf` routes account APIs to port 3210; the
 `account_data` compose volume holds credential records across deploys. The
 MCP OAuth token remains local to the computer and is not a machine recovery
 grant.

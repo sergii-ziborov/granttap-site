@@ -1,8 +1,9 @@
 /** Short-lived MCP consent with an optional fresh account passkey. No pairing keys. */
+import type { D1Database } from "@cloudflare/workers-types";
 import { AccountAuth } from "./account/auth";
 import { AccountMachines } from "./account/machines";
-import { boundedJSON, sessionCookie, UUID } from "./account/http";
-import { describeClient } from "./account/devices/client";
+import { boundedJSON, sessionCookie } from "./account/http";
+import { automaticAccountOf, connectAction, isConnectAction, provedAfterPut, provenMachine } from "./account/credential-entry";
 
 const REQUEST_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const TTL_MS = 15 * 60_000;
@@ -24,6 +25,8 @@ export type ConnectSnapshot = {
   machineId?: string;
   machineToken?: string;
   accountId?: string;
+  /** Set by the PUT route only: the computer proved `machineId` with its machine token. */
+  machineVerified?: boolean;
 };
 
 function secret(request: Request): string | undefined {
@@ -36,6 +39,7 @@ function visible(row: ConnectSnapshot): ConnectSnapshot {
   delete publicRow.machineId;
   delete publicRow.machineToken;
   delete publicRow.accountId;
+  delete publicRow.machineVerified;
   return publicRow;
 }
 
@@ -172,8 +176,9 @@ async function writeRow(id: string, row: ConnectSnapshot): Promise<void> {
   }
 }
 
+/** `db` is the account database: it lets the page merge or move this computer and add a first credential. */
 export async function handleConnectApi(request: Request, auth?: AccountAuth,
-  machines?: AccountMachines): Promise<Response | null> {
+  machines?: AccountMachines, db?: D1Database): Promise<Response | null> {
   const url = new URL(request.url);
   const parts = url.pathname.split("/").filter(Boolean);
   if (parts[0] !== "api" || parts[1] !== "connect" || parts[2] !== "requests") return null;
@@ -184,9 +189,12 @@ export async function handleConnectApi(request: Request, auth?: AccountAuth,
   if (request.method === "GET" && !action) {
     const row = await readRow(id);
     if (!row) return json(404, { error: "This connection request expired. Start again in your coding app." });
-    return json(200, secret(request) && secret(request) === row.requestSecret
+    // The page offers a first passkey or login only for a computer that proved it is in an automatic account.
+    const accountAutomatic = !!db && !row.decision
+      && !!await automaticAccountOf(db, provenMachine(row)).catch(() => null);
+    return json(200, { ...secret(request) && secret(request) === row.requestSecret
       ? { ...visible(row), machineId: row.machineId, machineToken: row.machineToken,
-        accountId: row.accountId } : visible(row));
+        accountId: row.accountId } : visible(row), accountAutomatic });
   }
 
   if (request.method === "PUT" && !action) {
@@ -198,47 +206,21 @@ export async function handleConnectApi(request: Request, auth?: AccountAuth,
     const incoming = sanitizeSnapshot(await request.json().catch(() => null), current);
     if (!incoming) return json(400, { error: "Invalid connection snapshot." });
     if (!current && requestSecret) incoming.requestSecret = requestSecret;
+    // Only the computer's own machine token (`X-GrantTap-Machine`) proves the machine ID it names.
+    incoming.machineVerified = await provedAfterPut(current, incoming.machineId, request.headers, machines)
+      .catch(() => false);
     await writeRow(id, incoming);
     return json(200, { ok: true });
   }
 
-  if (request.method === "POST" && action === "passkey") {
-    if (request.headers.get("origin") !== "https://granttap.com") {
-      return json(403, { error: "Passkey approval requires this website." });
-    }
-    if (!auth) return json(503, { error: "Passkey service unavailable." });
-    const current = await readRow(id);
-    if (!current) return json(404, { error: "Connection request expired." });
-    if (current.passkeyCapable !== true) return json(409, { error: "Update the Mac helper to use passkeys." });
-    if (!current.requestSecret || !machines) {
-      return json(409, { error: "Update the Mac helper for device-wide passkey access." });
-    }
-    if (current.decision) return json(409, { error: "Request already decided." });
-    const body = await boundedJSON(request);
-    if (typeof body?.ceremonyId !== "string" || !UUID.test(body.ceremonyId)
-      || !body.response || typeof body.response !== "object" || Array.isArray(body.response)
-      || typeof (body.response as Record<string, unknown>).id !== "string") {
-      return json(400, { error: "Invalid passkey response." });
-    }
-    const result = await auth.completeAuthentication(body.ceremonyId, body.response as { id: string },
-      describeClient(request.headers, "passkey"));
-    if (!result) return json(401, { error: "Passkey verification failed or expired." });
-    const owner = current.machineId ? await machines.owner(current.machineId) : null;
-    if (owner && owner !== result.accountId) {
-      return json(409, { error: "This Mac is linked to another GrantTap account." });
-    }
-    if (!owner) {
-      const registered = await machines.register(result.accountId, current.computerName || "Mac");
-      if (!registered) return json(503, { error: "Computer link unavailable." });
-      current.machineId = registered.id;
-      current.machineToken = registered.machineToken;
-    }
-    current.accountId = result.accountId;
-    current.decision = "passkey";
-    await writeRow(id, current);
-    return new Response(JSON.stringify({ ok: true, decision: "passkey" }), {
-      status: 200, headers: { "content-type": "application/json", "cache-control": "no-store",
-        "set-cookie": sessionCookie(result.token) },
+  if (request.method === "POST" && isConnectAction(action)) {
+    // Passkey or login sign-in, or a first passkey or login for the computer's automatic account.
+    const answer = await connectAction(action, await readRow(id), { headers: request.headers,
+      body: await boundedJSON(request) }, { auth, machines, db });
+    if (answer.row) await writeRow(id, answer.row as ConnectSnapshot);
+    return new Response(JSON.stringify(answer.body), {
+      status: answer.status, headers: { "content-type": "application/json", "cache-control": "no-store",
+        ...answer.token ? { "set-cookie": sessionCookie(answer.token) } : {} },
     });
   }
 

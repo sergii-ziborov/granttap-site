@@ -40,6 +40,26 @@ test("the devices page shows this computer's short room id next to its name", ()
   assert.match(html, /row\.roomPrefix \? ` · \$\{esc\(String\(row\.roomPrefix\)\.slice\(0, 8\)\)\}…`/);
 });
 
+test("the computer's sign-in page takes a login and password as well as a passkey", () => {
+  assert.match(html, /Sign in with login and password/);
+  assert.match(html, /\(create \? "\/add-password" : "\/password"\)/);
+  assert.match(html, /autocomplete="\$\{create \? "new-password" : "current-password"\}"/);
+  // What was typed survives a re-render as a property; the password is never written into the markup.
+  assert.match(html, /password\.value = passwordValue;/);
+  assert.doesNotMatch(html, /value="\$\{/);
+});
+
+test("only a computer in an automatic account is offered a first passkey or login for that account", () => {
+  assert.match(html, /const automatic = row\.accountAutomatic === true;/);
+  assert.match(html, /accountAutomatic: Boolean\(site && site\.accountAutomatic === true\)/);
+  assert.match(html, /Create a passkey for this computer's account/);
+  assert.match(html, /Set a login and password/);
+  assert.match(html, /base \+ "\/add-passkey-options"/);
+  assert.match(html, /base \+ "\/add-passkey"/);
+  assert.match(html, /navigator\.credentials\.create\(\{ publicKey \}\)/);
+  assert.match(html, /user: \{ \.\.\.options\.user, id: fromBase64url\(options\.user\.id\) \}/);
+});
+
 test("an already paired Mac does not mint a QR just because Cursor asked again", () => {
   assert.match(html, /if \(!paired\) \{\s*pairingTried = true;\s*void showQr\(false, false\);/);
 });

@@ -1,7 +1,8 @@
 import { REQUEST_ID, sanitize, publicRow, privateRow, isLoopbackRedirect } from "./requests.mjs";
 import { json, readBody, requestSecret } from "./http.mjs";
-import { completeConnectPasskey } from "./passkey.mjs";
+import { accountAutomatic, completeConnectAction, isConnectAction, machineProved } from "./passkey.mjs";
 
+/** `services`: `records`, the account `auth`, `machines` and `db` (the account database). */
 export async function routeConnectRequest(req, res, url, services) {
   const { records } = services;
   const parts = url.pathname.split("/").filter(Boolean);
@@ -18,8 +19,8 @@ export async function routeConnectRequest(req, res, url, services) {
         json(res, 404, { error: "This connection request expired. Start again in your coding app." });
         return;
       }
-      json(res, 200, requestSecret(req) && requestSecret(req) === row.requestSecret
-        ? privateRow(row) : publicRow(row));
+      const visible = requestSecret(req) && requestSecret(req) === row.requestSecret ? privateRow(row) : publicRow(row);
+      json(res, 200, { ...visible, accountAutomatic: await accountAutomatic(row, services.db) });
       return;
     }
     if (req.method === "PUT" && !action) {
@@ -34,12 +35,14 @@ export async function routeConnectRequest(req, res, url, services) {
         return;
       }
       if (!current && secret) incoming.requestSecret = secret;
+      // Only the computer's own machine token (`X-GrantTap-Machine`) proves the machine ID it names.
+      incoming.machineVerified = await machineProved(current, incoming.machineId, req, services.machines);
       records.write(id, incoming);
       json(res, 200, { ok: true });
       return;
     }
-    if (req.method === "POST" && action === "passkey") {
-      await completeConnectPasskey(req, res, id, services); return;
+    if (req.method === "POST" && isConnectAction(action)) {
+      await completeConnectAction(req, res, id, action, services); return;
     }
     if (req.method === "POST" && action === "decision") {
       const current = records.read(id);

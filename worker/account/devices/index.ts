@@ -1,7 +1,7 @@
 import type { D1Database } from "@cloudflare/workers-types";
-import { tokenHash, type AccountAuth } from "../auth";
+import { isLimitedSession, tokenHash, type AccountAuth } from "../auth";
 import { boundedJSON, json, problem as fail, sessionCookie, sessionToken, UUID } from "../http";
-import { AccountMachines } from "../machines";
+import { AccountMachines, automaticAccountSql } from "../machines";
 import { isNativeClient, type DeviceKind } from "./client";
 import { AccountDevices } from "./store";
 export { AccountDevices } from "./store";
@@ -33,6 +33,11 @@ export async function routeDevices(request: Request, db: D1Database, auth: Accou
     return json(200, await devices.describeCurrent(session.accountId, hash, name, body!.kind as DeviceKind,
       installation as string | undefined));
   }
+  const changes = (action === "devices/prune" && request.method === "POST")
+    || (action.startsWith("devices/") && action !== "devices/current" && request.method === "DELETE");
+  if (changes && isLimitedSession(session)) {
+    return fail(403, "full-session-required", "Sign in with a passkey or password to sign devices out or remove computers.");
+  }
   if (action === "devices/prune" && request.method === "POST") {
     const body = await boundedJSON(request), days = body?.inactiveDays, machines = new AccountMachines(db);
     if (body?.older === true && days === undefined) {
@@ -56,16 +61,18 @@ export async function routeDevices(request: Request, db: D1Database, auth: Accou
 
 async function summary(db: D1Database, accountId: string, hash: string,
   session: { delegated?: boolean; signIn?: string | null; loginTokenId?: string }) {
-  const account = await db.prepare(`SELECT a.created_at,
+  const account = await db.prepare(`SELECT a.created_at, ${automaticAccountSql("a.id")} AS automatic,
       (SELECT COUNT(*) FROM passkeys WHERE account_id=a.id) AS passkeys,
       (SELECT login FROM account_password_credentials WHERE account_id=a.id) AS login,
       (SELECT COUNT(*) FROM account_login_tokens WHERE account_id=a.id AND revoked_at IS NULL
         AND expires_at>? AND uses<max_uses) AS tokens,
       (SELECT id FROM account_session_details WHERE session_hash=?) AS session_id
     FROM accounts a WHERE a.id=?`).bind(Date.now(), hash, accountId)
-    .first<{ created_at: number; passkeys: number; login: string | null; tokens: number; session_id: string | null }>();
+    .first<{ created_at: number; automatic: number; passkeys: number; login: string | null; tokens: number;
+      session_id: string | null }>();
   if (!account) return fail(401, "sign-in-required", "Sign in required.");
-  return json(200, { accountId, createdAt: account.created_at,
+  // Automatic: created by a computer for itself, with no passkey and no password yet.
+  return json(200, { accountId, createdAt: account.created_at, automatic: account.automatic === 1,
     session: { id: account.session_id, signIn: session.signIn ?? (session.loginTokenId ? "token" : null),
       delegated: !!session.delegated || !!session.loginTokenId },
     methods: { passkeys: account.passkeys, password: account.login, signInTokens: account.tokens } });

@@ -112,6 +112,22 @@ test("signs out a device, removes quiet devices and refuses deletion from a QR b
   expect(within(danger).getByText(/signed in with a QR code/)).toBeTruthy();
 });
 
+test("refuses deletion from a session that never used the account's passkey or password, but not from a sign-in token", async () => {
+  const summary = (signIn: string) => Response.json({ accountId, createdAt: 1_763_000_000_000,
+    session: { id: browser.id, signIn, delegated: true }, methods: { passkeys: 1, password: null, signInTokens: 0 } });
+  serve({ "GET summary": summary("pairing") });
+  const { unmount } = render(<AccountView />);
+  const danger = await screen.findByRole("region", { name: "Danger zone" });
+  expect(within(danger).queryByRole("button", { name: "Delete account" })).toBeNull();
+  expect(within(danger).getByText(/never used the account's passkey or password/)).toBeTruthy();
+  expect(screen.getByText("Signed in on this browser with a computer's QR code.")).toBeTruthy();
+  unmount();
+  serve({ "GET summary": summary("token") });
+  render(<AccountView />);
+  expect(within(await screen.findByRole("region", { name: "Danger zone" })).getByRole("button", { name: "Delete account" }))
+    .toBeTruthy();
+});
+
 test("a stored key is explained plainly and can be removed after confirmation", async () => {
   let stored = true;
   const fetcher = serve({ "GET web-key": () => Response.json(stored ? { stored: true, createdAt: 1_763_000_000_000, storedFrom: "Chrome on macOS",

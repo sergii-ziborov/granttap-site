@@ -23,7 +23,7 @@ test("Mac passkey approves one MCP request only after a fresh verified assertion
   const send = (body: unknown, origin = "https://granttap.com") =>
     handleConnectApi(new Request(`${url}/passkey`, { method: "POST",
       headers: { origin, "content-type": "application/json" }, body: JSON.stringify(body),
-    }), auth, machines);
+    }), auth, machines, db as unknown as D1Database);
   await handleConnectApi(new Request(url, { method: "PUT",
     headers: { authorization: `Bearer ${requestSecret}` }, body: JSON.stringify({
       clientName: "Codex", computerName: "Mac", passkeyCapable: true, purpose: "account-link",

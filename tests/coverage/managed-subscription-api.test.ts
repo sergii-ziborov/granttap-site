@@ -109,7 +109,9 @@ describe("managed receipt HTTP boundary", () => {
   it("chooses identity from the machine credential and signs a bounded lease for its room", async () => {
     const { request, receipt, services, machine } = await setup();
     const body = { publicKey: Buffer.alloc(32, 3).toString("base64"), room: "fixture-room", machineId: "ignored" };
-    expect((await request("machine/admission", body, machine.machineToken))?.status).toBe(403);
+    const unpaid = await request("machine/admission", body, machine.machineToken);
+    expect(unpaid?.status).toBe(403);
+    expect(await unpaid?.json()).toMatchObject({ code: "no_subscription" });
     await new ManagedSubscriptions(services.db).acceptVerified(account, receipt);
     const result = await (await request("machine/admission", body, machine.machineToken))?.json();
     const claim = JSON.parse(Buffer.from(result.ticket.split(".")[0], "base64url").toString());
@@ -121,7 +123,9 @@ describe("managed receipt HTTP boundary", () => {
     expect((await request("machine/admission", { ...body, room: "bad" }, machine.machineToken))?.status).toBe(400);
     expect((await request(`subscriptions/computers/${machine.id}`, undefined, token, "DELETE"))?.status).toBe(200);
     expect((await request(`subscriptions/computers/${machine.id}`, undefined, token, "DELETE"))?.status).toBe(200);
-    expect((await request("machine/admission", { ...body, enabled: true }, machine.machineToken))?.status).toBe(403);
+    const released = await request("machine/admission", { ...body, enabled: true }, machine.machineToken);
+    expect(released?.status).toBe(403);
+    expect(await released?.json()).toMatchObject({ code: "seat_limit" });
     expect((await request(`subscriptions/computers/${machine.id}`, undefined, machine.machineToken, "PUT"))?.status).toBe(401);
     expect((await request(`subscriptions/computers/${machine.id}`, undefined, token, "PUT"))?.status).toBe(200);
     expect((await request("machine/admission", body, machine.machineToken))?.status).toBe(200);

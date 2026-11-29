@@ -61,7 +61,7 @@ const worker = {
 
     const connect = await handleConnectApi(request,
       database ? new AccountAuth(new D1AccountStore(database)) : undefined,
-      database ? new AccountMachines(database) : undefined);
+      database ? new AccountMachines(database) : undefined, database);
     if (connect) return withSecurityHeaders(request, connect);
 
     if (url.pathname === "/_vinext/image") {

@@ -107,7 +107,7 @@ export function sanitize(input, current) {
 
 export function publicRow(row) {
   const visible = { ...row };
-  for (const key of ["requestSecret", "machineToken", "machineId", "accountId"]) delete visible[key];
+  for (const key of ["requestSecret", "machineToken", "machineId", "accountId", "machineVerified"]) delete visible[key];
   return visible;
 }
 

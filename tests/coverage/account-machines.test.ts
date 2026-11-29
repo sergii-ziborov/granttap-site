@@ -22,9 +22,8 @@ describe("account machine access", () => {
     const request = await machines.open("owner", linked!.id, phoneKey);
     expect(request?.id).toBeTruthy();
     expect(await machines.status("owner", request!.id)).toBe("pending");
-    expect(await machines.pending(linked!.machineToken)).toMatchObject([
-      { id: request?.id, phonePublicKey: phoneKey },
-    ]);
+    expect(await machines.pending(linked!.machineToken)).toMatchObject({ accountId: "owner", automatic: false,
+      requests: [{ id: request?.id, phonePublicKey: phoneKey }] });
     expect(await machines.complete(linked!.machineToken, request!.id, "sealed-offer")).toBe(true);
     expect(await machines.status("owner", request!.id)).toBe("ready");
     expect(await machines.claim("owner", request!.id)).toBe("sealed-offer");
@@ -60,7 +59,7 @@ describe("account machine access", () => {
     expect(await machines.open("owner", linked!.id, phoneKey)).not.toBeNull();
     expect(await machines.open("owner", linked!.id, phoneKey)).toBeNull();
     now += 6 * 60_000;
-    expect(await machines.pending(linked!.machineToken)).toEqual([]);
+    expect(await machines.pending(linked!.machineToken)).toEqual({ accountId: "owner", automatic: false, requests: [] });
     expect(await machines.complete(linked!.machineToken, opened!.id, "sealed")).toBe(false);
     expect(await machines.claim("owner", opened!.id)).toBeNull();
   });

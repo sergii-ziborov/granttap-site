@@ -15,7 +15,8 @@ export function appleRetentionBilling(roots: Buffer[], key: string, keyId: strin
     keyId,
     sign: (account, grant) => signer.createSignature(grant.productId, grant.offerId,
       account.toLowerCase(), grant.nonce.toLowerCase(), grant.timestamp),
-    unusedHistory: async (account, original) => {
+    unusedHistory: async (account, original, aliases = []) => {
+      const owners = new Set([account, ...aliases].map(id => id.toLowerCase()));
       let revision: string | null = null;
       let latest: JWSTransactionDecodedPayload | null = null;
       for (let page = 0; page < 10; page++) {
@@ -26,7 +27,7 @@ export function appleRetentionBilling(roots: Buffer[], key: string, keyId: strin
         for (const signed of history.signedTransactions) {
           const receipt = await verifier.verifyAndDecodeTransaction(signed);
           if (!isManagedSubscription(receipt) || receipt.environment !== Environment.PRODUCTION
-            || receipt.bundleId !== bundle || receipt.appAccountToken?.toLowerCase() !== account.toLowerCase()) return false;
+            || receipt.bundleId !== bundle || !owners.has(receipt.appAccountToken?.toLowerCase() ?? "")) return false;
           if (Object.values(retentionOfferIDs).includes(receipt.offerIdentifier ?? "")) return false;
           if (receipt.originalTransactionId === original
             && (!latest || (receipt.purchaseDate ?? 0) >= (latest.purchaseDate ?? 0))) latest = receipt;

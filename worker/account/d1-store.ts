@@ -2,6 +2,8 @@ import { randomUUID } from "node:crypto";
 import type { AccountStore, Ceremony, SessionRecord, StoredCredential, StoredSessionDetails } from "./auth";
 import type { D1Database } from "@cloudflare/workers-types";
 import type { SessionTransport } from "./devices/client";
+import { automaticAccountSql } from "./machines";
+import { credentialBoundary, isAutomatic, mergeAccounts } from "./merge";
 
 type CeremonyRow = {
   id: string; kind: Ceremony["kind"]; challenge: string;
@@ -43,6 +45,38 @@ export class D1AccountStore implements AccountStore {
       ]);
       return true;
     } catch { return false; }
+  }
+
+  async automatic(accountId: string): Promise<boolean> {
+    return isAutomatic(this.db, accountId);
+  }
+
+  /**
+   * Only while the account is automatic: a passkey added later goes to an account that has a credential. The
+   * same transaction drops what the account issued while it had none (`credentialBoundary`); the session made for
+   * the passkey afterwards is then the account's only full one.
+   */
+  async addPasskey(accountId: string, credential: StoredCredential): Promise<boolean> {
+    try {
+      await this.db.batch([
+        this.db.prepare(`INSERT INTO passkeys(id,account_id,public_key,counter,transports)
+          SELECT ?,id,?,?,? FROM accounts WHERE id=? AND ${automaticAccountSql("accounts.id")}`)
+          .bind(credential.id, Buffer.from(credential.publicKey).toString("base64url"), credential.counter,
+            JSON.stringify(credential.transports ?? []), accountId),
+        ...credentialBoundary(this.db, accountId,
+          { sql: "EXISTS(SELECT 1 FROM passkeys WHERE id=? AND account_id=?)", values: [credential.id, accountId] }),
+      ]);
+      const added = await this.db.prepare("SELECT 1 AS added FROM passkeys WHERE id=? AND account_id=?")
+        .bind(credential.id, accountId).first();
+      return !!added;
+    } catch { return false; }
+  }
+
+  /** The replaced session must still be in the automatic account when the merge runs. */
+  async mergeAutomatic(fromId: string, intoId: string, replaced: string): Promise<boolean> {
+    return mergeAccounts(this.db, fromId, intoId, Date.now(),
+      { sql: "EXISTS(SELECT 1 FROM sessions WHERE token_hash=? AND account_id=?)", values: [replaced, fromId] },
+      [this.db.prepare("DELETE FROM sessions WHERE token_hash=?").bind(replaced)]);
   }
 
   async credential(id: string): Promise<StoredCredential | null> {

@@ -1,48 +1,32 @@
-import { REQUEST_ID } from "./requests.mjs";
 import { json, readBody } from "./http.mjs";
 import { sessionCookie } from "../../worker/account/http.ts";
-import { describeClient, nodeHeaders } from "../../worker/account/devices/client.ts";
+import { nodeHeaders } from "../../worker/account/devices/client.ts";
+import { automaticAccountOf, connectAction, isConnectAction, provedAfterPut, provenMachine }
+  from "../../worker/account/credential-entry/index.ts";
 
-export async function completeConnectPasskey(req, res, id, { records, auth, machines }) {
-      if (req.headers.origin !== "https://granttap.com") {
-        json(res, 403, { error: "Passkey approval requires this website." });
-        return;
-      }
-      const current = records.read(id);
-      if (!current) { json(res, 404, { error: "Connection request expired." }); return; }
-      if (current.passkeyCapable !== true) {
-        json(res, 409, { error: "Update the Mac helper to use passkeys." }); return;
-      }
-      if (!current.requestSecret) {
-        json(res, 409, { error: "Update the Mac helper for device-wide passkey access." }); return;
-      }
-      if (current.decision) { json(res, 409, { error: "Request already decided." }); return; }
-      const body = await readBody(req);
-      if (typeof body?.ceremonyId !== "string" || !REQUEST_ID.test(body.ceremonyId)
-          || !body.response || typeof body.response !== "object" || Array.isArray(body.response)
-          || typeof body.response.id !== "string") {
-        json(res, 400, { error: "Invalid passkey response." });
-        return;
-      }
-      const verified = await auth.completeAuthentication(body.ceremonyId, body.response,
-        describeClient(nodeHeaders(req.headers), "passkey"));
-      if (!verified) { json(res, 401, { error: "Passkey verification failed or expired." }); return; }
-      const owner = current.machineId ? await machines.owner(current.machineId) : null;
-      if (owner && owner !== verified.accountId) {
-        json(res, 409, { error: "This Mac is linked to another GrantTap account." }); return;
-      }
-      if (!owner) {
-        const registered = await machines.register(
-          verified.accountId, current.computerName || "Mac",
-        );
-        if (!registered) { json(res, 503, { error: "Computer link unavailable." }); return; }
-        current.machineId = registered.id;
-        current.machineToken = registered.machineToken;
-      }
-      current.accountId = verified.accountId;
-      current.decision = "passkey";
-      records.write(id, current);
-      res.setHeader("set-cookie", sessionCookie(verified.token));
-      json(res, 200, { ok: true, decision: "passkey" });
-      return;
-    }
+export { isConnectAction };
+
+/** Whether the request's computer proved the machine ID it names, after this PUT (`provedAfterPut`). */
+export async function machineProved(current, machineId, req, machines) {
+  try { return await provedAfterPut(current, machineId, nodeHeaders(req.headers), machines); }
+  catch { return false; }
+}
+
+/**
+ * The page's passkey or login sign-in, and adding the first passkey or login to the computer's automatic
+ * account. The decision itself is `connectAction`, shared with the Worker; this saves the row and answers.
+ */
+export async function completeConnectAction(req, res, id, action, { records, auth, machines, db }) {
+  const answer = await connectAction(action, records.read(id),
+    { headers: nodeHeaders(req.headers), body: await readBody(req) }, { auth, machines, db });
+  if (answer.row) records.write(id, answer.row);
+  if (answer.token) res.setHeader("set-cookie", sessionCookie(answer.token));
+  json(res, answer.status, answer.body);
+}
+
+/** Whether the request's computer proved it is in an automatic account, so the page offers a passkey or login. */
+export async function accountAutomatic(row, db) {
+  if (!db || row.decision) return false;
+  try { return Boolean(await automaticAccountOf(db, provenMachine(row))); }
+  catch { return false; }
+}

@@ -39,6 +39,11 @@
     .primary { background: #f47a45; color: #161616; }
     .ghost { background: #2a2a2c; color: #f6f6f6; }
     button:disabled { opacity: .55; cursor: default; }
+    .login { display: grid; gap: 12px; margin-top: 16px; }
+    .login label { display: grid; gap: 6px; color: #b7b7ba; font-size: 14px; font-weight: 650; }
+    .login input { min-height: 44px; padding: 10px 14px; border: 1px solid #2c2f35; border-radius: 12px; background: #111214; color: #f5f2ee; font: inherit; }
+    .login .actions { margin-top: 4px; }
+    .hint { margin: 0; color: #8d8d90; font-size: 13px; }
   </style>
 </head>
 <body>
@@ -74,6 +79,10 @@
     let oauthHandedOff = false;
     let scanApproved = false;
     let passkeyError = "";
+    let accountForm = "";
+    let loginValue = "";
+    let passwordValue = "";
+    let accountDone = null;
 
     function requestId() {
       return new URLSearchParams(location.hash.replace(/^#/, "")).get("request") || "";
@@ -116,6 +125,7 @@
         ...(local || {}),
         phones,
         clientName: (site && site.clientName) || (local && local.clientName) || "GrantTap",
+        accountAutomatic: Boolean(site && site.accountAutomatic === true),
         decision: site && site.decision,
         redirectUrl: site && site.redirectUrl,
         error: site && site.error,
@@ -127,7 +137,7 @@
       document.getElementById("title").textContent = accountLink ? "Link this Mac to your account" : auth ? "Connect your coding app" : "Your devices";
       document.getElementById("lead").textContent = auth
         ? accountLink
-          ? "Use your GrantTap passkey on this Mac. Existing QR links remain available; your signed-in phone can discover this computer and its Tasks."
+          ? "Use your GrantTap passkey or login on this Mac. Existing QR links remain available; your signed-in phone can discover this computer and its Tasks."
           : "Approve this coding app with a phone QR or a GrantTap account passkey on this Mac. QR pairing does not require an account."
         : "This Mac and its controller devices. Add a device, Reconnect, and Add another device show a one-time QR. No GrantTap account is required.";
       if (missingHelper) {
@@ -141,15 +151,7 @@
       lastRow = row;
       if (row.redirectUrl) handOffOAuth(row.redirectUrl);
       if (accountLink) {
-        root.innerHTML = `
-          <span class="chip">${esc(row.computerName || "This Mac")}</span>
-          ${row.error ? panel("Could not link this Mac", esc(row.error)) : ""}
-          ${passkeyError ? panel("Passkey sign-in failed", esc(passkeyError)) : ""}
-          ${row.decision === "passkey" ? panel("Passkey verified", "Saving this Mac to your account…", true) : `
-            ${panel("Your GrantTap account", "Use the same passkey as your iPhone account. The passkey is verified here and is never sent to the MCP plugin.")}
-            <div class="actions"><button class="primary" id="passkey" ${busy ? "disabled" : ""}>Sign in with passkey</button></div>
-            <p class="lead">New to GrantTap? <a href="/account" target="_blank" rel="noopener noreferrer">Create an account with passkey</a>, then return here.</p>`}`;
-        document.getElementById("passkey")?.addEventListener("click", () => void approveWithPasskey());
+        renderAccountLink(row);
         return;
       }
       const phones = Array.isArray(row.phones) ? row.phones : [];
@@ -234,6 +236,135 @@
       document.getElementById("passkey")?.addEventListener("click", () => void approveWithPasskey());
       document.getElementById("deny")?.addEventListener("click", () => decide("deny"));
     }
+    const accountDoneTitles = {
+      passkey: "Passkey verified", password: "Login verified",
+      "add-passkey": "Passkey created", "add-password": "Login and password set",
+    };
+    const accountDoneDetails = {
+      merged: "This computer's automatic account and its devices joined your account. Saving this computer…",
+      moved: "This computer left its other account and joined yours. Saving this computer…",
+      added: "This computer's account keeps the new sign-in. Saving this computer…",
+    };
+    function loginForm(create) {
+      return `<form class="login" id="login-form">
+        <label>Login<input id="login" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" required></label>
+        <label>Password<input id="password" name="password" type="password" autocomplete="${create ? "new-password" : "current-password"}" ${create ? 'minlength="15" ' : ""}maxlength="128" required></label>
+        ${create ? `<p class="hint">The login has 3–64 letters, digits, dots, dashes or underscores. The password has 15–128 characters.</p>` : ""}
+        <div class="actions"><button class="primary" type="submit" ${busy ? "disabled" : ""}>${create ? "Set login and password" : "Sign in"}</button></div>
+      </form>`;
+    }
+    function renderAccountLink(row) {
+      const automatic = row.accountAutomatic === true;
+      if (!automatic && accountForm === "create") accountForm = "";
+      const done = accountDone || { method: "passkey", outcome: "" };
+      root.innerHTML = `
+        <span class="chip">${esc(row.computerName || "This Mac")}</span>
+        ${row.error ? panel("Could not link this Mac", esc(row.error)) : ""}
+        ${passkeyError ? panel("Sign-in failed", esc(passkeyError)) : ""}
+        ${row.decision === "passkey" ? panel(accountDoneTitles[done.method], accountDoneDetails[done.outcome] || "Saving this Mac to your account…", true) : `
+          ${panel("Your GrantTap account", "Use the same passkey or login as your iPhone account. It is verified here and is never sent to the MCP plugin.")}
+          <div class="actions">
+            <button class="primary" id="passkey" ${busy ? "disabled" : ""}>Sign in with passkey</button>
+            <button class="ghost" id="show-sign-in" ${busy ? "disabled" : ""}>Sign in with login and password</button>
+          </div>
+          ${accountForm === "sign-in" ? loginForm(false) : ""}
+          ${automatic ? `
+            ${panel("This computer's account", "GrantTap created an account for this computer automatically, without a passkey or password. Add one to keep it. Or sign in above with an account you already have: this computer's account and its devices then join that account.", true)}
+            <div class="actions">
+              <button class="ghost" id="add-passkey" ${busy ? "disabled" : ""}>Create a passkey for this computer's account</button>
+              <button class="ghost" id="show-add-login" ${busy ? "disabled" : ""}>Set a login and password</button>
+            </div>
+            ${accountForm === "create" ? loginForm(true) : ""}`
+          : `<p class="lead">New to GrantTap? <a href="/account" target="_blank" rel="noopener noreferrer">Create an account with passkey</a>, then return here.</p>`}`}`;
+      document.getElementById("passkey")?.addEventListener("click", () => void approveWithPasskey());
+      document.getElementById("add-passkey")?.addEventListener("click", () => void createPasskey());
+      document.getElementById("show-sign-in")?.addEventListener("click", () => showAccountForm("sign-in"));
+      document.getElementById("show-add-login")?.addEventListener("click", () => showAccountForm("create"));
+      // A re-render keeps what was typed; the password stays a property, never an attribute.
+      const login = document.getElementById("login");
+      const password = document.getElementById("password");
+      if (login) { login.value = loginValue; login.addEventListener("input", () => { loginValue = login.value; }); }
+      if (password) { password.value = passwordValue; password.addEventListener("input", () => { passwordValue = password.value; }); }
+      document.getElementById("login-form")?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        void submitLogin(accountForm === "create");
+      });
+    }
+    function showAccountForm(kind) {
+      accountForm = accountForm === kind ? "" : kind;
+      passwordValue = "";
+      if (lastRow) render(lastRow, false);
+      document.getElementById("login")?.focus();
+    }
+    async function submitLogin(create) {
+      if (busy || !requestId()) return;
+      busy = true;
+      passkeyError = "";
+      if (lastRow) render(lastRow, false);
+      let signedIn = false;
+      try {
+        const response = await fetch("/api/connect/requests/" + requestId() + (create ? "/add-password" : "/password"), {
+          method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ login: loginValue, password: passwordValue }),
+        });
+        const answer = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(answer.error || "Check your login and password and try again.");
+        accountDone = { method: create ? "add-password" : "password", outcome: answer.outcome || "" };
+        accountForm = "";
+        signedIn = true;
+      } catch (error) {
+        passkeyError = error instanceof Error ? error.message : "Try again.";
+      } finally {
+        passwordValue = "";
+        busy = false;
+        if (lastRow) render(lastRow, false);
+        if (signedIn) void tick();
+      }
+    }
+    async function createPasskey() {
+      if (busy || !requestId()) return;
+      busy = true;
+      passkeyError = "";
+      if (lastRow) render(lastRow, false);
+      let created = false;
+      try {
+        if (!window.PublicKeyCredential || !navigator.credentials) throw new Error("Passkeys are unavailable in this browser.");
+        const base = "/api/connect/requests/" + requestId();
+        const optionsResponse = await fetch(base + "/add-passkey-options", {
+          method: "POST", headers: { "content-type": "application/json" }, body: "{}",
+        });
+        const ceremony = await optionsResponse.json().catch(() => ({}));
+        if (!optionsResponse.ok) throw new Error(ceremony.error || "The account service is unavailable.");
+        const options = ceremony.options;
+        const publicKey = { ...options, challenge: fromBase64url(options.challenge),
+          user: { ...options.user, id: fromBase64url(options.user.id) },
+          excludeCredentials: (options.excludeCredentials || []).map((item) => ({
+            ...item, id: fromBase64url(item.id),
+          })) };
+        const credential = await navigator.credentials.create({ publicKey });
+        if (!credential) throw new Error("No passkey was created.");
+        const result = { id: credential.id, rawId: toBase64url(credential.rawId),
+          type: credential.type, response: {
+            clientDataJSON: toBase64url(credential.response.clientDataJSON),
+            attestationObject: toBase64url(credential.response.attestationObject),
+            transports: typeof credential.response.getTransports === "function" ? credential.response.getTransports() : [],
+          }, clientExtensionResults: credential.getClientExtensionResults() };
+        const saved = await fetch(base + "/add-passkey", {
+          method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ ceremonyId: ceremony.ceremonyId, response: result }),
+        });
+        const answer = await saved.json().catch(() => ({}));
+        if (!saved.ok) throw new Error(answer.error || "The passkey could not be saved. Try again.");
+        accountDone = { method: "add-passkey", outcome: answer.outcome || "" };
+        created = true;
+      } catch (error) {
+        passkeyError = error instanceof Error ? error.message : "Try again.";
+      } finally {
+        busy = false;
+        if (lastRow) render(lastRow, false);
+        if (created) void tick();
+      }
+    }
     function fromBase64url(value) {
       const raw = atob(value.replace(/-/g, "+").replace(/_/g, "/"));
       return Uint8Array.from(raw, (char) => char.charCodeAt(0));
@@ -274,7 +405,9 @@
           method: "POST", headers: { "content-type": "application/json" },
           body: JSON.stringify({ ceremonyId: ceremony.ceremonyId, response: result }),
         });
-        if (!approval.ok) throw new Error("Check your account passkey and try again.");
+        const answer = await approval.json().catch(() => ({}));
+        if (!approval.ok) throw new Error(answer.error || "Check your account passkey and try again.");
+        accountDone = { method: "passkey", outcome: answer.outcome || "" };
       } catch (error) {
         passkeyError = error instanceof Error ? error.message : "Try again.";
       } finally {

@@ -65,7 +65,13 @@ export async function routeManagedSubscriptions(request: Request,
       return json(400, { error: "Invalid computer identity." });
     }
     const right = await ledger.admit(identity.accountId, identity.machineId);
-    if (!right) return json(403, { error: "No active managed access or the computer limit has been reached." });
+    if (!right) {
+      // The runtime reads `code` to tell a computer with no plan from one its plan does not cover.
+      return await ledger.entitlement(identity.accountId)
+        ? json(403, { code: "seat_limit",
+          error: "The plan's computer limit is reached, or this computer was turned off in the account's computer list." })
+        : json(403, { code: "no_subscription", error: "This GrantTap account has no active subscription for the relay." });
+    }
     if (!await new AccountMachineEndpoints(services.db).publish(identity, body.room, body.publicKey)) {
       return json(403, { error: "Computer access was revoked." });
     }
@@ -94,8 +100,10 @@ export async function routeManagedSubscriptions(request: Request,
       }
     }
     if (!receipt || !isManagedSubscription(receipt)) return json(200, { accepted: false });
-    const owner = (account ?? receipt.appAccountToken)?.toLowerCase();
-    if (!owner || owner.toLowerCase() !== receipt.appAccountToken?.toLowerCase()) {
+    // A purchase made in an automatic account belongs to the account that account was merged into.
+    const bound = await ledger.receiptOwner(receipt);
+    const owner = (account ?? bound)?.toLowerCase();
+    if (!owner || owner !== bound) {
       return json(403, { error: "The purchase is linked to a different GrantTap account." });
     }
     const accepted = sandbox ? await ledger.acceptSandbox(owner, receipt) : await ledger.acceptVerified(owner, receipt);

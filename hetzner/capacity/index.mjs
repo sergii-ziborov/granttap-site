@@ -1,11 +1,19 @@
 import {statSync} from 'node:fs';
 import {ManagedSubscriptions} from '../../worker/account/subscriptions/index.ts';
+import {automaticAccountSql} from '../../worker/account/machines.ts';
 import {capacityReporter} from './client.mjs';
+
+// An automatic account a computer created for itself, with no purchase or tester grant, holds no tier: every new
+// computer makes one, and listing them would push paying accounts past the inventory's limit.
+const unpaidAutomatic=`${automaticAccountSql('a.id')}
+ AND NOT EXISTS(SELECT 1 FROM account_subscriptions WHERE account_id=a.id)
+ AND NOT EXISTS(SELECT 1 FROM account_sandbox_subscriptions WHERE account_id=a.id)
+ AND NOT EXISTS(SELECT 1 FROM account_beta_relay_grants WHERE account_id=a.id)`;
 
 /** @param {string | null} [databasePath] */
 export async function authoritySnapshot(db,tag,now=Date.now(),databasePath=null){
  const ledger=new ManagedSubscriptions(db,()=>now),inventory=[];
- const rows=(await db.prepare('SELECT id FROM accounts ORDER BY created_at LIMIT 4097').bind().all()).results;
+ const rows=(await db.prepare(`SELECT a.id FROM accounts a WHERE NOT (${unpaidAutomatic}) ORDER BY a.created_at LIMIT 4097`).bind().all()).results;
  for(const row of rows.slice(0,4096)){
   const right=await ledger.entitlement(row.id);
   let inactive=false;

@@ -1,7 +1,7 @@
-import { AccountAuth } from "./auth";
+import { AccountAuth, isLimitedSession } from "./auth";
 import type { D1Database } from "@cloudflare/workers-types";
 import { D1AccountStore } from "./d1-store";
-import { boundedJSON, json, sessionCookie, sessionToken, UUID } from "./http";
+import { bearerToken, boundedJSON, json, sessionCookie, sessionToken, UUID } from "./http";
 import { AccountMachines } from "./machines";
 import { routeMachineApi } from "./machine-api";
 import { AccountBetaRelay } from "./beta-relay";
@@ -15,6 +15,8 @@ import { describeClient, describeTransport } from "./devices/client";
 import { routeDevices } from "./devices";
 import { routeQrSignIn } from "./qr-sign-in";
 import { routeWebKey } from "./web-key";
+import { routeAutomaticAccounts } from "./automatic";
+import { CURRENT_SESSION, routeMachineSignIn } from "./credential-entry";
 
 export async function routeAccountApi(request: Request, auth: AccountAuth,
                                       machines?: AccountMachines,
@@ -40,7 +42,8 @@ export async function routeAccountApi(request: Request, auth: AccountAuth,
   }
 
   if (request.method === "POST" && action === "registration/options") {
-    return json(200, await auth.registrationOptions());
+    // A full session of an automatic account adds the passkey to that account; anything else creates an account.
+    return json(200, await auth.sessionPasskeyOptions(bearerToken(request)) ?? await auth.registrationOptions());
   }
   if (request.method === "POST" && action === "authentication/options") {
     return json(200, await auth.authenticationOptions());
@@ -60,15 +63,18 @@ export async function routeAccountApi(request: Request, auth: AccountAuth,
       ? await auth.completeRegistration(ceremonyId, credential, details)
       : await auth.completeAuthentication(ceremonyId, credential, details);
     if (!result) return json(401, { error: "Passkey verification failed or expired." });
+    const merged = action === "authentication/verify"
+      && await auth.mergeCurrentSession(request.headers.get(CURRENT_SESSION), result.accountId);
     const nativeClient = !origin && !request.headers.has("sec-fetch-site");
-    return json(200, nativeClient
-      ? { accountId: result.accountId, token: result.token }
-      : { accountId: result.accountId },
-      { "set-cookie": sessionCookie(result.token) });
+    return json(200, {
+      ...nativeClient ? { accountId: result.accountId, token: result.token } : { accountId: result.accountId },
+      ...merged ? { merged: true } : {},
+    }, { "set-cookie": sessionCookie(result.token) });
   }
   if (request.method === "GET" && action === "me") {
     const accountId = await auth.accountForToken(sessionToken(request));
-    return accountId ? json(200, { accountId }) : json(401, { error: "Sign in required." });
+    return accountId ? json(200, { accountId, automatic: await auth.isAutomatic(accountId) })
+      : json(401, { error: "Sign in required." });
   }
   if (request.method === "GET" && action === "beta-relay" && betaRelay) {
     const accountId = await auth.accountForToken(sessionToken(request));
@@ -80,7 +86,10 @@ export async function routeAccountApi(request: Request, auth: AccountAuth,
     return json(200, { ok: true }, { "set-cookie": sessionCookie("", 0) });
   }
   if (request.method === "DELETE" && action === "me") {
-    if ((await auth.sessionInfo(sessionToken(request)))?.signIn === "qr") {
+    // A browser approved by QR and a session that never presented the credential cannot delete it; App Review's
+    // sign-in token can.
+    const session = await auth.sessionInfo(sessionToken(request));
+    if (session && (session.signIn === "qr" || isLimitedSession(session))) {
       return json(403, { error: "Sign in with a passkey or password, or use the app, to delete the account.",
         reason: "full-session-required" });
     }
@@ -104,5 +113,8 @@ export async function handleAccountApi(request: Request, db: D1Database,
     ?? await routeLoginTokens(request, db, auth)
     ?? await routeControlAccess(request, { db, auth, billing })
     ?? await routeManagedSubscriptions(request, { db, auth, machines, billing })
+    // Before the machine API, which would read `machines/automatic` as a signed-in account's computer.
+    ?? await routeAutomaticAccounts(request, { db, auth, machines, storageSecret })
+    ?? await routeMachineSignIn(request, { db, auth, machines })
     ?? routeAccountApi(request, auth, machines, new AccountBetaRelay(db), new AccountDeviceInvites(db));
 }

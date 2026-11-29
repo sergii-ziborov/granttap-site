@@ -3,12 +3,17 @@ import type { D1Database } from "@cloudflare/workers-types";
 import type { AccountAuth } from "../auth";
 import { boundedJSON, json, sessionToken } from "../http";
 import type { ManagedBilling } from "../subscriptions/api";
+import { accountAliases } from "../merge";
 import { ManagedSubscriptions } from "../subscriptions";
 import { SubscriptionRetention, type RetentionGrant } from ".";
 import { SubscriptionCancellationFeedback } from "./feedback";
 
+/**
+ * `unusedHistory` accepts purchases bound to `accountId` or to one of `aliases`, the automatic accounts merged
+ * into it: Apple keeps the account ID a purchase was made with.
+ */
 export type RetentionBilling = { keyId: string; sign(accountId: string, grant: RetentionGrant): string;
-  unusedHistory(accountId: string, originalId: string): Promise<boolean> };
+  unusedHistory(accountId: string, originalId: string, aliases?: readonly string[]): Promise<boolean> };
 type Services = { db: D1Database; auth: AccountAuth; billing?: ManagedBilling };
 
 /** Cancellation remains Apple's action; neither endpoint changes an entitlement. */
@@ -37,7 +42,9 @@ export async function routeSubscriptionRetention(request: Request, services: Ser
   const original = await new ManagedSubscriptions(services.db).originalTransaction(account);
   if (!original) return json(200, { offer: null });
   try {
-    if (!await retention.unusedHistory(account, original)) return json(200, { offer: null });
+    if (!await retention.unusedHistory(account, original, await accountAliases(services.db, account))) {
+      return json(200, { offer: null });
+    }
     const ledger = new SubscriptionRetention(services.db);
     return json(200, { offer: await ledger.issue(account, randomUUID(), retention, true) });
   } catch {

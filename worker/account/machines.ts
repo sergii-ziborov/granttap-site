@@ -13,11 +13,21 @@ type RequestRow = {
   id: string; phone_public_key: string; created_at: number; expires_at: number;
 };
 
-function hash(token: string): string {
+/**
+ * True for an account the computer created for itself that has no passkey and no password yet. `account` is
+ * the SQL expression naming the account, so the test can sit inside a larger statement.
+ */
+export function automaticAccountSql(account: string): string {
+  return `(EXISTS(SELECT 1 FROM account_automatic WHERE account_id=${account})
+    AND NOT EXISTS(SELECT 1 FROM passkeys WHERE account_id=${account})
+    AND NOT EXISTS(SELECT 1 FROM account_password_credentials WHERE account_id=${account}))`;
+}
+
+export function machineTokenHash(token: string): string {
   return createHash("sha256").update(token).digest("hex");
 }
 
-function validName(value: string): string | null {
+export function validComputerName(value: string): string | null {
   const name = value.trim();
   return name && name.length <= 80 && !/[\x00-\x1f\x7f]/.test(name) ? name : null;
 }
@@ -27,7 +37,7 @@ export class AccountMachines {
   constructor(private readonly db: D1Database, private readonly now: () => number = Date.now) {}
 
   async register(accountId: string, displayName: string) {
-    const name = validName(displayName);
+    const name = validComputerName(displayName);
     if (!name) return null;
     const id = randomUUID();
     const machineToken = randomBytes(32).toString("base64url");
@@ -35,7 +45,7 @@ export class AccountMachines {
       const result = await this.db.prepare(`
         INSERT INTO account_machines(id,account_id,display_name,token_hash,created_at)
         SELECT ?,id,?,?,? FROM accounts WHERE id=?
-      `).bind(id, name, hash(machineToken), this.now(), accountId).run();
+      `).bind(id, name, machineTokenHash(machineToken), this.now(), accountId).run();
       return result.meta.changes === 1 ? { id, name, machineToken } : null;
     } catch { return null; }
   }
@@ -98,13 +108,13 @@ export class AccountMachines {
   }
 
   async renameSelf(machineToken: string, displayName: string): Promise<boolean | null> {
-    const name = validName(displayName);
+    const name = validComputerName(displayName);
     if (!name) return null;
     if (!TOKEN.test(machineToken)) return false;
     const result = await this.db.prepare(`
       UPDATE account_machines SET display_name=?
       WHERE token_hash=? AND revoked_at IS NULL
-    `).bind(name, hash(machineToken)).run();
+    `).bind(name, machineTokenHash(machineToken)).run();
     return result.meta.changes === 1;
   }
 
@@ -125,17 +135,20 @@ export class AccountMachines {
     return result.meta.changes === 1 ? { id, expiresAt: this.now() + REQUEST_MS } : null;
   }
 
-  private async machine(machineToken: string): Promise<MachineRow | null> {
+  private async machine(machineToken: string): Promise<MachineRow & { automatic: number } | null> {
     if (!TOKEN.test(machineToken)) return null;
     return this.db.prepare(`
-      SELECT id,account_id,display_name,created_at,last_seen_at FROM account_machines
-      WHERE token_hash=? AND revoked_at IS NULL
-    `).bind(hash(machineToken)).first<MachineRow>();
+      SELECT id,account_id,display_name,created_at,last_seen_at,
+        ${automaticAccountSql("account_machines.account_id")} AS automatic
+      FROM account_machines WHERE token_hash=? AND revoked_at IS NULL
+    `).bind(machineTokenHash(machineToken)).first<MachineRow & { automatic: number }>();
   }
 
+  /** The machine's current account: a phone's QR scan or a merge can move it, and the computer follows. */
   async identity(machineToken: string) {
     const machine = await this.machine(machineToken);
-    return machine ? { accountId: machine.account_id, machineId: machine.id } : null;
+    return machine
+      ? { accountId: machine.account_id, machineId: machine.id, automatic: machine.automatic === 1 } : null;
   }
 
   async pending(machineToken: string) {
@@ -147,8 +160,9 @@ export class AccountMachines {
       SELECT id,phone_public_key,created_at,expires_at FROM recovery_requests
       WHERE machine_id=? AND encrypted_offer IS NULL AND expires_at>? ORDER BY created_at ASC
     `).bind(machine.id, this.now()).all<RequestRow>();
-    return result.results.map(row => ({ id: row.id, phonePublicKey: row.phone_public_key,
-      createdAt: row.created_at, expiresAt: row.expires_at }));
+    return { accountId: machine.account_id, automatic: machine.automatic === 1,
+      requests: result.results.map(row => ({ id: row.id, phonePublicKey: row.phone_public_key,
+        createdAt: row.created_at, expiresAt: row.expires_at })) };
   }
 
   async complete(machineToken: string, requestId: string, encryptedOffer: string): Promise<boolean> {

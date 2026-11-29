@@ -5,6 +5,7 @@ import {hashPassword,normalizeLogin,validPassword,verifyPassword} from './passwo
 import {reservePasswordAttempt} from './rate-limit';
 import {AccountPasswords} from './store';
 import {describeClient} from '../devices/client';
+import {CURRENT_SESSION} from '../credential-entry';
 
 /** Ordinary account authentication; this route has no reviewer-specific bypass. */
 export async function routePasswordAccess(request:Request,db:D1Database,auth:AccountAuth):Promise<Response|null>{
@@ -34,7 +35,9 @@ async function passwordRoute(request:Request,db:D1Database,auth:AccountAuth):Pro
  if(!await verifyPassword(password,credential?.password_hash??null))return json(401,{error:'The login or password is incorrect.'});
  const session=await auth.createSession(credential!.account_id,describeClient(request.headers,'password'));
  if((await credentials.byAccount(credential!.account_id))?.password_hash!==credential!.password_hash){await auth.logout(session.token);return json(401,{error:'The login or password is incorrect.'});}
- return sessionResponse(request,session);
+ // The automatic account the device was in joins the account it signed in to, instead of being left behind.
+ const merged=await auth.mergeCurrentSession(request.headers.get(CURRENT_SESSION),credential!.account_id);
+ return sessionResponse(request,session,200,merged);
 }
 
 async function manageCredential(request:Request,db:D1Database,auth:AccountAuth,credentials:AccountPasswords):Promise<Response>{
@@ -58,8 +61,8 @@ async function manageCredential(request:Request,db:D1Database,auth:AccountAuth,c
  if((await credentials.byAccount(accountId))?.password_hash!==passwordHash){await auth.logout(session.token);return json(401,{error:'The current password is incorrect.'});}
  return sessionResponse(request,session);
 }
-function sessionResponse(request:Request,session:{accountId:string;token:string},status=200):Response{
+function sessionResponse(request:Request,session:{accountId:string;token:string},status=200,merged=false):Response{
  const native=!request.headers.has('origin')&&!request.headers.has('sec-fetch-site');
- return json(status,native?session:{accountId:session.accountId},{'set-cookie':sessionCookie(session.token)});
+ return json(status,{...native?session:{accountId:session.accountId},...merged?{merged:true}:{}},{'set-cookie':sessionCookie(session.token)});
 }
 function limited():Response{return json(429,{error:'Too many sign-in attempts. Try again later.'},{'retry-after':'900'});}

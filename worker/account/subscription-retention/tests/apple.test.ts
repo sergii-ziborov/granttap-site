@@ -53,6 +53,16 @@ test("verified Apple history must be complete and belong to this account", async
   await expect(billing().unusedHistory(account, "original")).rejects.toThrow("invalid signature");
 });
 
+test("a purchase made in an automatic account merged into this one counts as this account's", async () => {
+  const merged = "87654321-4321-4321-8321-210987654321";
+  vi.spyOn(AppStoreServerAPIClient.prototype, "getTransactionHistory").mockResolvedValue(response);
+  vi.spyOn(SignedDataVerifier.prototype, "verifyAndDecodeTransaction")
+    .mockResolvedValue({ ...transaction, appAccountToken: merged.toUpperCase() });
+  expect(await billing().unusedHistory(account, "original")).toBe(false);
+  expect(await billing().unusedHistory(account, "original", [merged])).toBe(true);
+  expect(await billing().unusedHistory(account, "original", ["11111111-1111-4111-8111-111111111111"])).toBe(false);
+});
+
 test("history pagination is bounded and cannot skip a previously redeemed offer", async () => {
   const query = vi.spyOn(AppStoreServerAPIClient.prototype, "getTransactionHistory");
   const decode = vi.spyOn(SignedDataVerifier.prototype, "verifyAndDecodeTransaction").mockResolvedValue(transaction);

@@ -37,7 +37,8 @@ describe("account HTTP boundary", () => {
     const me = await routeAccountApi(new Request(base + "me", {
       headers: { authorization: `Bearer ${account.token}` },
     }), auth);
-    expect(await me?.json()).toEqual({ accountId: account.accountId });
+    // A passkey account is never automatic: only a computer's own account without a credential is.
+    expect(await me?.json()).toEqual({ accountId: account.accountId, automatic: false });
 
     const replay = await routeAccountApi(post("registration/verify", {
       ceremonyId: options.ceremonyId, response: { id: "credential" },

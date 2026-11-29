@@ -46,7 +46,7 @@ codex plugin marketplace add sergii-ziborov/granttap-mcp
 codex plugin add granttap@granttap
 ```
 
-На странице plugin откройте **Try now → Connect GrantTap to this computer** либо доступную connection card. Внутри неё находятся status, Add a device и Connect with passkey. GrantTap phones не обязаны отображаться в списке Codex Connected accounts: это разные подключения.
+На странице plugin откройте **Try now → Connect GrantTap to this computer** либо доступную connection card. Внутри неё находятся status, Add a phone (QR) и Add a passkey or login. GrantTap phones не обязаны отображаться в списке Codex Connected accounts: это разные подключения.
 
 Codex может потребовать доверить точные GrantTap hooks. Откройте предусмотренный review в GrantTap Settings → This Mac → Codex hooks либо native `/hooks`, изучите definitions и следуйте подтверждённому next action. Установка определения не равна native trust. Не включайте глобальное разрешение всех hooks ради быстрого прохождения настройки.
 

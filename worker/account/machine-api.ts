@@ -1,4 +1,4 @@
-import { AccountAuth } from "./auth";
+import { AccountAuth, isLimitedSession } from "./auth";
 import { AccountMachines } from "./machines";
 import { bearerToken, boundedJSON, json, sessionToken, UUID } from "./http";
 
@@ -36,8 +36,8 @@ export async function routeMachineApi(
           : json(401, { error: "Machine access revoked." });
     }
     if (action === "machine/requests" && request.method === "GET") {
-      const requests = await machines.pending(token);
-      return requests ? json(200, { requests }) : json(401, { error: "Machine access revoked." });
+      const pending = await machines.pending(token);
+      return pending ? json(200, pending) : json(401, { error: "Machine access revoked." });
     }
     const match = action.match(/^machine\/requests\/([^/]+)\/offer$/);
     if (match && request.method === "POST" && UUID.test(match[1])) {
@@ -49,8 +49,16 @@ export async function routeMachineApi(
     return json(405, { error: "Method not allowed." });
   }
 
-  const accountId = await auth.accountForToken(sessionToken(request));
-  if (!accountId) return json(401, { error: "Sign in required." });
+  const session = await auth.sessionInfo(sessionToken(request));
+  if (!session) return json(401, { error: "Sign in required." });
+  const accountId = session.accountId;
+  // A session that never presented the account's credential reaches no computer through it and removes none.
+  const reaching = request.method === "DELETE" ? /^machines\/[^/]+$/.test(action)
+    : request.method === "POST" && /^machines\/[^/]+\/requests$/.test(action);
+  if (reaching && isLimitedSession(session)) {
+    return json(403, { code: "full_session_required",
+      error: "Sign in with your passkey or password to reach or remove this account's computers." });
+  }
   if (action === "machines") {
     if (request.method === "GET") {
       const params = new URL(request.url).searchParams;

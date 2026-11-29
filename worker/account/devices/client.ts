@@ -1,7 +1,8 @@
 import { bearerToken, sessionToken } from "../http";
 
 export type DeviceKind = "browser" | "iphone" | "ipad" | "mac" | "app" | "unknown";
-export type SignInMethod = "passkey" | "password" | "qr" | "token" | "invite";
+/** `pairing`: a phone that signed in by scanning a computer's pairing QR (`../automatic/redeem.ts`). */
+export type SignInMethod = "passkey" | "password" | "qr" | "token" | "invite" | "pairing";
 export type SessionDetails = { kind: DeviceKind; name: string; signIn: SignInMethod; delegated: boolean };
 export type HeaderSource = { get(name: string): string | null };
 

@@ -3,6 +3,7 @@ import type { JWSTransactionDecodedPayload } from "@apple/app-store-server-libra
 import { SubscriptionRetention } from "../subscription-retention";
 import { launchOffer } from "../../../app/ProductOffer";
 import { REVIEW_ACCESS_LEASE, reviewAccess, type ReviewAccess } from "../review-access";
+import { aliasTarget } from "../merge";
 
 const products: Record<string, number> = Object.fromEntries(
   launchOffer.plans.map(plan => [plan.productId, plan.computers]));
@@ -23,15 +24,16 @@ export class ManagedSubscriptions {
   constructor(private readonly db: D1Database, private readonly now: () => number = Date.now,
               private readonly review: ReviewAccess = reviewAccess()) {}
 
+  /** The purchase that grants the account's plan (`activeReceipt`), or else its latest one. */
   async originalTransaction(accountId: string): Promise<string | null> {
-    const row = await this.db.prepare(`SELECT original_id FROM account_subscriptions
-      WHERE account_id=? ORDER BY purchase_date DESC,signed_date DESC LIMIT 1`)
-      .bind(accountId).first<{ original_id: string }>();
+    const row = await this.db.prepare(`SELECT original_id FROM account_subscriptions WHERE account_id=?
+      ORDER BY (revoked=0 AND expires_at>?) DESC,seat_limit DESC,expires_at DESC,purchase_date DESC,signed_date DESC LIMIT 1`)
+      .bind(accountId, this.now()).first<{ original_id: string }>();
     return row?.original_id ?? null;
   }
 
   async acceptVerified(accountId: string, receipt: JWSTransactionDecodedPayload): Promise<boolean> {
-    if (!this.acceptable(accountId, receipt, "Production")) return false;
+    if (!await this.acceptable(accountId, receipt, "Production")) return false;
     const changed = await this.store("production", accountId, receipt);
     await new SubscriptionRetention(this.db, this.now).recordVerifiedPurchase(accountId, receipt);
     return changed;
@@ -43,18 +45,31 @@ export class ManagedSubscriptions {
    * is never sent to Apple's production API or offered retention pricing.
    */
   async acceptSandbox(accountId: string, receipt: JWSTransactionDecodedPayload): Promise<boolean> {
-    if (!this.acceptable(accountId, receipt, "Sandbox")) return false;
+    if (!await this.acceptable(accountId, receipt, "Sandbox")) return false;
     return this.store("sandbox", accountId, receipt);
   }
 
-  private acceptable(accountId: string, receipt: JWSTransactionDecodedPayload, environment: string): boolean {
+  /**
+   * The account a receipt's `appAccountToken` names now: the account itself, or the one an automatic account
+   * was merged into. Apple keeps the UUID the purchase was made with.
+   */
+  async receiptOwner(receipt: JWSTransactionDecodedPayload): Promise<string | null> {
+    const token = receipt.appAccountToken?.toLowerCase();
+    return token ? await aliasTarget(this.db, token) ?? token : null;
+  }
+
+  async belongsTo(accountId: string, receipt: JWSTransactionDecodedPayload): Promise<boolean> {
+    return (await this.receiptOwner(receipt)) === accountId.toLowerCase();
+  }
+
+  private async acceptable(accountId: string, receipt: JWSTransactionDecodedPayload, environment: string) {
     const limit = receipt.productId && products[receipt.productId];
-    return !(!limit || receipt.appAccountToken?.toLowerCase() !== accountId.toLowerCase()
+    return !(!limit
       || receipt.bundleId !== "com.ziborov.granttap" || receipt.type !== "Auto-Renewable Subscription"
       || receipt.environment !== environment
       || !receipt.originalTransactionId || !receipt.transactionId
       || !finite(receipt.expiresDate) || !finite(receipt.purchaseDate) || !finite(receipt.signedDate)
-      || receipt.signedDate > this.now() + 60_000);
+      || receipt.signedDate > this.now() + 60_000) && await this.belongsTo(accountId, receipt);
   }
 
   private async store(environment: Environment, accountId: string, receipt: JWSTransactionDecodedPayload) {
@@ -75,12 +90,17 @@ export class ManagedSubscriptions {
     return result.meta.changes === 1;
   }
 
+  /**
+   * The plan the account holds now. An account can hold several purchases, one per original transaction: bought
+   * with another Apple ID, or brought in by an automatic account merged into it. A refunded or expired one never
+   * hides an active one; among active ones the most computers win, then the latest expiry.
+   */
   private async activeReceipt(environment: Environment, accountId: string): Promise<ReceiptRow | null> {
-    const receipt = await this.db.prepare(`SELECT seat_limit,expires_at,signed_date,revoked,product_id,is_trial
-      FROM ${tables[environment]} WHERE account_id=? ORDER BY purchase_date DESC,signed_date DESC LIMIT 1`)
-      .bind(accountId).first<ReceiptRow>();
-    return receipt && products[receipt.product_id] === receipt.seat_limit
-      && !receipt.revoked && receipt.expires_at > this.now() ? receipt : null;
+    const receipts = await this.db.prepare(`SELECT seat_limit,expires_at,signed_date,revoked,product_id,is_trial
+      FROM ${tables[environment]} WHERE account_id=? AND revoked=0 AND expires_at>?
+      ORDER BY seat_limit DESC,expires_at DESC,purchase_date DESC,signed_date DESC`)
+      .bind(accountId, this.now()).all<ReceiptRow>();
+    return receipts.results.find(receipt => products[receipt.product_id] === receipt.seat_limit) ?? null;
   }
 
   /** A production plan wins, then a sandbox plan, then an operator's tester grant, then App Review access. */
@@ -109,9 +129,8 @@ export class ManagedSubscriptions {
     const current = right.review ? "1" : right.source === "beta"
       ? `EXISTS(SELECT 1 FROM account_beta_relay_grants WHERE account_id=? AND expires_at=?
           AND revoked_at IS NULL AND expires_at>?)`
-      : `EXISTS(SELECT 1 FROM (SELECT signed_date,revoked,expires_at FROM ${tables[right.environment ?? "production"]}
-          WHERE account_id=? ORDER BY purchase_date DESC,signed_date DESC LIMIT 1)
-          WHERE signed_date=? AND revoked=0 AND expires_at>?)`;
+      : `EXISTS(SELECT 1 FROM ${tables[right.environment ?? "production"]}
+          WHERE account_id=? AND signed_date=? AND revoked=0 AND expires_at>?)`;
     const expiry = Math.min(right.expiresAt, now + 5 * 60_000);
     // The count and insertion share one SQLite statement; two last-slot requests cannot both win.
     const result = await this.db.prepare(`

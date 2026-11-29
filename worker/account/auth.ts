@@ -14,7 +14,8 @@ const SESSION_MS = 30 * 24 * 60 * 60_000;
 
 export type Ceremony = {
   id: string;
-  kind: "registration" | "authentication";
+  /** `add-passkey` adds a passkey to the existing automatic account `accountId` instead of creating one. */
+  kind: "registration" | "authentication" | "add-passkey";
   challenge: string;
   accountId: string | null;
   expiresAt: number;
@@ -30,6 +31,17 @@ export type StoredCredential = {
 
 export type SessionRecord = { accountId: string; expiresAt: number; loginTokenId?: string;
   delegated?: boolean; signIn?: string | null };
+
+/**
+ * A delegated session that is neither a sign-in token (App Review) nor a browser the account's phone approved by
+ * QR: a phone that joined an account with a credential by scanning one computer's QR (sign-in `pairing`), or a
+ * session that an automatic account carried into such an account. It never presented the account's passkey or
+ * password, so besides what every delegated session cannot do it may not reach the account's computers through
+ * recovery requests, sign devices out, turn computers off, delete the account, or read or change its web key.
+ */
+export function isLimitedSession(session: SessionRecord): boolean {
+  return !!session.delegated && !session.loginTokenId && session.signIn !== "qr";
+}
 export type StoredSessionDetails = SessionDetails & { id: string; createdAt: number };
 
 export interface AccountStore {
@@ -44,6 +56,12 @@ export interface AccountStore {
   saveSessionDetails?(hash: string, details: StoredSessionDetails): Promise<void>;
   touchSession?(hash: string, now: number): Promise<void>;
   deleteAccount(accountId: string): Promise<void>;
+  /** True for an account a computer created for itself that has no passkey and no password yet. */
+  automatic?(accountId: string): Promise<boolean>;
+  /** Adds a passkey to an existing account while it is automatic; false otherwise. */
+  addPasskey?(accountId: string, credential: StoredCredential): Promise<boolean>;
+  /** Merges the automatic account `fromId` into `intoId` and ends the session `replaced` in the same transaction. */
+  mergeAutomatic?(fromId: string, intoId: string, replaced: string): Promise<boolean>;
 }
 
 export interface PasskeyVerifier {
@@ -99,7 +117,21 @@ export class AccountAuth {
   ) {}
 
   async registrationOptions() {
-    const accountId = randomUUID();
+    return this.passkeyOptions(randomUUID(), "registration");
+  }
+
+  /** Starts adding a passkey to an automatic account. Null once the account has a passkey or a password. */
+  async addPasskeyOptions(accountId: string) {
+    return await this.isAutomatic(accountId) ? this.passkeyOptions(accountId, "add-passkey") : null;
+  }
+
+  /** `addPasskeyOptions` for the account of a full session (not a sign-in token or delegated session). */
+  async sessionPasskeyOptions(token: string) {
+    const session = await this.sessionInfo(token);
+    return session && !session.loginTokenId && !session.delegated ? this.addPasskeyOptions(session.accountId) : null;
+  }
+
+  private async passkeyOptions(accountId: string, kind: "registration" | "add-passkey") {
     const options = await generateRegistrationOptions({
       rpName: "GrantTap",
       rpID: RP_ID,
@@ -110,23 +142,44 @@ export class AccountAuth {
       supportedAlgorithmIDs: [-7],
     });
     const ceremonyId = randomUUID();
-    await this.store.saveCeremony({ id: ceremonyId, kind: "registration",
+    await this.store.saveCeremony({ id: ceremonyId, kind,
       challenge: options.challenge, accountId, expiresAt: this.now() + CEREMONY_MS });
     return { ceremonyId, options };
   }
 
-  async completeRegistration(ceremonyId: string, response: { id: string }, details?: SessionDetails) {
+  /**
+   * Finishes a passkey registration: a new account with its first passkey, or a passkey added to an automatic
+   * account. With `addingTo`, only an add-passkey ceremony of that account is accepted.
+   */
+  async completeRegistration(ceremonyId: string, response: { id: string }, details?: SessionDetails, addingTo?: string) {
     const ceremony = await this.store.consumeCeremony(ceremonyId);
-    if (!ceremony || ceremony.kind !== "registration" || !ceremony.accountId
-      || ceremony.expiresAt <= this.now()) return null;
+    const adding = ceremony?.kind === "add-passkey";
+    if (!ceremony || (!adding && ceremony.kind !== "registration") || !ceremony.accountId
+      || ceremony.expiresAt <= this.now()
+      || (addingTo !== undefined && (!adding || ceremony.accountId !== addingTo))) return null;
     try {
       const result = await this.verifier.register(response, ceremony.challenge);
       if (!result.verified || !result.credential || result.credential.id !== response.id) return null;
-      const saved = await this.store.createAccount(ceremony.accountId, {
-        ...result.credential, accountId: ceremony.accountId,
-      });
+      const credential = { ...result.credential, accountId: ceremony.accountId };
+      const saved = adding ? await this.store.addPasskey?.(ceremony.accountId, credential) ?? false
+        : await this.store.createAccount(ceremony.accountId, credential);
       return saved ? this.createSession(ceremony.accountId, details) : null;
     } catch { return null; }
+  }
+
+  async isAutomatic(accountId: string): Promise<boolean> {
+    return await this.store.automatic?.(accountId) ?? false;
+  }
+
+  /**
+   * A device signed in to `accountId` with a passkey or password while it held the full session `current` of
+   * another account. When that account is automatic it is merged into `accountId`, and `current` ends with it:
+   * the device uses its new session. True when merged.
+   */
+  async mergeCurrentSession(current: string | null, accountId: string): Promise<boolean> {
+    const session = current ? await this.sessionInfo(current) : null;
+    if (!current || !session || session.loginTokenId || session.delegated || session.accountId === accountId) return false;
+    return await this.store.mergeAutomatic?.(session.accountId, accountId, tokenHash(current)) ?? false;
   }
 
   async authenticationOptions() {

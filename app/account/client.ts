@@ -1,13 +1,22 @@
 /** Same-origin account API calls. The session lives in an HttpOnly cookie; no token reaches this code. */
 export type Device = { type: "session" | "computer"; id: string;
   kind: "browser" | "iphone" | "ipad" | "mac" | "app" | "unknown" | "computer"; name: string;
-  signIn: "passkey" | "password" | "qr" | "token" | "invite" | null; createdAt: number | null;
+  signIn: "passkey" | "password" | "qr" | "token" | "invite" | "pairing" | null; createdAt: number | null;
   lastSeenAt: number | null; expiresAt: number | null; current: boolean; delegated: boolean;
   /** Signed in before sessions recorded their details; `createdAt` then comes from its 30-day expiry. */
   older?: boolean; encryptionKeyId?: string | null };
 export type Summary = { accountId: string; createdAt: number;
   session: { id: string | null; signIn: Device["signIn"]; delegated: boolean };
   methods: { passkeys: number; password: string | null; signInTokens: number } };
+
+/**
+ * The account service lets a browser approved by QR, and a delegated session that is not App Review's sign-in
+ * token (a phone that joined by scanning a computer's QR, or one an automatic account carried in), only read the
+ * account: neither can delete it.
+ */
+export function canDeleteAccount(session: Summary["session"]): boolean {
+  return session.signIn !== "qr" && !(session.delegated && session.signIn !== "token");
+}
 export type WebKeyStatus = { stored: false } | { stored: true; createdAt: number; storedFrom: string;
   computers: Array<{ computerId: string; name: string | null; recipientKeyId: string }> };
 export type ApiResult<T> = { ok: boolean; status: number; body: T };
