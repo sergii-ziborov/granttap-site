@@ -33,7 +33,7 @@ GrantTap brings these decisions to the phone and keeps them per chat. Each chat 
 
 Above the chat sits the project. Mesh Governance lets you allow, ask or deny skills, MCP servers and shell access for a whole Mesh, and each linked computer reports whether it applied those rules. A project's deny rule and the global pause win over any chat's mode, and the guide is explicit that Allow all actions in a chat does not switch off Governance or widen Codex's own workspace sandbox. When you start a Task from the phone, New Task also offers Claude's own permission mode, and the first turn runs in the mode you chose. The [questions and approvals chapter](/guide/questions-approvals) and the [Governance chapter](/guide/governance) describe both layers, and [Mesh](/project-mesh) explains the project scope.
 
-One fix in this area is not released yet. Version 1.0.9 for iPhone and iPad, submitted to App Review on November 30, keeps approval modes as you set them when you pair a second computer; until Apple approves it, check a chat's mode after adding a computer.
+One fix in this area was still in App Review when this story was written: version 1.0.9 for iPhone and iPad, submitted on November 30, keeps approval modes as you set them when you pair a second computer. Update, November 30, 2026: 1.0.9 has been on the App Store since November 30; with an older version, check a chat's mode after adding a computer.
 
 ## A short checklist
 

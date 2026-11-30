@@ -11,12 +11,12 @@
         "ru": "GrantTap 1.0.8: одобряйте и направляйте coding-агентов с телефона"
       },
       "words": {
-        "en": 1386,
-        "ru": 1196
+        "en": 1425,
+        "ru": 1235
       },
       "characters": {
-        "en": 7760,
-        "ru": 7952
+        "en": 7956,
+        "ru": 8140
       },
       "images": [
         "/blog/november2026-ai/granttap-cover.webp",
@@ -33,12 +33,12 @@
         "ru": "Режимы разрешений coding-агента: доверие под задачу"
       },
       "words": {
-        "en": 1137,
-        "ru": 1009
+        "en": 1154,
+        "ru": 1024
       },
       "characters": {
-        "en": 6552,
-        "ru": 6873
+        "en": 6646,
+        "ru": 6965
       },
       "images": [
         "/blog/november2026-ai/permissions-cover.webp",

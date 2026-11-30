@@ -68,19 +68,22 @@ describe("November 22–30 AI agent stories", () => {
     }
   });
 
-  it("states GrantTap versions and availability as of November 30 and keeps testing features unreleased", () => {
+  it("states GrantTap versions and availability as of November 30, notes 1.0.9's release and keeps testing features unreleased", () => {
     const en = prose(granttapStory, "en"), ru = prose(granttapStory, "ru");
-    for (const fact of ["1.0.8, was published on November 28, 2026", "submitted to App Review on November 30 and is in review", "version 1.0.7", "0.8.218", "0.8.215 or newer", "Engine 0.1.10 with Weavatrix 2.17.18", "0.8.216 or newer", "TestFlight testing and not on the App Store yet", "$4.99", "$7.99", "$13.99", "$39.99", "7-day free trial"]) {
+    for (const fact of ["Version 1.0.8 was published on November 28, 2026", "Update, November 30, 2026: Apple approved 1.0.9 the same day, and it has been on the App Store since November 30", "so QR sign-in is no longer in testing", "version 1.0.7", "0.8.218", "0.8.215 or newer", "Engine 0.1.10 with Weavatrix 2.17.18", "0.8.216 or newer", "TestFlight testing and not on the App Store yet", "$4.99", "$7.99", "$13.99", "$39.99", "7-day free trial"]) {
       expect(en).toContain(fact);
     }
-    for (const fact of ["1.0.8, опубликована 28 ноября 2026 года", "отправлена в App Review 30 ноября и находится на проверке", "0.8.218", "Engine 0.1.10 с Weavatrix 2.17.18", "ещё не вышли в App Store", "$4,99"]) {
+    for (const fact of ["Версия 1.0.8 опубликована 28 ноября 2026 года", "Дополнение от 30 ноября 2026 года: Apple одобрила 1.0.9 в тот же день, и она в App Store с 30 ноября", "вход по QR больше не в тестировании", "0.8.218", "Engine 0.1.10 с Weavatrix 2.17.18", "ещё не вышла в App Store", "$4,99"]) {
       expect(ru).toContain(fact);
     }
     expect(en).toContain("if granttap.com is ever hacked, your conversations with your coding agents could be read without encryption");
     expect(ru).toContain("если granttap.com когда-нибудь взломают, ваши разговоры с агентами могут прочитать без шифрования");
+    expect(en).not.toMatch(/1\.0\.9[^.]*is in review|update the app to 1\.0\.8/);
+    expect(ru).not.toMatch(/1\.0\.9[^.]*находится на проверке|обновите приложение до 1\.0\.8/);
     for (const article of novemberAiStories) {
       const text = prose(article, "en") + prose(article, "ru");
-      expect(text).not.toMatch(/1\.0\.9 (is|was) (released|published|available)|video .{0,40}(is|now) available|1\.0\.10/);
+      expect(text).not.toMatch(/video .{0,40}(is|now) available|1\.0\.10/);
+      expect(text).not.toMatch(/until Apple approves|пока Apple (её )?не одобри/);
     }
   });
 

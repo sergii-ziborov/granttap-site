@@ -12,6 +12,7 @@ the customer document entry point in both supported languages.
 the next iPhone update. Its App Store column lists only what the published
 version contains; the next-update column names a version only as submitted to App
 Review (from `releaseAvailability.ios.inReview`), never as released, and gives no
-release date. The helper column and the npm link use `helperRelease` in `index.ts`;
+release date; with no version in App Review it names none, its status says the
+items are in testing, and it lists only TestFlight work. The helper column and the npm link use `helperRelease` in `index.ts`;
 set it to what `npm view granttap-mcp version` reports. The Mac line follows
 `releaseAvailability.mac`. Tests: `tests/whatsNew.test.ts` and `tests/coverage/home.test.tsx`.

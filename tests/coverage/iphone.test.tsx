@@ -6,16 +6,17 @@ import { appStoreListingURL, availabilityNote, installationAction, releaseAvaila
 test("iPhone page links the App Store release, shows real captures and answers common questions", async () => {
   const { container } = render(await IPhonePage({ searchParams: Promise.resolve({}) }));
   expect(screen.getByRole("heading", { level: 1, name: "GrantTap for iPhone" })).toBeTruthy();
-  expect(screen.getByText(/1\.0\.8 for iPhone and iPad is a free download on the App Store\. .*Version 1\.0\.9 was submitted to App Review on November 30, 2026\./)).toBeTruthy();
+  expect(screen.getByText(/1\.0\.9 for iPhone and iPad is a free download on the App Store\. Subscriptions are purchased through Apple in the app\.$/)).toBeTruthy();
   expect(screen.queryByText(/for iPhone and iPad (is in|was submitted to) App Review/)).toBeNull();
   const installs = screen.getAllByRole("link", { name: "Download on the App Store" });
   expect(installs.length).toBeGreaterThanOrEqual(2);
   expect(installs.every(link => link.getAttribute("href") === appStoreListingURL)).toBe(true);
-  const news = screen.getByRole("region", { name: "What’s new in GrantTap\u00a01.0.8" });
-  expect(within(news).getByRole("heading", { name: "iPhone and iPad · 1.0.8" })).toBeTruthy();
+  const news = screen.getByRole("region", { name: "What’s new in GrantTap\u00a01.0.9" });
+  expect(within(news).getByRole("heading", { name: "iPhone and iPad · 1.0.9" })).toBeTruthy();
   expect(within(news).getByText("On the App Store")).toBeTruthy();
   expect(within(news).getByRole("heading", { name: "Next iPhone update" })).toBeTruthy();
-  expect(within(news).getByText("Version 1.0.9 in App Review")).toBeTruthy();
+  expect(within(news).getByText("In testing")).toBeTruthy();
+  expect(within(news).queryByText(/App Review/)).toBeNull();
   expect(within(news).getByText(/Mac: GrantTap 1\.0\.7 is now on the Mac App Store, released on November 27, 2026/)).toBeTruthy();
   const gallery = screen.getByRole("heading", { name: "The real app" }).parentElement!;
   expect(within(gallery).getAllByRole("img")).toHaveLength(6);

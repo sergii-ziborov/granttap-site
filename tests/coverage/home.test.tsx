@@ -49,20 +49,20 @@ test("renders the Personal product journey and locale control", async () => {
   expect(screen.getByRole("link", { name: "RU — Switch to Russian" }).getAttribute("href")).toBe("/?lang=ru");
 });
 
-test("the home page says GrantTap is on the App Store, 1.0.9 is in review and Mac is on the Mac App Store", async () => {
+test("the home page says GrantTap 1.0.9 is on the App Store, the next update is in testing and Mac is on the Mac App Store", async () => {
   render(await Home({ searchParams: Promise.resolve({}) }));
   expect(screen.getByText("Now on the App Store for iPhone and iPad")).toBeTruthy();
-  expect(screen.getByText(/Version 1\.0\.8 · Free download/)).toBeTruthy();
+  expect(screen.getByText(/Version 1\.0\.9 · Free download/)).toBeTruthy();
   expect(screen.getByRole("link", { name: "What’s new ↓" }).getAttribute("href")).toBe("#whats-new");
-  const news = screen.getByRole("region", { name: "What’s new in GrantTap\u00a01.0.8" });
+  const news = screen.getByRole("region", { name: "What’s new in GrantTap\u00a01.0.9" });
   expect(within(news).getAllByRole("article")).toHaveLength(3);
-  expect(within(news).getByText(/on the App Store since November 13, 2026\. Version 1\.0\.8 arrived on November 28, 2026/)).toBeTruthy();
+  expect(within(news).getByText(/on the App Store since November 13, 2026\. Version 1\.0\.9 arrived on November 30, 2026/)).toBeTruthy();
   expect(within(news).getByRole("link", { name: "Download on the App Store" }).getAttribute("href")).toBe("https://apps.apple.com/app/id6809739366");
-  expect(within(news).getByRole("heading", { name: "GrantTap MCP 0.8.217" })).toBeTruthy();
+  expect(within(news).getByRole("heading", { name: "GrantTap MCP 0.8.218" })).toBeTruthy();
   expect(within(news).getByText("On npm for your computer")).toBeTruthy();
   expect(within(news).getByRole("link", { name: "See the full version history →" }).getAttribute("href")).toBe("/support#version-history");
-  expect(within(news).getByText("Version 1.0.9 in App Review")).toBeTruthy();
-  expect(within(news).queryByText("After Apple approves it")).toBeNull();
+  expect(within(news).getByText("In testing")).toBeTruthy();
+  expect(within(news).queryByText(/in App Review/)).toBeNull();
   const availability = document.getElementById("availability")!;
   expect(within(availability).getByRole("heading", { name: "Get GrantTap on the App Store." })).toBeTruthy();
   expect(within(availability).getByText(/Mac: GrantTap 1\.0\.7 is now on the Mac App Store, released on November 27, 2026, with Mac Local as a one-time purchase in the app\.$/)).toBeTruthy();

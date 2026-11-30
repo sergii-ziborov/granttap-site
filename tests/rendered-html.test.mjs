@@ -49,10 +49,10 @@ test("server-renders one Personal product", async () => {
   assert.match(html, /Get GrantTap on the App Store\./);
   assert.match(html, /href="https:\/\/apps\.apple\.com\/app\/id6809739366"[^>]*>Download on the App Store</);
   assert.match(html, /Now on the App Store for iPhone and iPad/);
-  assert.match(html, /What’s new in GrantTap\u00a01\.0\.8/);
-  assert.match(html, /Version 1\.0\.9 in App Review/);
-  assert.match(html, /GrantTap MCP 0\.8\.217/);
-  assert.doesNotMatch(html, /GrantTap MCP 0\.8\.203|GrantTap\u00a01\.0\.4|Version 1\.0\.5 in App Review/);
+  assert.match(html, /What’s new in GrantTap\u00a01\.0\.9/);
+  assert.match(html, /In testing/);
+  assert.match(html, /GrantTap MCP 0\.8\.218/);
+  assert.doesNotMatch(html, /GrantTap MCP 0\.8\.217|GrantTap\u00a01\.0\.8|Version 1\.0\.\d+ in App Review/);
   assert.match(html, /src="\/brand\/app-store-badge\.svg"/);
   assert.match(html, /Mac: GrantTap 1\.0\.7 is now on the Mac App Store, released on November 27, 2026, with Mac Local as a one-time purchase in the app\./);
   assert.match(html, /GrantTap on Mac · On the Mac App Store/);
@@ -76,8 +76,9 @@ test("Russian homepage is complete in server HTML with matching SEO metadata", a
   assert.match(html, /<main lang="ru">/);
   assert.match(html, /Под рукой на iPhone/);
   assert.match(html, /Уже в App Store для iPhone и iPad/);
-  assert.match(html, /Что нового в GrantTap\u00a01\.0\.8/);
-  assert.match(html, /Версия 1\.0\.9 на проверке App Review/);
+  assert.match(html, /Что нового в GrantTap\u00a01\.0\.9/);
+  assert.match(html, /В тестировании/);
+  assert.doesNotMatch(html, /Версия 1\.0\.\d+ на проверке App Review/);
   assert.match(html, /Mac: GrantTap 1\.0\.7 теперь в Mac App Store/);
   assert.doesNotMatch(html, /Mac: GrantTap 1\.0\.[0-9] на проверке App Review/);
   assert.doesNotMatch(html, /GrantTap доступен по приглашению в TestFlight/);

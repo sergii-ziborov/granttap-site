@@ -5,7 +5,7 @@ This story describes GrantTap as it stands on November 30, 2026, and nothing bey
 
 ## Where GrantTap stands on November 30
 
-GrantTap for iPhone and iPad is a free download on the App Store. The current version, 1.0.8, was published on November 28, 2026. Version 1.0.9 was submitted to App Review on November 30 and is in review; we will not describe its features as released until Apple approves it. GrantTap for Mac is on the Mac App Store as version 1.0.7. On each computer where agents work, the helper is GrantTap MCP, installed from npm; version 0.8.218 was published there on November 30, and an installed helper keeps itself current.
+GrantTap for iPhone and iPad is a free download on the App Store. Version 1.0.8 was published on November 28, 2026, and version 1.0.9 was submitted to App Review on November 30. Update, November 30, 2026: Apple approved 1.0.9 the same day, and it has been on the App Store since November 30. GrantTap for Mac is on the Mac App Store as version 1.0.7. On each computer where agents work, the helper is GrantTap MCP, installed from npm; version 0.8.218 was published there on November 30, and an installed helper keeps itself current.
 
 GrantTap works with Claude Code, Codex, Cursor and Grok Build on your own computer. It does not run models, sell tokens or proxy provider access: your Claude, OpenAI, Cursor or xAI account keeps its own plan, limits and terms. Managed connection plans are sold through Apple in the iPhone and iPad app: Personal is $4.99 a month for two computers, Personal Plus $7.99 for five and Fleet $13.99 for fifteen, each starting with Apple's 7-day free trial for new subscribers. Mac Local is a one-time $39.99 purchase in the Mac app for local control and your own relay. These are US prices; the App Store shows the price in your storefront. The details are on the [pricing page](/pricing).
 
@@ -45,13 +45,13 @@ Chats can also be read in a browser at [granttap.com/control](/control), but onl
 
 ## What is still in testing
 
-Two things are in TestFlight testing and not on the App Store yet. Sending a video to an agent, with its frames sent as pictures, is being tested; there is no release date for it yet.
+Sending a video to an agent, with its frames sent as pictures, is in TestFlight testing and not on the App Store yet; there is no release date for it yet. The next update, also in testing, lets you give the chat key for browsers from Devices.
 
-Signing a computer in to your account by scanning its pairing QR is part of version 1.0.9, which is in App Review; it also needs GrantTap MCP 0.8.216 or newer on the computer. Until 1.0.9 is approved, a scan pairs the phone with the computer as before, and you sign in with a passkey or login. Both features will reach the App Store with a following update, not before.
+Signing a computer in to your account by scanning its pairing QR is part of version 1.0.9, which was in App Review when this story was written. Update, November 30, 2026: 1.0.9 has been on the App Store since November 30, so QR sign-in is no longer in testing. It needs GrantTap 1.0.9 on the phone and GrantTap MCP 0.8.216 or newer on the computer; with an older app or helper, a scan pairs the phone with the computer as before, and you sign in with a passkey or login.
 
 ## What to do next
 
-If you already use GrantTap, update the app to 1.0.8 and let the helper update itself, then open Usage and a chat's live map: those are the two quickest ways to see what changed.
+If you already use GrantTap, update the app (to 1.0.9 since November 30) and let the helper update itself, then open Usage and a chat's live map: those are the two quickest ways to see what changed.
 
 If you have not tried it, install the helper on one computer, link the phone and keep the first chat on its most careful approval mode until you know how your agent behaves. The [quick start](/guide/quick-start) covers each step.
 `;
