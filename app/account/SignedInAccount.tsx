@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
+import { AccountTabs } from "./AccountTabs";
 import { BrowserChats } from "./BrowserChats";
 import { accountApi, canDeleteAccount, loadSignedIn, shortDate, type Device, type Summary, type WebKeyStatus } from "./client";
 import { ComputerPublishing } from "./ComputerPublishing";
@@ -10,15 +11,13 @@ import { EncryptionKey } from "./EncryptionKey";
 import { SubscriptionSupport } from "./SubscriptionSupport";
 
 type Loaded = { summary: Summary; devices: Device[]; key: WebKeyStatus };
-const ORDER = ["account", "methods", "devices", "key", "subscription", "danger"] as const;
-
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return <section id={id} className="account-section" aria-labelledby={id + "-title"}>
     <h2 id={id + "-title"}>{title}</h2>{children}
   </section>;
 }
 
-/** The signed-in account: the way into chats, then identity, sign-in methods, devices, chat key, subscription and deletion. */
+/** The signed-in account in tabs: chats and their key, devices, sign-in methods, subscription, and the account itself. */
 export function SignedInAccount({ locale, accountId, notice, onSignedOut }: { locale: "en" | "ru"; accountId: string;
   notice?: string; onSignedOut: () => void }) {
   const t = accountCopy[locale];
@@ -60,13 +59,34 @@ export function SignedInAccount({ locale, accountId, notice, onSignedOut }: { lo
       </div>
       {notice && <p role="alert" className="account-error">{notice}</p>}
     </header>
-    <BrowserChats key={String(key.stored)} locale={locale} stored={key.stored} onKeyStored={reload} />
-    <div className="account-layout">
-      <nav className="account-nav" aria-label={t.sections}><ul>
-        {ORDER.map(id => <li key={id}><a href={"#" + id}>{t.nav[id]}</a></li>)}
-      </ul></nav>
-      <div className="account-sections">
-        <Section id="account" title={t.nav.account}>
+    <AccountTabs label={t.sections} tabs={[
+      { id: "chats", label: t.tabs.chats, panel: <>
+        <BrowserChats key={String(key.stored)} locale={locale} stored={key.stored} onKeyStored={reload} />
+        <Section id="key" title={t.nav.key}>
+          <EncryptionKey locale={locale} status={key} computers={computers} onChanged={reload} />
+        </Section>
+      </> },
+      { id: "devices", label: t.tabs.devices, badge: String(devices.length), panel:
+        <Section id="devices" title={t.nav.devices}>
+          <AccountDevices locale={locale} devices={devices} onChanged={reload} onSignedOut={onSignedOut} />
+        </Section> },
+      { id: "sign-in", label: t.tabs.signIn, panel:
+        <Section id="methods" title={t.nav.methods}>
+          <dl className="account-facts">
+            <div><dt>{t.passkeys}</dt><dd>{t.passkeyCount(summary.methods.passkeys)}</dd></div>
+            <div><dt>{t.password}</dt><dd>{summary.methods.password ? t.passwordSet(summary.methods.password) : t.passwordNone}</dd></div>
+            <div><dt>{t.tokens}</dt><dd>{t.tokenCount(summary.methods.signInTokens)}</dd></div>
+          </dl>
+          <p className="account-note">{t.methodsNote}</p>
+        </Section> },
+      { id: "subscription", label: t.tabs.subscription, panel:
+        <Section id="subscription" title={t.nav.subscription}>
+          {computers.length ? <ComputerPublishing key={accountId} accountId={accountId} locale={locale} busy={false}
+            machines={computers.map(device => ({ id: device.id, name: device.name }))} /> : <p className="account-note">{t.noComputers}</p>}
+          <SubscriptionSupport key={accountId + ":subscription"} locale={locale} />
+        </Section> },
+      { id: "account", label: t.tabs.account, panel: <>
+        <Section id="account-facts" title={t.nav.account}>
           <dl className="account-facts">
             <div><dt>{t.accountId}</dt><dd><code>{summary.accountId}</code>
               <button type="button" className="account-secondary compact" onClick={() => void navigator.clipboard?.writeText(summary.accountId)
@@ -76,32 +96,13 @@ export function SignedInAccount({ locale, accountId, notice, onSignedOut }: { lo
           </dl>
           <p className="account-note">{t.browserKeys}</p>
         </Section>
-        <Section id="methods" title={t.nav.methods}>
-          <dl className="account-facts">
-            <div><dt>{t.passkeys}</dt><dd>{t.passkeyCount(summary.methods.passkeys)}</dd></div>
-            <div><dt>{t.password}</dt><dd>{summary.methods.password ? t.passwordSet(summary.methods.password) : t.passwordNone}</dd></div>
-            <div><dt>{t.tokens}</dt><dd>{t.tokenCount(summary.methods.signInTokens)}</dd></div>
-          </dl>
-          <p className="account-note">{t.methodsNote}</p>
-        </Section>
-        <Section id="devices" title={t.nav.devices}>
-          <AccountDevices locale={locale} devices={devices} onChanged={reload} onSignedOut={onSignedOut} />
-        </Section>
-        <Section id="key" title={t.nav.key}>
-          <EncryptionKey locale={locale} status={key} computers={computers} onChanged={reload} />
-        </Section>
-        <Section id="subscription" title={t.nav.subscription}>
-          {computers.length ? <ComputerPublishing key={accountId} accountId={accountId} locale={locale} busy={false}
-            machines={computers.map(device => ({ id: device.id, name: device.name }))} /> : <p className="account-note">{t.noComputers}</p>}
-          <SubscriptionSupport key={accountId + ":subscription"} locale={locale} />
-        </Section>
         <Section id="danger" title={t.nav.danger}>
           <div className="account-danger-row"><div><h3>{t.deleteTitle}</h3><p className="account-note">
             {!canDelete ? summary.session.signIn === "qr" ? t.deleteDelegated : t.deleteLimited : t.deleteLead}</p></div>
             {canDelete && <ConfirmAction label={t.deleteTitle} question={t.deleteConfirm}
               confirmLabel={t.deleteTitle} cancelLabel={t.cancel} danger onConfirm={remove} />}</div>
         </Section>
-      </div>
-    </div>
+      </> },
+    ]} />
   </>;
 }

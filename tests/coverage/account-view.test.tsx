@@ -34,8 +34,14 @@ function serve(routes: Record<string, Route | Response>, signedIn = true, signIn
   });
 }
 
+/** The signed-in account shows one tab at a time; a section is reached through its tab. */
+async function openTab(name: RegExp) {
+  await userEvent.click(await screen.findByRole("tab", { name }));
+}
+
 beforeEach(() => {
   vi.restoreAllMocks();
+  window.history.replaceState(null, "", window.location.pathname + window.location.search);
   passkeys.create.mockReset(); passkeys.get.mockReset();
   Object.defineProperty(window, "PublicKeyCredential", { value: class {}, configurable: true });
 });
@@ -61,9 +67,13 @@ test("passkey sign-in opens the account sections with this browser first", async
   expect(within(chats).getByRole("button", { name: "Get the key from my iPhone" })).toBeTruthy();
   expect(within(chats).getByText(/If granttap.com is ever hacked/)).toBeTruthy();
   expect(screen.queryByRole("link", { name: "Open GrantTap Web" })).toBeNull();
-  const nav = screen.getByRole("navigation", { name: "Account sections" });
-  expect(within(nav).getAllByRole("link").map(link => link.textContent)).toEqual(
-    ["Account", "Sign-in methods", "Devices", "Encryption key", "Subscription", "Danger zone"]);
+  const tabs = screen.getByRole("tablist", { name: "Account sections" });
+  expect(within(tabs).getAllByRole("tab").map(tab => tab.textContent)).toEqual(
+    ["Chats", "Devices 3", "Sign-in", "Subscription", "Account"]);
+  expect(screen.queryByRole("region", { name: "Devices" })).toBeNull();
+  await openTab(/^Devices/);
+  expect(window.location.hash).toBe("#devices");
+  expect(screen.queryByRole("region", { name: "Chats in the browser" })).toBeNull();
   const devices = screen.getByRole("region", { name: "Devices" });
   expect(within(devices).getAllByRole("listitem")[0].textContent).toContain("This browser");
   expect(screen.getByText(/Chats encrypted · key a1b2c3/)).toBeTruthy();
@@ -92,6 +102,7 @@ test("creating an account and deleting it both ask first", async () => {
   passkeys.create.mockResolvedValue({ id: "new" });
   render(<AccountView />);
   await userEvent.click(await screen.findByRole("button", { name: "Create account with passkey" }));
+  await openTab(/^Account$/);
   const danger = await screen.findByRole("region", { name: "Danger zone" });
   await userEvent.click(within(danger).getByRole("button", { name: "Delete account" }));
   expect(within(danger).getByText(/Delete this account for good/)).toBeTruthy();
@@ -107,6 +118,7 @@ test("signs out a device, removes quiet devices and refuses deletion from a QR b
   const fetcher = serve({ [`DELETE devices/sessions/${old.id}`]: Response.json({ revoked: true }),
     "POST devices/prune": Response.json({ removed: [] }) }, true, "qr");
   render(<AccountView />);
+  await openTab(/^Devices/);
   const devices = await screen.findByRole("region", { name: "Devices" });
   await userEvent.click(within(devices).getByRole("button", { name: "Sign out: Firefox on Windows" }));
   await userEvent.click(within(devices).getAllByRole("button", { name: "Sign out" })[0]);
@@ -115,6 +127,7 @@ test("signs out a device, removes quiet devices and refuses deletion from a QR b
   expect(within(devices).getByText("Firefox on Windows", { selector: "strong" })).toBeTruthy();
   await userEvent.click(within(devices).getByRole("button", { name: "Remove 1 device" }));
   await waitFor(() => expect(fetcher).toHaveBeenCalledWith("/api/account/devices/prune", expect.objectContaining({ body: '{"inactiveDays":30}' })));
+  await openTab(/^Account$/);
   const danger = screen.getByRole("region", { name: "Danger zone" });
   expect(within(danger).queryByRole("button", { name: "Delete account" })).toBeNull();
   expect(within(danger).getByText(/signed in with a QR code/)).toBeTruthy();
@@ -125,6 +138,7 @@ test("refuses deletion from a session that never used the account's passkey or p
     session: { id: browser.id, signIn, delegated: true }, methods: { passkeys: 1, password: null, signInTokens: 0 } });
   serve({ "GET summary": summary("pairing") });
   const { unmount } = render(<AccountView />);
+  await openTab(/^Account$/);
   const danger = await screen.findByRole("region", { name: "Danger zone" });
   expect(within(danger).queryByRole("button", { name: "Delete account" })).toBeNull();
   expect(within(danger).getByText(/never used the account's passkey or password/)).toBeTruthy();
@@ -132,6 +146,7 @@ test("refuses deletion from a session that never used the account's passkey or p
   unmount();
   serve({ "GET summary": summary("token") });
   render(<AccountView />);
+  await openTab(/^Account$/);
   expect(within(await screen.findByRole("region", { name: "Danger zone" })).getByRole("button", { name: "Delete account" }))
     .toBeTruthy();
 });
