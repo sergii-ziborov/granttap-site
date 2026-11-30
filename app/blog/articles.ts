@@ -5,6 +5,7 @@ import { octoberBackfillStories } from "./stories/october2026-backfill";
 import { novemberStories } from "./stories/november2026";
 import { novemberLaunchStories } from "./stories/november2026-launch";
 import { novemberReleaseStories } from "./stories/november2026-release";
+import { novemberAiStories } from "./stories/november2026-ai";
 import { cortexResearch, meshResearch, governanceResearch } from "./stories/research";
 import { taskTransferStory, waitingMessagesStory } from "./stories/october16";
 import type { BlogArticle } from "./articleTypes";
@@ -29,6 +30,7 @@ export type { BlogArticle, BlogLocale } from "./articleTypes";
 
 
 export const articles: BlogArticle[] = [
+  ...novemberAiStories,
   ...novemberReleaseStories,
   ...novemberLaunchStories,
   ...seoGuideStories,

@@ -1,6 +1,11 @@
 import type { BlogArticle } from "./articleTypes";
 
 const editorialPaths: Record<string, string[]> = {
+  "granttap-1-0-8-phone-control-coding-agents": ["coding-agent-permission-modes-per-chat", "coding-agent-token-spend-usage-limits", "granttap-1-0-2-app-store-whats-new"],
+  "coding-agent-permission-modes-per-chat": ["granttap-agent-approval-request-lifecycle", "granttap-mesh-governance-allow-ask-deny-local-agents", "granttap-1-0-8-phone-control-coding-agents"],
+  "coding-agent-context-compaction-long-chats": ["granttap-agent-context-fresh-evidence", "coding-agent-token-spend-usage-limits", "granttap-1-0-8-phone-control-coding-agents"],
+  "coding-agent-token-spend-usage-limits": ["granttap-subscription-limits-auto-continue", "coding-agent-context-compaction-long-chats", "granttap-1-0-8-phone-control-coding-agents"],
+  "code-maps-static-analysis-for-coding-agents": ["granttap-graph-health-investigate-code-boundaries", "granttap-mesh-repositories-computers", "granttap-1-0-8-phone-control-coding-agents"],
   "granttap-1-0-2-app-store-whats-new": ["granttap-iphone-ipad-app-store-launch", "granttap-mesh-repositories-computers", "granttap-devices-runtime-login-cache-maintenance"],
   "granttap-iphone-ipad-app-store-launch": ["granttap-subscription-limits-auto-continue", "granttap-mesh-repositories-computers", "control-claude-code-codex-iphone-granttap"],
   "granttap-subscription-limits-auto-continue": ["granttap-iphone-ipad-app-store-launch", "granttap-choose-ready-agent-task-route", "granttap-devices-runtime-login-cache-maintenance"],

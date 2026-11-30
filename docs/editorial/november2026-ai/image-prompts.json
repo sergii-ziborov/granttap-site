@@ -1,0 +1,175 @@
+{
+  "mode": "Codex built-in image generation",
+  "preparedOn": "2026-11-30",
+  "tool": "OpenAI Codex CLI 0.167.0, headless codex exec with its built-in image generation tool",
+  "command": "codex exec --skip-git-repo-check -s workspace-write -C /tmp/site-art/<article> \"Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/<article>/<name>.png. Subject: <subject> <style> ...\"",
+  "conversion": "cwebp -q 82 -m 6 -metadata none -resize 1280 720",
+  "style": "Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces.",
+  "images": [
+    {
+      "key": "granttap-cover",
+      "article": "granttap-1-0-8-phone-control-coding-agents",
+      "destination": "public/blog/november2026-ai/granttap-cover.webp",
+      "subject": "a round ivory stone plinth seen from a low three-quarter angle; in its centre a softly glowing orange orb; around it eight small distinct stone stations (a cube, a cylinder, a small arch, a stepped block, a sphere, a cone, a ring and a flat tile) joined to the orb by thin graphite spokes; two short pulses of orange light travel along two of the spokes; at the front edge of the plinth rests a smartphone lying flat with a plain dark blank screen. It stands for a live map of what a coding agent is doing, watched from a phone.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/granttap-1-0-8-phone-control-coding-agents/cover.png. Subject: a round ivory stone plinth seen from a low three-quarter angle; in its centre a softly glowing orange orb; around it eight small distinct stone stations (a cube, a cylinder, a small arch, a stepped block, a sphere, a cone, a ring and a flat tile) joined to the orb by thin graphite spokes; two short pulses of orange light travel along two of the spokes; at the front edge of the plinth rests a smartphone lying flat with a plain dark blank screen. It stands for a live map of what a coding agent is doing, watched from a phone. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "72779826b9c3ba004903fe62922db2d702d43ca133bb774bf0bb893384258964",
+      "webpSha256": "fd81779fe9f8853a655f2a47224008faef2374c90ded146b1694dfe11cea9c75"
+    },
+    {
+      "key": "granttap-agents",
+      "article": "granttap-1-0-8-phone-control-coding-agents",
+      "destination": "public/blog/november2026-ai/granttap-agents.webp",
+      "subject": "four small distinct desktop workstations on low stone plinths arranged in a gentle arc in the background, each sending a thin glowing orange thread; the four threads converge through a translucent sealed glass prism in the middle into a single smartphone with a plain dark blank screen standing upright on a small stone pedestal in the foreground. It stands for one phone following coding agents on several of your own computers through an end-to-end encrypted link.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/granttap-1-0-8-phone-control-coding-agents/agents.png. Subject: four small distinct desktop workstations on low stone plinths arranged in a gentle arc in the background, each sending a thin glowing orange thread; the four threads converge through a translucent sealed glass prism in the middle into a single smartphone with a plain dark blank screen standing upright on a small stone pedestal in the foreground. It stands for one phone following coding agents on several of your own computers through an end-to-end encrypted link. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "8ad5768496cb0bcdd729eeb6bb289b5c13959b397a953ec30e81adfdcaf03268",
+      "webpSha256": "0d02dbfe7b02e65f7210f6f2da18ec6eb7d2697f64e2f4c8d0b037cf38a2aebd"
+    },
+    {
+      "key": "granttap-keys",
+      "article": "granttap-1-0-8-phone-control-coding-agents",
+      "destination": "public/blog/november2026-ai/granttap-keys.webp",
+      "subject": "a small clear glass box on a stone plinth with a sealed orange envelope inside it, closed with a tiny brass lock; in front of it three distinct keys lie on a shallow stone tray: a smooth rounded fob, a classic metal key, and a square stone tile with a raised checker pattern; the rounded fob is slightly lifted toward the box. It stands for signing in with a passkey, a password or a scan, and for the chat key that opens end-to-end encrypted chats.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/granttap-1-0-8-phone-control-coding-agents/keys.png. Subject: a small clear glass box on a stone plinth with a sealed orange envelope inside it, closed with a tiny brass lock; in front of it three distinct keys lie on a shallow stone tray: a smooth rounded fob, a classic metal key, and a square stone tile with a raised checker pattern; the rounded fob is slightly lifted toward the box. It stands for signing in with a passkey, a password or a scan, and for the chat key that opens end-to-end encrypted chats. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "6ea0a12ea936ea954ee9a6fa369957c3490e33eb75befa96a0fd91a28cabb384",
+      "webpSha256": "36d1a910f8b1a6150985032277eb963a98847ff664c4d16272d1f9331692d989"
+    },
+    {
+      "key": "permissions-cover",
+      "article": "coding-agent-permission-modes-per-chat",
+      "destination": "public/blog/november2026-ai/permissions-cover.webp",
+      "subject": "a single winding ivory path across a sand landscape passing through three different gates in sequence: a low open arch, a gate with a small brass bell hanging from it, and a solid closed stone gate; a small orange capsule travels along the path toward the bell gate. It stands for allow, ask and deny as permission choices for a coding agent.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/coding-agent-permission-modes-per-chat/cover.png. Subject: a single winding ivory path across a sand landscape passing through three different gates in sequence: a low open arch, a gate with a small brass bell hanging from it, and a solid closed stone gate; a small orange capsule travels along the path toward the bell gate. It stands for allow, ask and deny as permission choices for a coding agent. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "5ebac9812c05c2484734ce8d4680f31ec6d9173b11537f75a3a958b519e13a62",
+      "webpSha256": "effebb25aa118cac3e4c6cc3f2eb451eca3aeb2c2be78cb400829f2c6a60b952"
+    },
+    {
+      "key": "permissions-risk",
+      "article": "coding-agent-permission-modes-per-chat",
+      "destination": "public/blog/november2026-ai/permissions-risk.webp",
+      "subject": "a row of four small trays on a long stone shelf, each holding a different object: an open book, a pencil, a small wrench and a tiny parcel tied with string; each tray from left to right sits inside a progressively thicker orange ring. It stands for agent actions of increasing risk: reading, editing, running commands and sending something outside the computer.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/coding-agent-permission-modes-per-chat/risk.png. Subject: a row of four small trays on a long stone shelf, each holding a different object: an open book, a pencil, a small wrench and a tiny parcel tied with string; each tray from left to right sits inside a progressively thicker orange ring. It stands for agent actions of increasing risk: reading, editing, running commands and sending something outside the computer. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1664,
+      "height": 936,
+      "originalSha256": "13ef4e20789250a5d5c1f8a5c3bf8a1d1160cddd355f00c032d4d003efce18bd",
+      "webpSha256": "a285d60b2740a4cd70b1b3afdada637757719f8a2472abc8de5188534465cbe0"
+    },
+    {
+      "key": "permissions-sandbox",
+      "article": "coding-agent-permission-modes-per-chat",
+      "destination": "public/blog/november2026-ai/permissions-sandbox.webp",
+      "subject": "two workbenches side by side on an ivory floor: the left bench sits inside a clear glass enclosure with its small tools laid out neatly; the right bench stands in the open with a few tools reaching beyond its edge; a small orange lamp glows over the enclosed bench. It stands for a sandboxed workspace versus full access for a coding agent.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/coding-agent-permission-modes-per-chat/sandbox.png. Subject: two workbenches side by side on an ivory floor: the left bench sits inside a clear glass enclosure with its small tools laid out neatly; the right bench stands in the open with a few tools reaching beyond its edge; a small orange lamp glows over the enclosed bench. It stands for a sandboxed workspace versus full access for a coding agent. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "ed29ab5ad4cd2f5d730114a506f9e39daaa8263fe0e0700ce640feb5800d9d10",
+      "webpSha256": "fc7853a5a2636208a392e63cf2ee5f43ce9a75c1158805ab97f9b6f926b8f816"
+    },
+    {
+      "key": "compaction-cover",
+      "article": "coding-agent-context-compaction-long-chats",
+      "destination": "public/blog/november2026-ai/compaction-cover.webp",
+      "subject": "a very long ribbon of paper unspooling across an ivory table from a large roll and entering a small brass press that turns it into a neat compact block of folded pages; a few small loose slips drift away from the press onto the table. It stands for a long coding-agent conversation being compacted into a summary, with some details lost.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/coding-agent-context-compaction-long-chats/cover.png. Subject: a very long ribbon of paper unspooling across an ivory table from a large roll and entering a small brass press that turns it into a neat compact block of folded pages; a few small loose slips drift away from the press onto the table. It stands for a long coding-agent conversation being compacted into a summary, with some details lost. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "7d5a89253267759d4caa1f025081ff9be99c13879cc3458deab0c9580679939d",
+      "webpSha256": "6a20a620e8641a0ad85aac0431d61f6c09769b3fa375058a88fbb22ed0cd5302"
+    },
+    {
+      "key": "compaction-gauge",
+      "article": "coding-agent-context-compaction-long-chats",
+      "destination": "public/blog/november2026-ai/compaction-gauge.webp",
+      "subject": "a circular ring gauge lying flat on an ivory table around a small stone orb, its arc filled from graphite through amber to a short red segment near the end; beside it a fresh blank sheet of paper rests on a separate small plinth. It stands for a filling context window and the choice between compacting a chat and starting a fresh one.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/coding-agent-context-compaction-long-chats/gauge.png. Subject: a circular ring gauge lying flat on an ivory table around a small stone orb, its arc filled from graphite through amber to a short red segment near the end; beside it a fresh blank sheet of paper rests on a separate small plinth. It stands for a filling context window and the choice between compacting a chat and starting a fresh one. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "c698938e88fe1422282aee3576304ef27d249139486583feb1c748f19cbbfa88",
+      "webpSha256": "39059477318b7a722cd4b2ba784354a327044e7f6ab5d88fbbf4a3190d905b1f"
+    },
+    {
+      "key": "compaction-notes",
+      "article": "coding-agent-context-compaction-long-chats",
+      "destination": "public/blog/november2026-ai/compaction-notes.webp",
+      "subject": "a small wooden index-card drawer standing open beside a compact block of folded paper pages; one bright orange card is being lowered into the drawer while a short stack of plain cards waits next to it. It stands for writing decisions and requirements into a file before a long agent chat is compacted.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/coding-agent-context-compaction-long-chats/notes.png. Subject: a small wooden index-card drawer standing open beside a compact block of folded paper pages; one bright orange card is being lowered into the drawer while a short stack of plain cards waits next to it. It stands for writing decisions and requirements into a file before a long agent chat is compacted. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "01b9b54deccce91274da79f1ffad332c4ff84eae3ddb5c58a8bd8f4fee0419e0",
+      "webpSha256": "e15a0bfeee10a7c57cfcdc45a8030d28208b3abebfdc80c91a4c7ba6c9a2dcd4"
+    },
+    {
+      "key": "tokens-cover",
+      "article": "coding-agent-token-spend-usage-limits",
+      "destination": "public/blog/november2026-ai/tokens-cover.webp",
+      "subject": "a long ivory table where a steady stream of small orange and graphite discs flows out of a miniature desktop workstation along a shallow carved channel into a tall glass hourglass; a side loop of the channel returns some graphite discs back to the start. It stands for an agent's tokens being spent turn after turn, with part of the input reused from a cache.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/coding-agent-token-spend-usage-limits/cover.png. Subject: a long ivory table where a steady stream of small orange and graphite discs flows out of a miniature desktop workstation along a shallow carved channel into a tall glass hourglass; a side loop of the channel returns some graphite discs back to the start. It stands for an agent's tokens being spent turn after turn, with part of the input reused from a cache. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "ce3816414cdd795894f4999ca709805da111ad2e662aa06f55af2be13da60b93",
+      "webpSha256": "f78d4d72550eb105f4ba9c13e05aa2dee865638f1734386c19291665cbcd25e5"
+    },
+    {
+      "key": "tokens-hours",
+      "article": "coding-agent-token-spend-usage-limits",
+      "destination": "public/blog/november2026-ai/tokens-hours.webp",
+      "subject": "a neat row of twenty-four slim stone pillars of varied heights standing on a long ivory base, forming a daily profile with a quiet low stretch and a busy tall stretch; three of the tallest pillars are bright orange, the rest graphite and sand. It stands for token spend per hour over the last day, with the busiest hours highlighted.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/coding-agent-token-spend-usage-limits/hours.png. Subject: a neat row of twenty-four slim stone pillars of varied heights standing on a long ivory base, forming a daily profile with a quiet low stretch and a busy tall stretch; three of the tallest pillars are bright orange, the rest graphite and sand. It stands for token spend per hour over the last day, with the busiest hours highlighted. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "dd0057b34ce8263e227d3811a42c047e5d6c302b35e1bcdd19f2000232a8b571",
+      "webpSha256": "ebc6d50aa21cb7e42427fbac2ea1783ec933ad02bfb4fd9518fbabc59c60ec34"
+    },
+    {
+      "key": "tokens-branches",
+      "article": "coding-agent-token-spend-usage-limits",
+      "destination": "public/blog/november2026-ai/tokens-branches.webp",
+      "subject": "a main circular miniature rail track on an ivory table with a small cart carrying orange discs; three smaller loop tracks branch off it, each with its own small cart and discs, so the scene becomes visibly busier toward the branches. It stands for sub-agents and parallel runs multiplying an agent's token spend.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/coding-agent-token-spend-usage-limits/branches.png. Subject: a main circular miniature rail track on an ivory table with a small cart carrying orange discs; three smaller loop tracks branch off it, each with its own small cart and discs, so the scene becomes visibly busier toward the branches. It stands for sub-agents and parallel runs multiplying an agent's token spend. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "cbf5592cc7707caa60f131b7304f36da84040ebe3796c83e0a63111ff0f2859e",
+      "webpSha256": "4aeb3337cfbca95c2efd15b4b735cfc0b3a5f921d4493ad9672369d35ac6ca4b"
+    },
+    {
+      "key": "codemaps-cover",
+      "article": "code-maps-static-analysis-for-coding-agents",
+      "destination": "public/blog/november2026-ai/codemaps-cover.webp",
+      "subject": "an isometric miniature city of graphite and sand towers of varied heights on a square ivory board, connected along the ground by thin glowing orange lines like streets; a few towers are taller and denser than the rest. It stands for a code map of a repository, with files and modules as buildings and their dependencies as streets.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/code-maps-static-analysis-for-coding-agents/cover.png. Subject: an isometric miniature city of graphite and sand towers of varied heights on a square ivory board, connected along the ground by thin glowing orange lines like streets; a few towers are taller and denser than the rest. It stands for a code map of a repository, with files and modules as buildings and their dependencies as streets. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "48099c4fc48ebf01587bb00fef624b3a8e9aee62f269d162c7d29c4562b7576d",
+      "webpSha256": "53d5d8552097fd01ce05a977ac4b03cd25ee231e4ab50c213b1139f24918c9af"
+    },
+    {
+      "key": "codemaps-inspect",
+      "article": "code-maps-static-analysis-for-coding-agents",
+      "destination": "public/blog/november2026-ai/codemaps-inspect.webp",
+      "subject": "a single graphite tower lifted slightly above a miniature ivory city board, opened like a cabinet to reveal three neat shelves holding small distinct stone shapes: rounded pebbles, square blocks and thin flat tiles, one shape highlighted in bright orange; a glass magnifying lens rests beside it on the board. It stands for opening one file on a code map to see its functions, types and constants.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/code-maps-static-analysis-for-coding-agents/inspect.png. Subject: a single graphite tower lifted slightly above a miniature ivory city board, opened like a cabinet to reveal three neat shelves holding small distinct stone shapes: rounded pebbles, square blocks and thin flat tiles, one shape highlighted in bright orange; a glass magnifying lens rests beside it on the board. It stands for opening one file on a code map to see its functions, types and constants. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "9aa4eb058efab81d9f3ef9faffef45909a7b5786c1bd77ee5d0fb012709b85e4",
+      "webpSha256": "0cb05fe3fd497bda9161799b60b529077b400375495844caa79e4e74fabb4f81"
+    },
+    {
+      "key": "codemaps-impact",
+      "article": "code-maps-static-analysis-for-coding-agents",
+      "destination": "public/blog/november2026-ai/codemaps-impact.webp",
+      "subject": "a grid of small stone tiles on an ivory table, one tile in the center glowing bright orange, with thin orange threads running from it to only a handful of other tiles that are slightly raised, while most tiles stay flat and untouched in graphite and sand tones. It stands for a static analysis query that finds which parts of a codebase depend on one changed piece before an agent edits it.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/code-maps-static-analysis-for-coding-agents/impact.png. Subject: a grid of small stone tiles on an ivory table, one tile in the center glowing bright orange, with thin orange threads running from it to only a handful of other tiles that are slightly raised, while most tiles stay flat and untouched in graphite and sand tones. It stands for a static analysis query that finds which parts of a codebase depend on one changed piece before an agent edits it. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "302b1862bb842186b912778a8911858e1f264b2e3a23c6478cc9d9303998be81",
+      "webpSha256": "110c1d1c4de578c7b6e6f8fe7a74f77245a61bb4b949f4707ea542af404f0deb"
+    }
+  ]
+}

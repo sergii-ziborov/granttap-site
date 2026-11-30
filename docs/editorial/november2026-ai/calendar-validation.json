@@ -1,0 +1,116 @@
+{
+  "preparedOn": "2026-11-30",
+  "timeZone": "Asia/Jerusalem",
+  "articles": [
+    {
+      "date": "2026-11-30",
+      "slug": "granttap-1-0-8-phone-control-coding-agents",
+      "publishedOn": "2026-11-30",
+      "title": {
+        "en": "GrantTap 1.0.8: approve and steer coding agents from your phone",
+        "ru": "GrantTap 1.0.8: одобряйте и направляйте coding-агентов с телефона"
+      },
+      "words": {
+        "en": 1386,
+        "ru": 1196
+      },
+      "characters": {
+        "en": 7760,
+        "ru": 7952
+      },
+      "images": [
+        "/blog/november2026-ai/granttap-cover.webp",
+        "/blog/november2026-ai/granttap-agents.webp",
+        "/blog/november2026-ai/granttap-keys.webp"
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "slug": "coding-agent-permission-modes-per-chat",
+      "publishedOn": "2026-11-30",
+      "title": {
+        "en": "Permission modes for coding agents: match trust to the task",
+        "ru": "Режимы разрешений coding-агента: доверие под задачу"
+      },
+      "words": {
+        "en": 1137,
+        "ru": 1009
+      },
+      "characters": {
+        "en": 6552,
+        "ru": 6873
+      },
+      "images": [
+        "/blog/november2026-ai/permissions-cover.webp",
+        "/blog/november2026-ai/permissions-risk.webp",
+        "/blog/november2026-ai/permissions-sandbox.webp"
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "slug": "coding-agent-context-compaction-long-chats",
+      "publishedOn": "2026-11-30",
+      "title": {
+        "en": "Context compaction: keep long coding-agent chats on track",
+        "ru": "Сжатие контекста: как удержать долгий чат с coding-агентом"
+      },
+      "words": {
+        "en": 1231,
+        "ru": 1037
+      },
+      "characters": {
+        "en": 7072,
+        "ru": 7034
+      },
+      "images": [
+        "/blog/november2026-ai/compaction-cover.webp",
+        "/blog/november2026-ai/compaction-gauge.webp",
+        "/blog/november2026-ai/compaction-notes.webp"
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "slug": "coding-agent-token-spend-usage-limits",
+      "publishedOn": "2026-11-30",
+      "title": {
+        "en": "Where coding-agent tokens go, and how to stay within limits",
+        "ru": "Куда уходят токены coding-агента и как уложиться в лимиты"
+      },
+      "words": {
+        "en": 1151,
+        "ru": 1043
+      },
+      "characters": {
+        "en": 6516,
+        "ru": 7005
+      },
+      "images": [
+        "/blog/november2026-ai/tokens-cover.webp",
+        "/blog/november2026-ai/tokens-hours.webp",
+        "/blog/november2026-ai/tokens-branches.webp"
+      ]
+    },
+    {
+      "date": "2026-11-22",
+      "slug": "code-maps-static-analysis-for-coding-agents",
+      "publishedOn": "2026-11-30",
+      "title": {
+        "en": "Code maps and static analysis: give coding agents the big picture",
+        "ru": "Карты кода и статический анализ: общая картина для coding-агента"
+      },
+      "words": {
+        "en": 1140,
+        "ru": 1021
+      },
+      "characters": {
+        "en": 6462,
+        "ru": 6915
+      },
+      "images": [
+        "/blog/november2026-ai/codemaps-cover.webp",
+        "/blog/november2026-ai/codemaps-inspect.webp",
+        "/blog/november2026-ai/codemaps-impact.webp"
+      ]
+    }
+  ]
+}
