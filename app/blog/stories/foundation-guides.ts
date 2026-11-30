@@ -160,7 +160,7 @@ export const foundationGuides: BlogArticle[] = [
         ] },
         { heading: "What a good group view shows", paragraphs: [
           "A useful Mesh view shows each Mesh, its linked repositories, computers, recent Tasks, and why they appear together. The label distinguishes a binding, a declared link, and Weavatrix evidence. A missing report remains unknown rather than erasing a connection.",
-          "A Mesh can link multiple repositories, but each member's view still depends on explicit account and Project grants. The owner's phone checks those grants before forwarding protected Project data or actions.",
+          "A Mesh can link multiple repositories, but each member's view still depends on explicit Project access. The owner's phone checks that access before forwarding protected Project data or actions.",
         ] },
         { heading: "Names are for people, IDs are for routing", paragraphs: [
           "Two Mesh spaces called ‘general-codex’ may have separate permissions; two checkout folders called ‘granttap’ may be the same repository. Names help orientation but cannot drive deduplication, routing, or access.",
@@ -188,7 +188,7 @@ export const foundationGuides: BlogArticle[] = [
         ] },
         { heading: "Что должна показывать группа", paragraphs: [
           "Обзор показывает Mesh, связанные репозитории, компьютеры, недавние Tasks и причины связей. Подпись отличает привязку от подтверждённой Weavatrix зависимости. Отсутствие отчёта означает неизвестность, а не отсутствие связи.",
-          "Mesh может связывать несколько репозиториев, но вид участника зависит от явных разрешений аккаунта и Project. Телефон владельца проверяет их до пересылки защищённых данных или действий Project.",
+          "Mesh может связывать несколько репозиториев, но вид участника зависит от явного доступа к Project. Телефон владельца проверяет его до пересылки защищённых данных или действий Project.",
         ] },
         { heading: "Имена для человека, ID для маршрута", paragraphs: [
           "Два Mesh с именем general-codex могут иметь разные права; две папки granttap могут быть рабочими копиями одного репозитория. Имена помогают ориентироваться, но не служат основанием для маршрутизации и выдачи доступа.",

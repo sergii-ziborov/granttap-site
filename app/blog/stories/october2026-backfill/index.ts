@@ -287,7 +287,7 @@ composeStory({
   "en": {
       body: teamEN,
     "title": "Bring a colleague into an agent project with clear access",
-    "summary": "A collaboration lifecycle across person, device, project and computer: scoped roles, repository grants, useful context, secrets, verified handoff and honest offboarding.",
+    "summary": "A collaboration lifecycle across person, device, project and computer: scoped roles, Git access, useful context, secrets, verified handoff and honest offboarding.",
     "category": "GrantTap field guide",
     "closing": "Make the allowed work understandable, preserve its evidence and remove future access at the right boundary.",
     "sources": [
@@ -316,7 +316,7 @@ composeStory({
   "ru": {
       body: teamRU,
     "title": "Как подключить коллегу к AI-проекту и сохранить границы доступа",
-    "summary": "Жизненный цикл сотрудничества: человек, устройство, проект, компьютер, роли, grants репозиториев, контекст, секреты, проверяемый handoff и точечный отзыв.",
+    "summary": "Жизненный цикл сотрудничества: человек, устройство, проект, компьютер, роли, доступ к Git, контекст, секреты, проверяемый handoff и точечный отзыв.",
     "category": "Практика GrantTap",
     "closing": "Сделайте разрешённую работу понятной, сохраните свидетельства и снимайте будущий доступ в правильной области.",
     "sources": [

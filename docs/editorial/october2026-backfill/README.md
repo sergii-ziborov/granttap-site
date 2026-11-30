@@ -12,7 +12,7 @@ its archive date, including dateModified metadata.
 | October 26 | Untrusted content and tool boundaries | 2572 | 2557 |
 | October 27 | Review agent changes from a phone | 2662 | 2558 |
 | October 28 | Processes, CPU, memory and disk | 2677 | 2524 |
-| October 29 | Collaborate with scoped project access | 2635 | 2659 |
+| October 29 | Collaborate with scoped project access | 2635 | 2658 |
 
 Counts include only opening and section paragraphs, excluding headings, image
 captions, sources, review notice and closing note. All ten localized manuscripts
