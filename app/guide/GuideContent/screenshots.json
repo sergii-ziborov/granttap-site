@@ -718,7 +718,7 @@
     "width": 1206,
     "height": 2622,
     "sha256": "1bac2789fdab7fcadabac2926c7846e87948c52797cd655fdf7ebcda374c1dd1",
-    "caption": "Подсветка снята через мгновение после тапа; поведение ветки claude/quote-jump, которое войдёт в следующую сборку. Сборка 316 (версия 1.0.5, Debug, commit 0f04aaaa), iOS 26.5 Simulator, iPhone 17 Pro, режим Демо.",
+    "caption": "Подсветка снята через мгновение после тапа; поведение ветки claude/quote-jump, вошедшее в 1.0.7 для iPhone и iPad и в 1.0.6 для Mac. Сборка 316 (версия 1.0.5, Debug, commit 0f04aaaa), iOS 26.5 Simulator, iPhone 17 Pro, режим Демо.",
     "scenario": "GRANTTAP_DEMO=1, GRANTTAP_TEST_CHAT_QUOTE=1"
   },
   {
@@ -816,7 +816,7 @@
     "width": 1206,
     "height": 2622,
     "sha256": "c940666d4069b4f0093f58fa5d40392a1a1fae76fd7b0511507b4afb9d0306f3",
-    "caption": "Страница «О GrantTap» ветки claude/quote-jump, которая войдёт в следующую сборку. Сборка 316 (версия 1.0.5, Debug, commit 0f04aaaa), iOS 26.5 Simulator, iPhone 17 Pro, режим Демо.",
+    "caption": "Страница «О GrantTap» ветки claude/quote-jump, вошедшей в 1.0.7 для iPhone и iPad и в 1.0.6 для Mac. Сборка 316 (версия 1.0.5, Debug, commit 0f04aaaa), iOS 26.5 Simulator, iPhone 17 Pro, режим Демо.",
     "scenario": "GRANTTAP_DEMO=1, GRANTTAP_SETTINGS=1"
   },
   {

@@ -94,7 +94,9 @@ holds computers or a subscription does not join an account with a passkey or
 login by a scan: it signs in with that passkey or login to bring them along.
 
 On GrantTap's relay the QR is also the sign-in; with your own relay it pairs
-without an account. The Mac app needs the separately installed local helper to
+without an account. QR sign-in needs GrantTap MCP 0.8.216 or newer on the
+computer and, on the phone, GrantTap 1.0.9, which was submitted to App Review on
+30 November 2026. The Mac app needs the separately installed local helper to
 show agent work; installing the app alone still lets you join the Account Mesh.
 
 ## One Project Mesh for connected work
@@ -134,7 +136,8 @@ granttap setup
 1. Install the local helper and run `granttap setup`.
 2. Scan the QR it shows, or the one behind **Add a phone** in the MCP connection
    card, with GrantTap on the phone (**Devices → Add a device (Scan QR)**). The
-   scan pairs the phone and signs both devices in to one account.
+   scan pairs the phone and, from GrantTap 1.0.9 with MCP 0.8.216 or newer,
+   signs both devices in to one account.
 3. Optionally add a passkey or login: **Add a passkey or login** on the card,
    `granttap sign-in` on the computer, or **Devices** in the app. On
    granttap.com/connect the computer's one-use page also takes an existing
@@ -170,12 +173,12 @@ help](https://granttap.com/support) walks through both.
 
 GrantTap for iPhone and iPad is a free download on the
 [App Store](https://apps.apple.com/app/id6809739366) (since 13 November 2026;
-the current version, 1.0.2, since 18 November); Watch is a companion through
-iPhone. GrantTap 1.0.1 for Mac was submitted to App Review on 15 November, is
-still in review, and is available in TestFlight by invitation until Apple
-publishes it. US prices are Personal $4.99/month for 2 publishing computers,
-Personal Plus $7.99 for 5, and Fleet $13.99 for 15, sold through Apple in the
-iPhone and iPad app. Mac Local is $39.99 once for local control and your own
+the current version, 1.0.8, since 28 November; 1.0.9 was submitted to App Review
+on 30 November); Watch is a companion through iPhone. GrantTap for Mac is a free
+download on the Mac App Store (since 24 November 2026; the current version,
+1.0.7, since 27 November). US prices are Personal $4.99/month for 2 publishing
+computers, Personal Plus $7.99 for 5, and Fleet $13.99 for 15, sold through
+Apple in the iPhone and iPad app. Mac Local is $39.99 once for local control and your own
 relay, bought in the Mac app. An active Personal plan covers the managed Mac
 client without a second purchase. StoreKit provides actual local prices,
 eligibility and availability.
@@ -265,9 +268,8 @@ erasing local history. Beta grants and own-relay use remain separate.
 
 The server configuration is described in [the admission module](worker/account/subscriptions/README.md).
 Commercial relay mode must be enabled and verified before claiming paid
-server enforcement. iPhone and iPad are on the App Store (version 1.0.2); the
-Mac app is in App Review and a TestFlight beta by invitation until Apple
-approves it.
+server enforcement. iPhone and iPad are on the App Store (version 1.0.8, with
+1.0.9 in App Review); the Mac app is on the Mac App Store (version 1.0.7).
 
 ### Browser control (Beta)
 

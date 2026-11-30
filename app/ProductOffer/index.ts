@@ -32,13 +32,13 @@ type VersionInReview = { version: string; submittedOn: string };
  * purchase screen is in the Mac app, so it follows the Mac app's availability.
  */
 export const releaseAvailability = {
-  checkedOn: "2026-11-24",
-  ios: { state: "live" as StoreState, storeURL: appStoreListingURL as string | null, submittedOn: "2026-11-23",
-    version: "1.0.4", publishedOn: "2026-11-23" as string | null, firstPublishedOn: "2026-11-13" as string | null,
-    inReview: { version: "1.0.5", submittedOn: "2026-11-23" } as VersionInReview | null },
-  mac: { state: "live" as StoreState, storeURL: appStoreListingURL as string | null, submittedOn: "2026-11-15" as string | null,
-    version: "1.0.1", publishedOn: "2026-11-24" as string | null, firstPublishedOn: "2026-11-24" as string | null,
-    inReview: { version: "1.0.6", submittedOn: "2026-11-24" } as VersionInReview | null },
+  checkedOn: "2026-11-30",
+  ios: { state: "live" as StoreState, storeURL: appStoreListingURL as string | null, submittedOn: "2026-11-27",
+    version: "1.0.8", publishedOn: "2026-11-28" as string | null, firstPublishedOn: "2026-11-13" as string | null,
+    inReview: { version: "1.0.9", submittedOn: "2026-11-30" } as VersionInReview | null },
+  mac: { state: "live" as StoreState, storeURL: appStoreListingURL as string | null, submittedOn: "2026-11-25" as string | null,
+    version: "1.0.7", publishedOn: "2026-11-27" as string | null, firstPublishedOn: "2026-11-24" as string | null,
+    inReview: null as VersionInReview | null },
   managedPurchases: "live" as StoreState, macLocalPurchase: "live" as StoreState,
 } as const;
 

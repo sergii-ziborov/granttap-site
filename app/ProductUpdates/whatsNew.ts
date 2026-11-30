@@ -1,4 +1,5 @@
 import { calendarDate, releaseAvailability, type OfferLocale } from "../ProductOffer";
+import { helperRelease } from ".";
 
 type Column = { key: "app" | "computer" | "next"; label: string; status: string; items: string[] };
 export type WhatsNew = {
@@ -15,66 +16,66 @@ export type WhatsNew = {
 export function whatsNew(locale: OfferLocale): WhatsNew {
   const ios = releaseAvailability.ios;
   const mac = releaseAvailability.mac;
-  const mcp = "0.8.203";
+  const mcp = helperRelease.version;
   const next = ios.inReview;
   if (locale === "ru") return {
     kicker: "Уже в App Store",
     title: `Что нового в GrantTap\u00a0${ios.version}`,
-    text: `GrantTap для iPhone и iPad в App Store с ${calendarDate(ios.firstPublishedOn, "ru")}. Версия ${ios.version} вышла ${calendarDate(ios.publishedOn, "ru")}: видно, чем занят агент, а на вопросы и запросы можно ответить свайпом.`,
+    text: `GrantTap для iPhone и iPad в App Store с ${calendarDate(ios.firstPublishedOn, "ru")}. Версия ${ios.version} вышла ${calendarDate(ios.publishedOn, "ru")}: чат больше не дёргается, в «Расходе» видны токены, а войти стало проще.`,
     columns: [
       { key: "app", label: `iPhone и iPad · ${ios.version}`, status: "В App Store", items: [
-        "Карта работы: откройте её из меню чата и смотрите, что делает агент, по станциям — только по названиям инструментов.",
-        "Требует внимания: смахните вопрос или запрос, чтобы скрыть его, не отвечать, остановить запуск, разрешить один раз или отклонить.",
-        "Автоматизации: сообщения в чат по расписанию с паузой, правкой и «Запустить сейчас». Чаты Claude можно сжимать с телефона, а очередь ждёт сброса лимита.",
-        "«Изменения» показывают worktree репозитория и их ветки, «Расход» — что запрашивал каждый вызов MCP или skill, а New Task предлагает режим разрешений Claude.",
+        "Чат больше не дёргается: он не прыгает, когда приходят вызовы, а строка, которую вы читаете, остаётся на месте, пока подгружаются ранние сообщения. Длинные чаты не тормозят.",
+        "В «Расходе» видны токены: расход по часам за последние 24 часа и чаты и модели, которые потратили больше всего.",
+        "Войти стало проще: одно «Войти заново» на всех экранах, а после входа компьютеры аккаунта сами подключаются к этому iPhone. «Отключить» в «Устройствах» снова работает.",
+        "Файл на карте кода показывает все свои функции, типы и константы, а задача, не начавшаяся на компьютере, предлагает «Отправить заново». Графикам токенов, полной карте файла и статусу входа нужен GrantTap MCP 0.8.215 или новее.",
       ] },
       { key: "computer", label: `GrantTap MCP ${mcp}`, status: "В npm для компьютера", items: [
-        "Присылает телефону карту работы чата — только названия инструментов, без аргументов и результатов.",
-        "Сам выполняет автоматизации GrantTap: сообщение по расписанию уходит в свободный чат любого агента как сообщение с телефона.",
-        "Сжимает чаты Claude собственной командой /compact между ходами и держит сообщения очереди до сброса лимита.",
-        "Перечисляет worktree чата, сохраняет короткую строку аргументов каждого вызова MCP и skill и отдаёт ранние запуски чата по запросу телефона.",
+        "Выполняет вход компьютера, когда телефон сканирует его QR: в аккаунт телефона или в автоматический аккаунт без passkey, который вход позже переносит в ваш.",
+        "Держит на компьютере один вход GrantTap, говорит, когда компьютер вышел из аккаунта, и без QR подключается к телефону, вошедшему в тот же аккаунт.",
+        "Сообщает, когда и в каких чатах и моделях потрачены токены, и читает все секции файла для карты кода через Engine 0.1.10 (Weavatrix 2.17.18).",
+        "Режимы одобрения переживают нечитаемый файл настроек, а на Linux и Windows GrantTap запускается при входе в систему. В 0.8.217 чат с телефона больше не ждёт запланированного пробуждения.",
       ] },
       { key: "next", label: "Следующее обновление для iPhone", status: next ? `Версия ${next.version} на проверке App Review` : "После одобрения Apple", items: [
-        "После «Создать задачу» новый чат открывается сразу, без спиннера.",
-        "У строки «N более ранних запусков» под чатом появится «Показать»: она загрузит эти запуски с компьютера и нарисует их под чатом карточками.",
-        "Задача, созданная в режиме «Принимать правки» или «Без подтверждений», и первый ход выполнит в этом режиме.",
-        "Для ранних запусков и режима первого хода на компьютере нужен GrantTap MCP 0.8.203 или новее.",
+        "Режим одобрения остаётся таким, как вы его выбрали: подключение второго компьютера больше не сбрасывает «Разрешить все действия» на «Спрашивать» в других чатах.",
+        "Сканирование QR компьютера заодно добавляет его в ваш аккаунт GrantTap без passkey на компьютере; телефон без входа попадает в аккаунт этого компьютера, а вход позже переносит всё в ваш.",
+        "Компьютеры на Windows и Linux называются компьютерами, а не Mac, а «Сейчас» предлагает убрать старые телефоны, которые больше суток не связывались с компьютером, — но никогда этот iPhone.",
+        "Для входа по QR на компьютере нужен GrantTap MCP 0.8.216 или новее.",
       ] },
     ],
     facts: "Бесплатно · iOS 15 или новее · Apple Watch как дополнение",
     badgeAlt: "Загрузить в App Store",
     history: "Вся история версий",
-    mac: `Mac: GrantTap ${mac.version} теперь в Mac App Store, а Mac Local покупается в нём один раз.${mac.inReview ? ` Версия ${mac.inReview.version} для Mac со всеми новинками iPhone на проверке App Review.` : ""}`,
+    mac: `Mac: GrantTap ${mac.version} теперь в Mac App Store (версия вышла ${calendarDate(mac.publishedOn, "ru")}), а Mac Local покупается в нём один раз.${mac.inReview ? ` Версия ${mac.inReview.version} для Mac на проверке App Review.` : ""}`,
     macLink: "GrantTap для Mac",
   };
   return {
     kicker: "Now on the App Store",
     title: `What’s new in GrantTap\u00a0${ios.version}`,
-    text: `GrantTap for iPhone and iPad has been on the App Store since ${calendarDate(ios.firstPublishedOn, "en")}. Version ${ios.version} arrived on ${calendarDate(ios.publishedOn, "en")}: see what an agent is doing, and answer its questions and requests with a swipe.`,
+    text: `GrantTap for iPhone and iPad has been on the App Store since ${calendarDate(ios.firstPublishedOn, "en")}. Version ${ios.version} arrived on ${calendarDate(ios.publishedOn, "en")}: a chat that holds still, token spend in Usage and a simpler sign-in.`,
     columns: [
       { key: "app", label: `iPhone and iPad · ${ios.version}`, status: "On the App Store", items: [
-        "Live map: open it from a chat’s menu to watch the agent’s work station by station, by tool name only.",
-        "Needs you: swipe a question or an approval to hide it, skip answering, stop the run, allow once or deny.",
-        "Automations: schedule messages into a chat, with pause, edit and Run now. Compact Claude chats from the phone; queued messages wait for a usage-limit reset.",
-        "Changes lists the repository’s worktrees and their branches, Usage shows what each MCP tool or skill call asked, and New Task lets you choose Claude’s permission mode.",
+        "The chat holds still: it no longer jumps as calls arrive, and the line you read stays put while earlier messages load. Long working chats stay responsive.",
+        "Usage shows tokens: each hour’s spend over the last 24 hours, and the chats and models that spent the most.",
+        "Signing in is simpler: one Sign in again for every screen, and after you sign in, your account’s computers link to this iPhone by themselves. Sign out on Devices works again.",
+        "Open a file on the code map to see all of its functions, types and constants; a task that never started on its computer offers Send again. Token charts, the full file map and sign-in status need GrantTap MCP 0.8.215 or newer.",
       ] },
       { key: "computer", label: `GrantTap MCP ${mcp}`, status: "On npm for your computer", items: [
-        "Streams a chat’s live map to the phone by tool name only, with no arguments or results.",
-        "Runs GrantTap automations: a scheduled message goes into a free chat of any agent as a phone turn.",
-        "Compacts Claude chats with Claude Code’s own /compact between turns, and holds queued messages until a usage limit resets.",
-        "Lists a chat’s worktrees, keeps one short line of what each MCP or skill call asked, and fetches a chat’s earlier runs when the phone asks.",
+        "Signs the computer in when a phone scans its pairing QR: into the phone’s account, or an automatic account with no passkey that a later sign-in merges into yours.",
+        "Keeps one GrantTap sign-in per computer, says when the computer is signed out, and links to a phone signed in to the same account without a QR.",
+        "Reports when tokens were spent and by which chats and models, and reads every section of a file for the code map with Engine 0.1.10 (Weavatrix 2.17.18).",
+        "Approval modes survive an unreadable settings file, and Linux and Windows computers start GrantTap at sign-in. In 0.8.217 a phone chat no longer waits behind a scheduled wakeup.",
       ] },
       { key: "next", label: "Next iPhone update", status: next ? `Version ${next.version} in App Review` : "After Apple approves it", items: [
-        "After Create Task, the new chat opens right away instead of a spinner.",
-        "The “N earlier runs” line under a chat gains Show: it loads those runs from the computer and draws them beneath the chat as cards.",
-        "A Task created with Accept edits or Bypass permissions runs its first turn in that mode too.",
-        "Earlier runs and the first-turn mode need GrantTap MCP 0.8.203 or newer on the computer.",
+        "Approval modes stay as you set them: pairing a second computer no longer resets Allow all actions to Ask for approval in other chats.",
+        "Scanning a computer’s pairing QR also adds it to your GrantTap account, with no passkey on the computer; a phone without a sign-in joins that computer’s account, and signing in later brings everything into yours.",
+        "Windows and Linux computers are called computers, not Macs, and Now offers to remove old phones that haven’t reached a computer for a day, never this iPhone.",
+        "QR sign-in needs GrantTap MCP 0.8.216 or newer on the computer.",
       ] },
     ],
     facts: "Free · iOS 15 or later · Apple Watch companion",
     badgeAlt: "Download on the App Store",
     history: "See the full version history",
-    mac: `Mac: GrantTap ${mac.version} is now on the Mac App Store, with Mac Local as a one-time purchase in the app.${mac.inReview ? ` Version ${mac.inReview.version} for Mac, with everything new on iPhone, is in App Review.` : ""}`,
+    mac: `Mac: GrantTap ${mac.version} is now on the Mac App Store, released on ${calendarDate(mac.publishedOn, "en")}, with Mac Local as a one-time purchase in the app.${mac.inReview ? ` Version ${mac.inReview.version} for Mac is in App Review.` : ""}`,
     macLink: "GrantTap for Mac",
   };
 }

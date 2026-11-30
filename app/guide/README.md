@@ -25,12 +25,15 @@ outside links may still point to them. Device versions, codes and measurements i
 fixtures are examples. Separate ImageGen art is labelled as art.
 Do not replace a product screenshot with an AI-drawn imitation.
 
-Behavior source basis: native 5f3e1760 (build 316, version 1.0.5, in App Review since November 23;
-the App Store has 1.0.4, build 314, released November 23; GrantTap 1.0.1 for Mac is on the Mac App
-Store since November 24 with Mac 1.0.6 in review) plus the unreleased claude/quote-jump commits up to 0f04aaaa
-(quote jump, redesigned About with the lot-map credit), MCP 58667cc (0.8.203 on npm),
+Behavior source basis: native 5f3e1760 (build 316, version 1.0.5, on the App Store since November 24)
+plus the claude/quote-jump commits up to 0f04aaaa (quote jump, redesigned About with the lot-map credit;
+released in iPhone 1.0.7 and Mac 1.0.6), MCP 58667cc (0.8.203 on npm),
 the What's New texts of 1.0.2–1.0.5, and the website revision containing this file. Captures do not establish live
 provider authentication, successful user-project transfer or physical-device QA.
+Release status checked on 30 November 2026: iPhone and iPad 1.0.8 (build 334) on the App Store since
+November 28 and 1.0.9 (build 337) in App Review since November 30; Mac 1.0.7 (build 323) on the Mac App
+Store since November 27; MCP 0.8.217 on npm. Apart from the quote jump and About, features added after
+1.0.5 have no chapters or captures yet; limits.md lists the MCP versions they need.
 Native bundled Learn content is exported with `npm run guide:export -- --apple-root /path/to/apple`. This snapshot documents current CLI queue behavior without promising mid-turn steering. License and purchase instructions link to the canonical full legal documents.
 
 ## Maintain
