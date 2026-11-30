@@ -28,6 +28,13 @@ it("accepts only the exact bundle shape with consistent controller keys", async 
     make(value => { value.pairings = [null]; }), "x".repeat(40_001),
   ]) expect(parseWebKeyBundle(bad, f.accountId)).toBeNull();
   expect(parseWebKeyBundle(make(), randomUUID())).toBeNull();
+  // The iPhone writes the time in milliseconds with a fraction, as `timeIntervalSince1970 * 1000`.
+  const phoneTime = make(value => { value.createdAt = 1_796_140_800_123.456; });
+  expect(parseWebKeyBundle(phoneTime, f.accountId)?.createdAt).toBe(1_796_140_800_123.456);
+  expect(webKeyBundleProblem(phoneTime, f.accountId)).toBe("accepted");
+  for (const createdAt of [0, "1", null, Number.MAX_SAFE_INTEGER * 2]) {
+    expect(webKeyBundleProblem(make(value => { value.createdAt = createdAt; }), f.accountId)).toBe("createdAt");
+  }
 });
 
 it("stores only computers of the account, encrypted, and revokes a replaced key's controllers", async () => {

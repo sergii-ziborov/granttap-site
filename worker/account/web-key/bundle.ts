@@ -38,6 +38,14 @@ function validPairing(value: unknown): value is WebKeyPairing {
   return Buffer.from(derived).toString("base64") === pair.myPublicKey;
 }
 
+/**
+ * When the phone sealed the bundle, in milliseconds. The iPhone writes `Date().timeIntervalSince1970 * 1000`, a
+ * number with a fraction, and every deposit was refused as "createdAt" until 1 December 2026.
+ */
+function validCreatedAt(value: unknown): boolean {
+  return typeof value === "number" && Number.isFinite(value) && value > 0 && value <= Number.MAX_SAFE_INTEGER;
+}
+
 /** The exact key bundle a phone seals for the account: controller identities minted by computers. */
 export function parseWebKeyBundle(text: string, accountId: string): WebKeyBundle | null {
   if (Buffer.byteLength(text, "utf8") > MAX_BUNDLE_BYTES) return null;
@@ -46,7 +54,7 @@ export function parseWebKeyBundle(text: string, accountId: string): WebKeyBundle
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   const bundle = value as Record<string, unknown>;
   if (!exactKeys(bundle, ["accountId", "createdAt", "pairings", "schema"]) || bundle.schema !== WEB_KEY_SCHEMA
-    || bundle.accountId !== accountId || !Number.isSafeInteger(bundle.createdAt) || Number(bundle.createdAt) <= 0
+    || bundle.accountId !== accountId || !validCreatedAt(bundle.createdAt)
     || !Array.isArray(bundle.pairings) || bundle.pairings.length < 1 || bundle.pairings.length > 50
     || !bundle.pairings.every(validPairing)) return null;
   const machines = new Set(bundle.pairings.map(pair => pair.machineId));
@@ -87,7 +95,7 @@ export function webKeyBundleProblem(text: string, accountId: string): string {
   if (!exactKeys(bundle, ["accountId", "createdAt", "pairings", "schema"])) return `fields ${Object.keys(bundle).sort().join(",")}`;
   if (bundle.schema !== WEB_KEY_SCHEMA) return "schema";
   if (bundle.accountId !== accountId) return `accountId ${String(bundle.accountId).slice(0, 8)}… is not ${accountId.slice(0, 8)}…`;
-  if (!Number.isSafeInteger(bundle.createdAt) || Number(bundle.createdAt) <= 0) return "createdAt";
+  if (!validCreatedAt(bundle.createdAt)) return "createdAt";
   if (!Array.isArray(bundle.pairings) || bundle.pairings.length < 1 || bundle.pairings.length > 50) return "pairings count";
   for (const [index, pair] of bundle.pairings.entries()) {
     const problem = pairingProblem(pair);
