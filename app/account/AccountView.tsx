@@ -28,17 +28,17 @@ export function AccountView() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string>();
+  const [toChats, setToChats] = useState(false);
 
   useEffect(() => {
     let active = true;
-    void accountApi<Account>("me")
-      .then(result => { if (active) {
-        const account = result.ok ? result.body?.accountId ?? null : null;
-        setAccountId(account);
-        const destination = account && accountReturnPath(window.location.search);
-        if (destination) window.location.assign(destination);
-      } })
-      .catch(() => { if (active) setAccountId(null); });
+    const destination = accountReturnPath(window.location.search);
+    const settle = (account: string | null) => {
+      if (!active) return;
+      setToChats(Boolean(destination)); setAccountId(account);
+      if (account && destination) window.location.assign(destination);
+    };
+    void accountApi<Account>("me").then(result => settle(result.ok ? result.body?.accountId ?? null : null), () => settle(null));
     return () => { active = false; };
   }, []);
 
@@ -69,7 +69,8 @@ export function AccountView() {
   }
 
   return <div className="account-page">
-    <SiteHeader locale={locale} languageControl={<LanguageToggle locale={locale} setLocale={setLocale} />} />
+    <SiteHeader locale={locale} active="account" signedIn={Boolean(accountId)}
+      languageControl={<LanguageToggle locale={locale} setLocale={setLocale} />} />
     <main className={"account-main " + (accountId ? "signed-in" : "signed-out")}>
       {accountId === undefined ? <header className="account-head"><h1>{t.title}</h1>
         <p role="status" className="account-note">{t.loading}</p></header> : accountId
@@ -79,7 +80,7 @@ export function AccountView() {
           <section className="account-card" aria-labelledby="account-signin-title">
             <p className="account-kicker">{t.kicker}</p>
             <h1 id="account-signin-title">{t.signInTitle}</h1>
-            <p className="account-lead">{t.signInLead}</p>
+            <p className="account-lead">{toChats ? t.signInLeadChats : t.signInLead}</p>
             <SignInMethods locale={locale} busy={busy} error={error} onBusyChange={setBusy}
               onPasskey={(kind, crossDevice) => void enter(kind, crossDevice)} onSignedIn={signedIn} />
           </section>

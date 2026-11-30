@@ -46,6 +46,21 @@
 .site-header-actions { display: flex; align-items: center; gap: 12px; }
 .site-header .nav-cta { min-height: 36px; white-space: nowrap; }
 .site-header .nav-cta span { margin-left: 7px; color: var(--orange); }
+/* Sign in sits beside Install on wide screens and closes the menu on narrow ones. */
+.site-header .nav-account {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding-inline: 4px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+  text-underline-offset: 4px;
+}
+.site-header .nav-account:hover,
+.site-header .nav-account[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--orange); }
+.site-header .site-menu nav a.site-menu-account { margin-top: 6px; border-top: 1px solid var(--line); color: var(--ink); font-weight: 700; }
 .site-menu { display: none; }
 .site-language-links { gap: 2px; }
 .site-language-links a {
@@ -150,7 +165,7 @@
   .site-header { min-height: 74px; }
   .site-header .brand span { display: inline; font-size: 16px; }
   .site-header-actions { gap: 8px; }
-  .site-header .nav-cta { display: none; }
+  .site-header .nav-cta, .site-header .nav-account { display: none; }
   .site-footer { grid-template-columns: 1fr; gap: 28px; }
   .site-footer > p { grid-column: 1; }
   .legal-document { padding-block: 58px 78px; }

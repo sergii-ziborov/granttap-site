@@ -288,6 +288,11 @@ decrypt chats in the page; if granttap.com were compromised, those chats could
 be read. The key can be removed on the account page or in the app, and the
 account page lists and signs out every device.
 
+Every page's header has **Sign in**, which opens that account page: passkey,
+scan with iPhone (QR), or login and password. Signed in, the page starts with
+**Chats in the browser**: **Open chats** when the account holds the key, or,
+after the same risk text, **Get the key from my iPhone**.
+
 Now, Task history, approvals, questions, message delivery, queues, Mesh, Health,
 new Tasks and usage are implemented. Transfer, commit preparation, file browsing
 and report export remain available in the native app. Browser access uses the

@@ -1,4 +1,5 @@
-// Screenshots of /account and /sign-in with synthetic data, light and dark, phone and desktop widths.
+// Screenshots of the header's Sign in, /account, /sign-in and the /control gates with synthetic data, light and dark,
+// phone and desktop widths.
 // Needs `npm run build && npm run build:runtime` first. Run: node --import tsx scripts/qa/account-shots.mjs <output dir>
 import { spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
@@ -69,7 +70,7 @@ try {
   const tab = await browser.tab();
   await tab.send('Network.enable');
   const theme = mode => tab.evaluate(`(()=>{localStorage.setItem('granttap.theme',${JSON.stringify(mode)});document.documentElement.dataset.theme=${JSON.stringify(mode)};return true})()`);
-  async function shoot(name, width, mode, url, prepare) {
+  async function shoot(name, width, mode, url, prepare, maxHeight = 6000) {
     if (only && !name.includes(only)) return;
     await tab.send('Emulation.setDeviceMetricsOverride', { width, height: width < 600 ? 844 : 900, deviceScaleFactor: width < 600 ? 2 : 1, mobile: width < 600 });
     await tab.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: mode }] });
@@ -78,19 +79,29 @@ try {
     if (prepare) { await prepare(); await delay(900); }
     const height = await tab.evaluate('Math.ceil(document.documentElement.scrollHeight)');
     const { data } = await tab.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true,
-      clip: { x: 0, y: 0, width, height: Math.min(height, 6000), scale: 1 } });
+      clip: { x: 0, y: 0, width, height: Math.min(height, maxHeight), scale: 1 } });
     const file = `${name}-${width}-${mode}.png`; await writeFile(path.join(output, file), Buffer.from(data, 'base64')); shots.push(file);
   }
   const click = text => tab.evaluate(`(()=>{const el=[...document.querySelectorAll('label,button,a')].find(n=>n.textContent.trim().startsWith(${JSON.stringify(text)}));el?.click();return !!el})()`);
   const signIn = token => tab.send('Network.setCookie', { name: 'granttap_session', value: token, url: base + '/api/account/', path: '/api/account', httpOnly: true, secure: true, sameSite: 'Strict' });
   const signOut = () => tab.send('Network.clearBrowserCookies');
+  // This stack has no Apple billing, so the page alone is told the account has access; computers and keys stay real.
+  const access = `(()=>{const real=window.fetch;window.fetch=(input,init)=>String(input).includes('/api/account/control/access')
+    ?Promise.resolve(Response.json({accountId:${JSON.stringify(owner.accountId)},access:{source:'beta',expiresAt:Date.now()+300000}})):real(input,init)})()`;
   for (const mode of ['light', 'dark']) for (const width of [390, 1280]) {
     await signOut();
+    await shoot('header', width, mode, '/', width < 600 ? () => tab.evaluate("(document.querySelector('.site-menu').open=true)") : undefined, 900);
     await shoot('signin-passkey', width, mode, '/account');
-    await shoot('signin-iphone-qr', width, mode, '/account', () => click('iPhone QR'));
+    await shoot('signin-iphone-qr', width, mode, '/account', () => click('Scan with iPhone'));
+    await shoot('signin-from-control', width, mode, '/account?returnTo=control');
     await shoot('sign-in-handoff', width, mode, `/sign-in#qr=${'A'.repeat(43)}.${'B'.repeat(43)}`);
+    await shoot('control-signed-out', width, mode, '/control');
     await signIn(owner.token);
     await shoot('account-no-key', width, mode, '/account');
+    await shoot('account-key-qr', width, mode, '/account', () => click('Get the key from my iPhone'), 1800);
+    const { identifier } = await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: access });
+    await shoot('control-no-key', width, mode, '/control');
+    await tab.send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
   }
   const pair = nacl.box.keyPair();
   const pairing = { machineId: macbook.id, relayUrl: 'wss://relay.granttap.com', room: 'a1b2c3d4e5f60718', role: 'phone', deviceName: 'GrantTap Web',
@@ -105,7 +116,7 @@ try {
   // Reflow at 320 CSS px (400% zoom of 1280) and the keyboard order of the sign-in card.
   const reflow = [];
   await tab.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 700, deviceScaleFactor: 1, mobile: true });
-  for (const [label, signedIn, choice] of [['passkey', false], ['iphone', false, 'iPhone QR'], ['password', false, 'Password'],
+  for (const [label, signedIn, choice] of [['passkey', false], ['iphone', false, 'Scan with iPhone'], ['password', false, 'Login and password'],
     ['token', false, 'Sign-in token'], ['account', true]]) {
     if (signedIn) await signIn(owner.token); else await signOut();
     await tab.navigate(base + '/account'); await delay(700); if (choice) { await click(choice); await delay(700); }

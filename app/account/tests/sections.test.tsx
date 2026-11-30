@@ -7,9 +7,6 @@ import { EncryptionKey } from "../EncryptionKey";
 import { keyCopy } from "../EncryptionKey/copy";
 import { accountCopy } from "../copy";
 
-vi.mock("../PhoneSignIn", () => ({ PhoneSignIn: ({ onDone }: { onDone: (account: string, key: string) => void }) =>
-  <div><button type="button" onClick={() => onDone("a", "stored")}>phone stored</button>
-    <button type="button" onClick={() => onDone("a", "failed")}>phone failed</button></div> }));
 afterEach(() => vi.restoreAllMocks());
 
 const day = 86_400_000;
@@ -76,18 +73,19 @@ describe("encryption key section", () => {
   const computers = [device({ type: "computer", kind: "computer", name: "MacBook Pro", encryptionKeyId: "a1b2c3" + "0".repeat(58) }),
     device({ type: "computer", kind: "computer", name: "Mac mini", encryptionKeyId: null })];
 
-  it("explains the risk before asking the iPhone and reports a key that was not saved", () => {
-    const changed = vi.fn();
-    render(<EncryptionKey locale="en" status={{ stored: false }} computers={computers} onChanged={changed} />);
+  it("lists encrypted computers and sends the owner to the one place that asks the iPhone for the key", () => {
+    render(<EncryptionKey locale="en" status={{ stored: false }} computers={computers} onChanged={() => {}} />);
     expect(screen.getByText("Chats encrypted · key a1b2c3…")).toBeTruthy();
     expect(screen.getByText("Chats encrypted · not connected yet")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Get the key from my iPhone" }).getAttribute("href")).toBe("#chats");
+    expect(screen.queryByRole("button", { name: "Get the key from my iPhone" })).toBeNull();
+  });
+
+  it("explains the stored key's risk next to its removal", () => {
+    render(<EncryptionKey locale="en" computers={[]} onChanged={() => {}} status={{ stored: true, createdAt: Date.UTC(2026, 10, 17),
+      storedFrom: "Chrome on macOS", computers: [] }} />);
     expect(screen.getByText(/If granttap.com is ever hacked/)).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Get the key from my iPhone" }));
-    fireEvent.click(screen.getByRole("button", { name: "phone failed" }));
-    expect(screen.getByRole("alert").textContent).toBe("The key wasn't saved. Try again.");
-    fireEvent.click(screen.getByRole("button", { name: "Get the key from my iPhone" }));
-    fireEvent.click(screen.getByRole("button", { name: "phone stored" }));
-    expect(changed).toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "Remove the key from my account" })).toBeTruthy();
   });
 
   it("names removed computers and reports a failed removal in Russian", async () => {

@@ -2,14 +2,15 @@
 import { useState } from "react";
 import { accountApi, shortDate, type Device, type WebKeyStatus } from "../client";
 import { ConfirmAction } from "../ConfirmAction";
-import { PhoneSignIn } from "../PhoneSignIn";
 import { keyCopy } from "./copy";
 
-/** Says plainly whether the account holds the chat key, what that exposes, and how to add or remove it. */
+/**
+ * Says plainly whether the account holds the chat key, what that exposes, and how to remove it. Asking the iPhone
+ * for the key happens once on the page, in "Chats in the browser" (`#chats`), after its risk text.
+ */
 export function EncryptionKey({ locale, status, computers, onChanged }: { locale: "en" | "ru";
   status: WebKeyStatus; computers: Device[]; onChanged: () => void }) {
   const t = keyCopy[locale];
-  const [asking, setAsking] = useState(false);
   const [error, setError] = useState("");
 
   async function remove() {
@@ -25,7 +26,6 @@ export function EncryptionKey({ locale, status, computers, onChanged }: { locale
       <strong>{item.name ?? t.removedComputer}</strong> <span>{t.controller(item.recipientKeyId.slice(0, 6))}</span></li>)}</ul>
     <div className="account-warning" role="note"><p><strong>{t.riskTitle}</strong> {t.risk}</p></div>
     <div className="account-row-actions">
-      <a className="account-link-button" href="/control">{t.open}</a>
       <ConfirmAction label={t.remove} question={t.confirmRemove} confirmLabel={t.removeConfirm}
         cancelLabel={t.cancel} danger onConfirm={remove} />
     </div>
@@ -41,11 +41,6 @@ export function EncryptionKey({ locale, status, computers, onChanged }: { locale
       <strong>{device.name}</strong> <span>{device.encryptionKeyId ? t.encryptedChats(device.encryptionKeyId.slice(0, 6)) : t.noRoute}</span>
     </li>)}</ul>}
     <p className="account-note">{t.namesNote}</p>
-    <div className="account-warning" role="note"><p><strong>{t.beforeTitle}</strong> {t.risk}</p></div>
-    {asking ? <PhoneSignIn locale={locale} purpose="key" onDone={(_account, key) => {
-      setAsking(false);
-      if (key === "stored") onChanged(); else setError(t.notSaved);
-    }} /> : <button type="button" className="account-secondary" onClick={() => setAsking(true)}>{t.ask}</button>}
-    {error && <p role="alert" className="account-error">{error}</p>}
+    <div className="account-row-actions"><a className="account-link-button" href="#chats">{t.ask} <span aria-hidden="true">↑</span></a></div>
   </>;
 }

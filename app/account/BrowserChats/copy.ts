@@ -1,0 +1,26 @@
+export const chatsCopy = {
+  en: {
+    title: "Chats in the browser",
+    ready: "Your account holds the chat key, so this browser can open your chats.",
+    can: "Read your chats, answer approvals and questions, send messages and start new Tasks. While a computer is offline, they wait on the relay.",
+    open: "Open chats",
+    storedNote: "Any browser signed in to your account can read your chats.",
+    manage: "Manage the key",
+    locked: "Your chats are end-to-end encrypted, so GrantTap's servers and this browser can't read them yet. To read and answer them here, give your account the key from GrantTap on your iPhone.",
+    direct: "No iPhone nearby? You can also connect each computer to this browser on its own while GrantTap MCP runs on it.",
+    directLink: "Open chats",
+    plan: "Chats in the browser need an active GrantTap subscription, including its free trial.",
+  },
+  ru: {
+    title: "Чаты в браузере",
+    ready: "Ключ от чатов хранится в аккаунте, поэтому этот браузер может открыть ваши чаты.",
+    can: "Читайте чаты, отвечайте на запросы подтверждения и вопросы, отправляйте сообщения и запускайте новые задачи. Пока компьютер выключен, они ждут на relay.",
+    open: "Открыть чаты",
+    storedNote: "Любой браузер, где выполнен вход в аккаунт, может читать ваши чаты.",
+    manage: "Управлять ключом",
+    locked: "Чаты защищены сквозным шифрованием, поэтому ни серверы GrantTap, ни этот браузер пока не могут их прочитать. Чтобы читать и отвечать здесь, передайте аккаунту ключ из GrantTap на iPhone.",
+    direct: "iPhone нет рядом? Можно подключить к этому браузеру каждый компьютер отдельно, пока на нём работает GrantTap MCP.",
+    directLink: "Открыть чаты",
+    plan: "Для чатов в браузере нужна активная подписка GrantTap, включая пробный период.",
+  },
+};

@@ -11,16 +11,16 @@ type Props = { locale: "en" | "ru"; busy: boolean; error?: string | null;
 
 const copy = {
   en: {
-    group: "Sign-in method", recommended: "Recommended",
-    methods: { passkey: "Passkey", phone: "iPhone QR", password: "Password", token: "Sign-in token" },
+    group: "Sign-in method", choose: "Choose how to sign in", recommended: "Recommended",
+    methods: { passkey: "Passkey", phone: "Scan with iPhone (QR)", password: "Login and password", token: "Sign-in token from the app" },
     passkeyLead: "Face ID, Touch ID or your password manager. Nothing to remember or type.",
     signIn: "Sign in with passkey", hybrid: "Use a passkey from another device",
     create: "Create account with passkey",
     createNote: "Already have an account? Sign in instead. A new account won't see your existing computers.",
   },
   ru: {
-    group: "Способ входа", recommended: "Рекомендуем",
-    methods: { passkey: "Passkey", phone: "QR для iPhone", password: "Пароль", token: "Токен входа" },
+    group: "Способ входа", choose: "Выберите, как войти", recommended: "Рекомендуем",
+    methods: { passkey: "Passkey", phone: "Через iPhone (QR)", password: "Логин и пароль", token: "Токен входа из приложения" },
     passkeyLead: "Face ID, Touch ID или ваш менеджер паролей. Ничего не нужно запоминать и вводить.",
     signIn: "Войти через passkey", hybrid: "Passkey с другого устройства",
     create: "Создать аккаунт с passkey",
@@ -28,7 +28,7 @@ const copy = {
   },
 } as const;
 
-/** One explicit choice between the account's four ways in; passkey stays the default. */
+/** Three main ways in side by side, passkey first and the default; the app's sign-in token is a quieter fourth. */
 export function SignInMethods({ locale, busy, error, onPasskey, onBusyChange, onSignedIn }: Props) {
   const t = copy[locale];
   const id = useId();
@@ -37,6 +37,7 @@ export function SignInMethods({ locale, busy, error, onPasskey, onBusyChange, on
   return <div className="account-methods">
     <fieldset className="account-method-choice" disabled={busy}>
       <legend>{t.group}</legend>
+      <p className="account-method-prompt" aria-hidden="true">{t.choose}</p>
       <div role="radiogroup" aria-label={t.group}>
         {methods.map(value => <label key={value} className={"account-method " + value}>
           <input type="radio" name={id + "-method"} checked={method === value} disabled={busy}

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
+import { BrowserChats } from "./BrowserChats";
 import { accountApi, canDeleteAccount, loadSignedIn, shortDate, type Device, type Summary, type WebKeyStatus } from "./client";
 import { ComputerPublishing } from "./ComputerPublishing";
 import { ConfirmAction } from "./ConfirmAction";
@@ -17,7 +18,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
   </section>;
 }
 
-/** The signed-in account: identity, sign-in methods, devices, chat key, subscription and deletion. */
+/** The signed-in account: the way into chats, then identity, sign-in methods, devices, chat key, subscription and deletion. */
 export function SignedInAccount({ locale, accountId, notice, onSignedOut }: { locale: "en" | "ru"; accountId: string;
   notice?: string; onSignedOut: () => void }) {
   const t = accountCopy[locale];
@@ -55,11 +56,11 @@ export function SignedInAccount({ locale, accountId, notice, onSignedOut }: { lo
       <h1>{t.title}</h1>
       <p className="account-lead">{method ? t.signedInWith(method) : t.signedIn}</p>
       <div className="account-head-actions">
-        <a className="account-link-button primary" href="/control">{t.openControl}</a>
         <button type="button" className="account-secondary" onClick={() => void signOut()}>{t.signOut}</button>
       </div>
       {notice && <p role="alert" className="account-error">{notice}</p>}
     </header>
+    <BrowserChats key={String(key.stored)} locale={locale} stored={key.stored} onKeyStored={reload} />
     <div className="account-layout">
       <nav className="account-nav" aria-label={t.sections}><ul>
         {ORDER.map(id => <li key={id}><a href={"#" + id}>{t.nav[id]}</a></li>)}
