@@ -105,7 +105,7 @@ test("editorial pages identify conceptual art and articles expose a working brea
   assert.match(html, /class="blog-breadcrumb"/);
   assert.match(html, /<a href="\/">Home<\/a>/);
   assert.match(html, /<a href="\/blog">Journal<\/a>/);
-  assert.match(html, /aria-current="page">Connect your iPhone without another account/);
+  assert.match(html, /aria-current="page">Connect your iPhone to a computer with its pairing QR/);
   await Promise.all(["device-journey.jpg", "encrypted-route.jpg", "mac-workspace.jpg", "mesh-network.jpg", "pairing-journey.jpg"].map(name => access(new URL(`../public/visuals/${name}`, import.meta.url))));
 });
 

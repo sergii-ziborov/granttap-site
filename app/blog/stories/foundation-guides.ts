@@ -11,11 +11,12 @@ export const foundationGuides: BlogArticle[] = [
     screenshot: "/product/iphone-security-settings.png",
     inlineIllustration: "/blog/pairing-trust-v2.webp",
     en: {
-      title: "Connect your iPhone without another account",
+      title: "Connect your iPhone to a computer with its pairing QR",
       summary: "The computer shows the pairing QR. The phone scans it. A Mesh invitation is a different action.",
       category: "Getting started",
       intro: [
         "GrantTap connects a phone to a local computer that already runs your coding tools. You do not need to add GrantTap under Codex Connected accounts, and a chat message cannot substitute for device pairing. The connection must be confirmed through the local GrantTap helper and the phone.",
+        "On GrantTap's relay the phone and the computer need a GrantTap account with an active subscription; from GrantTap 1.0.9 with GrantTap MCP 0.8.216 or newer, the scan also signs them in to one account. Only with your own relay does the QR pair them without an account.",
         "Think of this as adding a trusted controller to a computer. A Mesh is a separate collaboration scope; joining one does not pair a device to the computer network.",
       ],
       sections: [
@@ -24,15 +25,15 @@ export const foundationGuides: BlogArticle[] = [
           "If the card cannot contact the helper, check that the local helper is running and the plugin uses the same protocol version. A relay being online only proves one part of the route. It does not prove that an approval hook, background sync, or this phone is ready.",
         ] },
         { heading: "Finish on the phone", paragraphs: [
-          "In GrantTap on iPhone or iPad, open Devices → Add a device (Scan QR). Scan the code shown by the computer and confirm the computer identity on both sides. The computer then appears in Connections. Repeat the same process for each additional Mac or PC; scanning a second computer adds a link rather than replacing the first.",
-          "An already trusted phone may show an expiring QR for another controller in its Settings. That joins another iPhone or iPad to the device network. It is separate from inviting a person into a particular Mesh, which has its own role and access choices.",
+          "In GrantTap on iPhone or iPad, open Devices → Add a device (Scan QR). Scan the code shown by the computer and confirm the computer identity on both sides. The computer then appears in Devices. Repeat the same process for each additional Mac or PC; scanning a second computer adds a link rather than replacing the first.",
+          "An already trusted phone may show an expiring QR for another controller in Devices → Add another iPhone or iPad. That joins another iPhone or iPad to the device network. It is separate from inviting a person into a particular Mesh, which has its own role and access choices.",
         ] },
         { heading: "Check the whole path", paragraphs: [
           "After pairing, verify that the computer reports Live, that the intended coding app has its GrantTap hooks or plugin active, and that a real task event reaches the phone. A saved pairing record and a green relay light alone are insufficient. If a coding app was open before installation, restart that app so it loads the new integration.",
-          "Keep the QR private until it expires. If the wrong device was added, revoke that link in Connections and pair again with a fresh code. Do not share a Mesh merely to make a phone able to manage your own computers.",
+          "Keep the QR private until it expires. If the wrong device was added, revoke that link in Devices and pair again with a fresh code. Do not share a Mesh merely to make a phone able to manage your own computers.",
         ] },
       ],
-      screenshotCaption: "GrantTap Settings in demo mode. The Scan QR action belongs to Connections; the image contains sample data.",
+      screenshotCaption: "GrantTap Settings in demo mode in an earlier build, where Scan QR sat under Connections; the current app has it in Devices → Add a device (Scan QR). The image contains sample data.",
       illustrationCaption: "AI-generated illustration of a device trust link; it is not a pairing screen or a QR code.",
       closing: "One computer may have several trusted controllers, and one phone may connect to several computers. Mesh membership is granted separately.",
       sources: [
@@ -41,11 +42,12 @@ export const foundationGuides: BlogArticle[] = [
       ],
     },
     ru: {
-      title: "Как подключить iPhone без дополнительного аккаунта",
+      title: "Как подключить iPhone к компьютеру по его QR",
       summary: "Компьютер показывает QR для привязки, телефон его сканирует. Приглашение в Mesh — отдельное действие.",
       category: "Начало работы",
       intro: [
         "GrantTap связывает телефон с локальным компьютером, на котором уже работают ваши coding tools. Добавлять GrantTap в Codex Connected accounts не нужно; сообщение в чате не заменяет привязку устройства. Соединение подтверждают локальный helper и телефон.",
+        "На реле GrantTap телефону и компьютеру нужен аккаунт GrantTap с активной подпиской; начиная с GrantTap 1.0.9 и GrantTap MCP 0.8.216 скан заодно выполняет вход обоих в один аккаунт. Без аккаунта QR связывает их, только если реле ваше собственное.",
         "Это добавление доверенного управляющего устройства к компьютеру. Mesh — отдельная область совместной работы; вступление в Mesh не подключает телефон к сети устройств.",
       ],
       sections: [
@@ -54,15 +56,15 @@ export const foundationGuides: BlogArticle[] = [
           "Если карточка не видит helper, проверьте, что локальный процесс запущен и версии протокола совпадают. Online relay подтверждает только часть маршрута: это ещё не доказательство работы approval hooks, фоновой синхронизации и связи с телефоном.",
         ] },
         { heading: "Завершите на телефоне", paragraphs: [
-          "В GrantTap на iPhone или iPad откройте Devices → Add a device (Scan QR). Отсканируйте код с компьютера и подтвердите его идентичность с обеих сторон. После этого компьютер появится в Connections. Для каждого следующего Mac или PC повторите привязку: новая связь не заменит старую.",
-          "Уже доверенный телефон может показать временный QR для второго управляющего телефона в Settings. Это добавление iPhone или iPad в сеть устройств. Приглашение человека в конкретный Mesh с ролью и правами находится отдельно.",
+          "В GrantTap на iPhone или iPad откройте Devices → Add a device (Scan QR). Отсканируйте код с компьютера и подтвердите его идентичность с обеих сторон. После этого компьютер появится в Devices. Для каждого следующего Mac или PC повторите привязку: новая связь не заменит старую.",
+          "Уже доверенный телефон может показать временный QR для второго управляющего телефона в Devices → Add another iPhone or iPad. Это добавление iPhone или iPad в сеть устройств. Приглашение человека в конкретный Mesh с ролью и правами находится отдельно.",
         ] },
         { heading: "Проверьте весь путь", paragraphs: [
           "После привязки проверьте статус Live у компьютера, активность GrantTap plugin или hooks в нужном coding app и доставку реального события задачи на телефон. Сохранённая привязка и зелёный индикатор relay сами по себе недостаточны. Если coding app был открыт до установки, перезапустите его.",
-          "Не показывайте QR посторонним до истечения срока. Если подключили не то устройство, отзовите связь в Connections и создайте новый код. Не открывайте Mesh только ради управления собственными компьютерами с другого телефона.",
+          "Не показывайте QR посторонним до истечения срока. Если подключили не то устройство, отзовите связь в Devices и создайте новый код. Не открывайте Mesh только ради управления собственными компьютерами с другого телефона.",
         ] },
       ],
-      screenshotCaption: "GrantTap Settings в демо-режиме. Scan QR относится к Connections; на снимке тестовые данные.",
+      screenshotCaption: "GrantTap Settings в демо-режиме в одной из ранних сборок, где Scan QR находился в Connections; в текущем приложении он в Devices → Add a device (Scan QR). На снимке тестовые данные.",
       illustrationCaption: "Сгенерированная иллюстрация доверенной связи устройств; это не экран привязки и не QR-код.",
       closing: "К одному компьютеру могут подключаться несколько доверенных контроллеров, а один телефон может управлять несколькими компьютерами. Доступ к Mesh выдаётся отдельно.",
       sources: [
