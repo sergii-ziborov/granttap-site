@@ -24,9 +24,15 @@ export async function completeConnectAction(req, res, id, action, { records, aut
   json(res, answer.status, answer.body);
 }
 
-/** Whether the request's computer proved it is in an automatic account, so the page offers a passkey or login. */
-export async function accountAutomatic(row, db) {
-  if (!db || row.decision) return false;
-  try { return Boolean(await automaticAccountOf(db, provenMachine(row))); }
-  catch { return false; }
+/**
+ * `accountAutomatic`: the request's computer proved it is in an automatic account. `accountShared`: that account
+ * also holds a phone, another computer or a purchase, so the page sends the person to their phone to add a
+ * passkey or login instead of offering it here (`409 account_has_devices`).
+ */
+export async function accountOffer(row, db) {
+  if (!db || row.decision) return { accountAutomatic: false, accountShared: false };
+  try {
+    const account = await automaticAccountOf(db, provenMachine(row));
+    return { accountAutomatic: Boolean(account), accountShared: Boolean(account && !account.alone) };
+  } catch { return { accountAutomatic: false, accountShared: false }; }
 }

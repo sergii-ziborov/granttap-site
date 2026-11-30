@@ -34,9 +34,13 @@ Account creation and hand-offs are in scope as well. Report a way to:
 - redeem a computer's pairing grant twice, after it expired, or without the
   sealed QR payload (`/api/account/machine/pairing-grants`,
   `/api/account/pairing-grants/redeem`);
-- merge or move an account that has a passkey or login, merge a phone's
-  automatic account without its confirmation, or receive another person's
-  computers or purchases by scanning one computer's QR;
+- merge or move an account that has a passkey or login, receive another
+  person's computers or purchases by scanning one computer's QR, or bring your
+  own computers or purchases into another person's account by a scan;
+- with one computer's machine token or connect page, carry its automatic
+  account's other computers, phones or purchases into another account, or give
+  that account a first passkey or login while it holds anything besides that
+  computer;
 - get more than read access from a session that never presented the account's
   credential (a phone that joined by a computer's QR, or a session an automatic
   account carried into an account with a credential): reaching another

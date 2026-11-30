@@ -1,6 +1,6 @@
 import { REQUEST_ID, sanitize, publicRow, privateRow, isLoopbackRedirect } from "./requests.mjs";
 import { json, readBody, requestSecret } from "./http.mjs";
-import { accountAutomatic, completeConnectAction, isConnectAction, machineProved } from "./passkey.mjs";
+import { accountOffer, completeConnectAction, isConnectAction, machineProved } from "./passkey.mjs";
 
 /** `services`: `records`, the account `auth`, `machines` and `db` (the account database). */
 export async function routeConnectRequest(req, res, url, services) {
@@ -20,7 +20,7 @@ export async function routeConnectRequest(req, res, url, services) {
         return;
       }
       const visible = requestSecret(req) && requestSecret(req) === row.requestSecret ? privateRow(row) : publicRow(row);
-      json(res, 200, { ...visible, accountAutomatic: await accountAutomatic(row, services.db) });
+      json(res, 200, { ...visible, ...await accountOffer(row, services.db) });
       return;
     }
     if (req.method === "PUT" && !action) {

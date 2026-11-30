@@ -52,6 +52,10 @@ test("the computer's sign-in page takes a login and password as well as a passke
 test("only a computer in an automatic account is offered a first passkey or login for that account", () => {
   assert.match(html, /const automatic = row\.accountAutomatic === true;/);
   assert.match(html, /accountAutomatic: Boolean\(site && site\.accountAutomatic === true\)/);
+  // A shared automatic account (a phone, other computers, a purchase) gets its first credential on the phone.
+  assert.match(html, /accountShared: Boolean\(site && site\.accountShared === true\)/);
+  assert.match(html, /const shared = automatic && row\.accountShared === true;/);
+  assert.match(html, /add a passkey or login in GrantTap on your phone/);
   assert.match(html, /Create a passkey for this computer's account/);
   assert.match(html, /Set a login and password/);
   assert.match(html, /base \+ "\/add-passkey-options"/);

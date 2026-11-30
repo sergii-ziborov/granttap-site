@@ -126,6 +126,7 @@
         phones,
         clientName: (site && site.clientName) || (local && local.clientName) || "GrantTap",
         accountAutomatic: Boolean(site && site.accountAutomatic === true),
+        accountShared: Boolean(site && site.accountShared === true),
         decision: site && site.decision,
         redirectUrl: site && site.redirectUrl,
         error: site && site.error,
@@ -241,7 +242,7 @@
       "add-passkey": "Passkey created", "add-password": "Login and password set",
     };
     const accountDoneDetails = {
-      merged: "This computer's automatic account and its devices joined your account. Saving this computer…",
+      merged: "This computer and its automatic account joined your account. Saving this computer…",
       moved: "This computer left its other account and joined yours. Saving this computer…",
       added: "This computer's account keeps the new sign-in. Saving this computer…",
     };
@@ -255,7 +256,9 @@
     }
     function renderAccountLink(row) {
       const automatic = row.accountAutomatic === true;
-      if (!automatic && accountForm === "create") accountForm = "";
+      // A shared automatic account (with a phone, another computer or a purchase) gets its passkey on the phone.
+      const shared = automatic && row.accountShared === true;
+      if ((!automatic || shared) && accountForm === "create") accountForm = "";
       const done = accountDone || { method: "passkey", outcome: "" };
       root.innerHTML = `
         <span class="chip">${esc(row.computerName || "This Mac")}</span>
@@ -268,8 +271,9 @@
             <button class="ghost" id="show-sign-in" ${busy ? "disabled" : ""}>Sign in with login and password</button>
           </div>
           ${accountForm === "sign-in" ? loginForm(false) : ""}
-          ${automatic ? `
-            ${panel("This computer's account", "GrantTap created an account for this computer automatically, without a passkey or password. Add one to keep it. Or sign in above with an account you already have: this computer's account and its devices then join that account.", true)}
+          ${shared ? panel("This computer's account", "GrantTap created this computer's account automatically, without a passkey or password, and your phone, other computers or a subscription are in it too. To keep it, add a passkey or login in GrantTap on your phone. Or sign in above with an account you already have: only this computer then moves to that account.", true)
+          : automatic ? `
+            ${panel("This computer's account", "GrantTap created an account for this computer automatically, without a passkey or password. Add one to keep it. Or sign in above with an account you already have: this computer then joins that account.", true)}
             <div class="actions">
               <button class="ghost" id="add-passkey" ${busy ? "disabled" : ""}>Create a passkey for this computer's account</button>
               <button class="ghost" id="show-add-login" ${busy ? "disabled" : ""}>Set a login and password</button>

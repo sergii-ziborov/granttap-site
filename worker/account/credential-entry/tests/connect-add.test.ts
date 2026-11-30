@@ -6,9 +6,9 @@ import { entryFixture, PASSWORD } from "./fixture";
 const NOT_AUTOMATIC = "This computer's account already has a passkey or password. Sign in with it instead.";
 
 describe("a first passkey or login for the connect page computer's automatic account", () => {
-  it("creates a passkey for the computer's own account, which keeps its computer, token and phones", async () => {
+  it("creates a passkey for an automatic account that holds only this computer, which keeps its machine and token", async () => {
     const f = await entryFixture();
-    const pc = await f.automaticPhone();
+    const pc = await f.computer();
     const row = f.row(pc.machineId);
     const options = await f.page("add-passkey-options", row, {});
     expect(options.status).toBe(200);
@@ -23,15 +23,37 @@ describe("a first passkey or login for the connect page computer's automatic acc
     expect(f.count("SELECT COUNT(*) AS count FROM passkeys WHERE id='computer-passkey' AND account_id=?", pc.accountId))
       .toBe(1);
     expect(await f.machines.identity(pc.machineToken)).toMatchObject({ accountId: pc.accountId, automatic: false });
-    // The phone stays signed in, but delegated: only the new passkey's session is full.
-    expect(await f.auth.accountForToken(pc.phone)).toBe(pc.accountId);
-    expect(await f.auth.canManageCredentials(pc.phone)).toBe(false);
     expect(await f.auth.canManageCredentials(added.token!)).toBe(true);
   });
 
+  it("never gives a first credential from a computer whose automatic account holds a phone, computers or a purchase",
+    async () => {
+      const f = await entryFixture();
+      const shared = { status: 409, body: { code: "account_has_devices", error: "This computer's account also holds "
+        + "your phone, other computers or a subscription. Add a passkey or login in GrantTap on your phone, or sign in "
+        + "above to move only this computer." } };
+      const bought = await f.computer("Bought on");
+      f.sqlite.sqlite.prepare(`INSERT INTO account_subscriptions(original_id,account_id,transaction_id,product_id,
+        seat_limit,purchase_date,signed_date,expires_at) VALUES('apple',?,'t','p',2,0,0,0)`).run(bought.accountId);
+      const home = await f.automaticPhone("Home PC"), laptop = await f.computer("Laptop");
+      expect((await f.redeem(await f.grant(laptop.machineToken), home.phone)).body.outcome).toBe("computer_joined");
+      for (const machineId of [home.machineId, laptop.machineId, bought.machineId]) {
+        const row = f.row(machineId);
+        expect(await f.page("add-passkey-options", row, {})).toEqual(shared);
+        expect(await f.page("add-passkey", row, { ceremonyId: f.id(), response: { id: "taken-over" } })).toEqual(shared);
+        expect(await f.page("add-password", row, { login: "taken.fixture", password: PASSWORD })).toEqual(shared);
+      }
+      expect(f.count("SELECT COUNT(*) AS count FROM passkeys")).toBe(0);
+      expect(f.count("SELECT COUNT(*) AS count FROM account_password_credentials")).toBe(0);
+      expect(f.count("SELECT COUNT(*) AS count FROM ceremonies")).toBe(0);
+      // The owner's phone keeps the account's only full session and adds the passkey itself.
+      expect(await f.auth.canManageCredentials(home.phone)).toBe(true);
+      expect(await f.machines.identity(home.machineToken)).toMatchObject({ accountId: home.accountId, automatic: true });
+    });
+
   it("accepts only an add-passkey ceremony of this computer's account", async () => {
     const f = await entryFixture();
-    const pc = await f.automaticPhone(), other = await f.automaticPhone("Other");
+    const pc = await f.computer(), other = await f.computer("Other");
     const row = f.row(pc.machineId);
     const creating = await f.auth.registrationOptions();
     const accounts = f.count("SELECT COUNT(*) AS count FROM accounts");
@@ -44,17 +66,15 @@ describe("a first passkey or login for the connect page computer's automatic acc
     expect((await f.page("add-passkey", row, { ceremonyId: "bad" })).status).toBe(400);
   });
 
-  it("sets a login and password on the computer's own account without signing its phones out", async () => {
+  it("sets a login and password on an automatic account that holds only this computer", async () => {
     const f = await entryFixture();
-    const pc = await f.automaticPhone();
+    const pc = await f.computer();
     const row = f.row(pc.machineId);
     expect((await f.page("add-password", row, { login: "pc.fixture", password: "too short" })).status).toBe(400);
     const added = await f.page("add-password", row, { login: "PC.fixture", password: PASSWORD });
     expect(added).toMatchObject({ status: 200, body: { outcome: "added" },
       row: { decision: "passkey", accountId: pc.accountId, machineId: pc.machineId } });
     expect(await f.auth.canManageCredentials(added.token!)).toBe(true);
-    expect(await f.auth.accountForToken(pc.phone)).toBe(pc.accountId);
-    expect(await f.auth.canManageCredentials(pc.phone)).toBe(false);
     expect((await f.native("password/sign-in", { login: "pc.fixture", password: PASSWORD })).status).toBe(200);
     expect(await f.machines.identity(pc.machineToken)).toMatchObject({ automatic: false });
   });
@@ -102,7 +122,8 @@ describe("the Worker's connect routes", () => {
     await call("", { method: "PUT", headers: { authorization: `Bearer ${secret}`, "x-granttap-machine": pc.machineToken },
       body: JSON.stringify({ clientName: "Codex", computerName: "Office PC", passkeyCapable: true, purpose: "account-link",
         machineId: pc.machineId }) });
-    expect(await (await call(""))!.json()).toMatchObject({ accountAutomatic: true, purpose: "account-link" });
+    expect(await (await call(""))!.json()).toMatchObject({ accountAutomatic: true, accountShared: false,
+      purpose: "account-link" });
     expect(await (await call(""))!.json()).not.toHaveProperty("machineVerified");
     // A later snapshot without the header keeps the proof of the same machine.
     await call("", { method: "PUT", headers: { authorization: `Bearer ${secret}` }, body: JSON.stringify({ paired: true }) });
@@ -142,6 +163,12 @@ describe("the Worker's connect routes", () => {
     expect(f.count("SELECT COUNT(*) AS count FROM account_password_credentials")).toBe(0);
     await put(snapshot, victim.machineToken);
     expect(await offered()).toBe(true);
+    // Proved, but the victim's account also holds its phone: the page offers no first credential and refuses one.
+    expect(await (await call(""))!.json()).toMatchObject({ accountShared: true });
+    const proved = await call("/add-password", { method: "POST", headers: { origin: "https://granttap.com",
+      "content-type": "application/json" }, body: JSON.stringify({ login: "intruder.fixture", password: PASSWORD }) });
+    expect(proved?.status).toBe(409);
+    expect(await proved!.json()).toMatchObject({ code: "account_has_devices" });
     // Naming another machine afterwards needs that machine's token again.
     await put({ machineId: other.machineId });
     expect(await offered()).toBe(false);

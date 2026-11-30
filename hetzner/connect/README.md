@@ -12,7 +12,9 @@ and its API, `routeConnectRequest` in `api.mjs`. The Worker variant is
 - `GET /api/connect/requests/:id`: the page reads the public row; the computer,
   with its secret, also reads `accountId`, `machineId` and `machineToken`. Both
   carry `accountAutomatic`: true while the snapshot's proved computer is in an
-  automatic account (no passkey and no password) and the row is not decided.
+  automatic account (no passkey and no password) and the row is not decided,
+  and `accountShared`: true when that account also holds a phone, other
+  computers or a purchase.
 - `POST .../decision` and `.../redirect`: coding-app consent and its callback.
 - `POST .../passkey`, `.../password`, `.../add-passkey-options`,
   `.../add-passkey`, `.../add-password` (`passkey.mjs`, which calls
@@ -21,10 +23,12 @@ and its API, `routeConnectRequest` in `api.mjs`. The Worker variant is
   a request secret.
 
 A passkey or login sign-in signs the computer in to that account. When the
-snapshot names a proved computer still linked to an automatic account, that
-account is merged into the signed-in one; when it names a proved computer of an
-account with a credential, only this computer moves (on the account sign-in
-page, purpose `account-link`; a coding-app approval refuses that with `409`).
+snapshot names a proved computer still linked to an automatic account that holds
+nothing but that computer, that account is merged into the signed-in one; when
+the automatic account holds more, or the computer's account has a credential,
+only this computer moves (out of an account with a credential only on the
+account sign-in page, purpose `account-link`; a coding-app approval refuses that
+with `409`).
 Either way the row keeps the computer's `machineId` and gets no `machineToken`:
 the computer keeps its token and checks the move with
 `GET /api/account/machine/identity`. A machine ID that was not proved is
@@ -32,10 +36,13 @@ answered as before accounts could merge (`409` for a computer of another
 account). A computer the snapshot does not name is registered, and its new
 `machineToken` is in the private row.
 
-For a proved computer in an automatic account the page also offers **Create a
-passkey for this computer's account** and **Set a login and password**. They add
-the first credential to that account; the row is decided with the same
-`machineId` and the unchanged `accountId`.
+For a proved computer in an automatic account that holds nothing but that
+computer, the page also offers **Create a passkey for this computer's account**
+and **Set a login and password**. They add the first credential to that account;
+the row is decided with the same `machineId` and the unchanged `accountId`. For a
+shared automatic account (`accountShared`) the page offers neither and says to
+add the passkey or login on the phone; the routes refuse them with
+`409 account_has_devices`.
 
 The Worker's Next.js page (`app/connect/ConnectView.tsx`) is the older variant
 and is deliberately left as it was: it offers the passkey sign-in only. The

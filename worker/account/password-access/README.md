@@ -37,6 +37,10 @@ also drops the sign-in tokens, device invitations and QR sign-in requests the
 account issued while it had no credential (`credentialBoundary` in `../merge`).
 Counters are capped at 10,000 live rows per scope, so another scope's flood
 (for example new automatic accounts) cannot use up the counters sign-in needs.
+`reserveAttempts` is all or nothing: when one bucket refuses, the buckets
+already counted for that attempt are given back, so an attempt refused for its
+login uses up nothing of its address, and one refused for its network leaves no
+address counter behind.
 `password/sign-in` accepts `X-GrantTap-Current-Session`, the session
 the device held before: when that is a full session of an automatic account other
 than the login's, that account is merged into the login's account, the old

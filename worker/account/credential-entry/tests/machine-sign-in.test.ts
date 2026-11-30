@@ -11,10 +11,10 @@ const signIn = async (f: Awaited<ReturnType<typeof entryFixture>>, machineToken:
 };
 
 describe("a computer signing in to the account of a session it holds", () => {
-  it("merges the computer's automatic account into that account and keeps its machine ID and token", async () => {
+  it("merges an automatic account that holds only this computer and keeps its machine ID and token", async () => {
     const f = await entryFixture();
     const owner = await f.credentialed();
-    const pc = await f.automaticPhone();
+    const pc = await f.computer();
     expect(await signIn(f, pc.machineToken, owner.phone)).toEqual({ status: 200, body: { accountId: owner.accountId,
       machineId: pc.machineId, outcome: "merged", automatic: false } });
     expect(await f.machines.identity(pc.machineToken)).toEqual({ accountId: owner.accountId, machineId: pc.machineId,
@@ -22,9 +22,30 @@ describe("a computer signing in to the account of a session it holds", () => {
     expect(f.count("SELECT COUNT(*) AS count FROM accounts WHERE id=?", pc.accountId)).toBe(0);
     expect(f.count("SELECT COUNT(*) AS count FROM account_aliases WHERE alias_id=? AND account_id=?",
       pc.accountId, owner.accountId)).toBe(1);
-    // The phone that was in the automatic account now has a delegated session of the credentialed one.
-    expect(await f.auth.accountForToken(pc.phone)).toBe(owner.accountId);
-    expect(await f.auth.canManageCredentials(pc.phone)).toBe(false);
+  });
+
+  it("moves only this computer out of an automatic account that holds a phone, other computers or a purchase", async () => {
+    const f = await entryFixture();
+    const other = await f.credentialed();
+    // The owner's automatic account: the home computer, the owner's phone and a laptop the phone joined by a scan.
+    const home = await f.automaticPhone("Home PC"), laptop = await f.computer("Laptop");
+    expect((await f.redeem(await f.grant(laptop.machineToken), home.phone)).body.outcome).toBe("computer_joined");
+    // Whoever holds the laptop's machine token signs it in to their own account: the laptop goes alone.
+    expect(await signIn(f, laptop.machineToken, other.phone)).toEqual({ status: 200, body: { accountId: other.accountId,
+      machineId: laptop.machineId, outcome: "moved", automatic: false } });
+    expect(await f.machines.identity(home.machineToken)).toMatchObject({ accountId: home.accountId, automatic: true });
+    expect(await f.auth.accountForToken(home.phone)).toBe(home.accountId);
+    expect(await f.auth.canManageCredentials(home.phone)).toBe(true);
+    // Their account cannot reach the home computer it never held.
+    const reach = await f.native(`machines/${home.machineId}/requests`,
+      { phonePublicKey: Buffer.alloc(32, 7).toString("base64url") }, { token: other.phone });
+    expect(reach.status).toBe(400);
+    // A purchase stays too: a computer alone with a subscription moves without it.
+    const bought = await f.computer("Bought on");
+    f.sqlite.sqlite.prepare(`INSERT INTO account_subscriptions(original_id,account_id,transaction_id,product_id,seat_limit,
+      purchase_date,signed_date,expires_at) VALUES('apple',?,'t','p',2,0,0,0)`).run(bought.accountId);
+    expect((await signIn(f, bought.machineToken, other.phone)).body).toMatchObject({ outcome: "moved" });
+    expect(f.count("SELECT COUNT(*) AS count FROM account_subscriptions WHERE account_id=?", bought.accountId)).toBe(1);
   });
 
   it("moves only this computer out of a credentialed account and releases its seat there", async () => {

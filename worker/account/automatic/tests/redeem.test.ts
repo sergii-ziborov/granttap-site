@@ -57,28 +57,30 @@ describe("redeeming a pairing grant", () => {
     expect(f.count("SELECT COUNT(*) AS count FROM account_pairing_grants")).toBe(0);
   });
 
-  it("moves a phone's automatic account into the computer's credentialed account once the phone confirms", async () => {
+  it("never brings a scanning phone's computers into a credentialed account, confirmed or not, and keeps the grant", async () => {
     const f = await automaticFixture();
     const owner = await f.credentialed();
-    const phoneAccount = await f.computer("Phone's first computer");
-    const phone = (await f.redeem(await f.grant(phoneAccount.machineToken))).body.token as string;
-    expect(await f.auth.canManageCredentials(phone)).toBe(true);
+    // A stranger's phone in its own automatic account, with a computer of its own, scans the owner's QR.
+    const strangerPc = await f.computer("Stranger's computer");
+    const stranger = (await f.redeem(await f.grant(strangerPc.machineToken))).body.token as string;
     const code = await f.grant(owner.machineToken);
-    // The phone's account holds a computer, so the move waits for the person; the grant stays open.
-    expect(await f.redeem(code, phone)).toEqual({ status: 409, body: { code: "confirm_merge",
-      accountId: owner.accountId, machineId: owner.machineId, computers: 1, subscription: false,
-      error: "Move this phone's GrantTap account, with its subscription and computers, into this computer's account?" } });
-    expect(await f.auth.accountForToken(phone)).toBe(phoneAccount.accountId);
-    const answer = await f.native("pairing-grants/redeem", { grant: code, confirm: true }, { token: phone });
-    expect({ status: answer.status, body: await answer.json() }).toEqual({ status: 200, body: { outcome: "phone_joined",
-      accountId: owner.accountId, machineId: owner.machineId, automatic: false } });
-    expect(await f.auth.accountForToken(phone)).toBe(owner.accountId);
-    expect(await f.auth.canManageCredentials(phone)).toBe(false);
-    expect(await f.machines.identity(phoneAccount.machineToken)).toMatchObject({ accountId: owner.accountId });
-    expect(await f.redeem(code, phone)).toMatchObject({ status: 410 });
+    const refused = { status: 409, body: { code: "sign_in_to_merge", accountId: owner.accountId, machineId: owner.machineId,
+      error: "This computer's GrantTap account has a passkey or login. Sign in with it on this phone to bring your "
+        + "computers and subscription into that account." } };
+    expect(await f.redeem(code, stranger)).toEqual(refused);
+    const confirmed = await f.native("pairing-grants/redeem", { grant: code, confirm: true }, { token: stranger });
+    expect({ status: confirmed.status, body: await confirmed.json() }).toEqual(refused);
+    expect(await f.machines.identity(strangerPc.machineToken)).toMatchObject({ accountId: strangerPc.accountId,
+      automatic: true });
+    expect(await f.machines.list(owner.accountId)).toHaveLength(1);
+    expect(await f.auth.accountForToken(stranger)).toBe(strangerPc.accountId);
+    expect(await f.auth.canManageCredentials(stranger)).toBe(true);
+    expect(f.count("SELECT COUNT(*) AS count FROM account_aliases")).toBe(0);
+    // The grant stays open for the computer's owner.
+    expect(await f.redeem(code, owner.phone)).toMatchObject({ status: 200, body: { outcome: "same" } });
   });
 
-  it("asks before moving a subscription, and moves a phone's empty automatic account at once", async () => {
+  it("never brings a purchase or another phone, and moves a phone's account that holds only that phone at once", async () => {
     const f = await automaticFixture();
     const owner = await f.credentialed();
     const bought = await f.computer("Bought on");
@@ -87,10 +89,18 @@ describe("redeeming a pairing grant", () => {
     f.sqlite.sqlite.prepare(`INSERT INTO account_subscriptions(original_id,account_id,transaction_id,product_id,seat_limit,
       purchase_date,signed_date,expires_at) VALUES('apple',?,'t','p',2,0,0,0)`).run(bought.accountId);
     const code = await f.grant(owner.machineToken);
-    expect(await f.redeem(code, phone)).toMatchObject({ status: 409,
-      body: { code: "confirm_merge", computers: 0, subscription: true } });
+    expect(await f.redeem(code, phone)).toMatchObject({ status: 409, body: { code: "sign_in_to_merge" } });
     f.sqlite.sqlite.prepare("DELETE FROM account_subscriptions").run();
-    expect(await f.redeem(code, phone)).toMatchObject({ status: 200, body: { outcome: "phone_joined" } });
+    const second = (await f.auth.createSession(bought.accountId)).token;
+    expect(await f.redeem(code, phone)).toMatchObject({ status: 409, body: { code: "sign_in_to_merge" } });
+    await f.auth.logout(second);
+    expect(await f.redeem(code, phone)).toEqual({ status: 200, body: { outcome: "phone_joined",
+      accountId: owner.accountId, machineId: owner.machineId, automatic: false } });
+    // The phone is in the owner's account now, with a session that never presented its credential.
+    expect(await f.auth.accountForToken(phone)).toBe(owner.accountId);
+    expect(await f.auth.canManageCredentials(phone)).toBe(false);
+    expect(f.count("SELECT COUNT(*) AS count FROM accounts WHERE id=?", bought.accountId)).toBe(0);
+    expect(await f.redeem(code, phone)).toMatchObject({ status: 410 });
   });
 
   it("joins two automatic accounts into the phone's, which stays automatic and full", async () => {
@@ -191,4 +201,17 @@ describe("redeeming a pairing grant", () => {
       { ip: "2001:db8:1:2:ffff:ffff:ffff:ffff" })).status).toBe(429);
     expect((await f.native("pairing-grants/redeem", { grant: "A".repeat(43) }, { ip: "2001:db8:1:3::1" })).status).toBe(410);
   });
+
+  it("limits redemptions per network, so one IPv6 /48 cannot fill the address counters everyone shares", async () => {
+    const f = await automaticFixture();
+    const addressRows = () => f.count(`SELECT COUNT(*) AS count FROM account_password_attempts
+      WHERE bucket>='pairing-redeem:' AND bucket<'pairing-redeem;'`);
+    const from = (ip: string) => f.native("pairing-grants/redeem", { grant: "A".repeat(43) }, { ip });
+    for (let index = 0; index < 300; index++) expect((await from(`2001:db8:5:${index.toString(16)}::1`)).status).toBe(410);
+    expect(addressRows()).toBe(300);
+    // A new /64 of the same /48 is refused, and its refused attempt leaves no address counter behind.
+    expect((await from("2001:db8:5:ffff::1")).status).toBe(429);
+    expect(addressRows()).toBe(300);
+    expect((await from("2001:db8:6::1")).status).toBe(410);
+  }, 30_000);
 });

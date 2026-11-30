@@ -58,8 +58,11 @@ export interface AccountStore {
   deleteAccount(accountId: string): Promise<void>;
   /** True for an account a computer created for itself that has no passkey and no password yet. */
   automatic?(accountId: string): Promise<boolean>;
-  /** Adds a passkey to an existing account while it is automatic; false otherwise. */
-  addPasskey?(accountId: string, credential: StoredCredential): Promise<boolean>;
+  /**
+   * Adds a passkey to an existing account while it is automatic, and with `onlyComputer` only while it holds
+   * nothing but that computer (a computer's connect page); false otherwise.
+   */
+  addPasskey?(accountId: string, credential: StoredCredential, onlyComputer?: string): Promise<boolean>;
   /** Merges the automatic account `fromId` into `intoId` and ends the session `replaced` in the same transaction. */
   mergeAutomatic?(fromId: string, intoId: string, replaced: string): Promise<boolean>;
 }
@@ -149,9 +152,11 @@ export class AccountAuth {
 
   /**
    * Finishes a passkey registration: a new account with its first passkey, or a passkey added to an automatic
-   * account. With `addingTo`, only an add-passkey ceremony of that account is accepted.
+   * account. With `addingTo`, only an add-passkey ceremony of that account is accepted; with `onlyComputer` as
+   * well, only while that account holds nothing but that computer.
    */
-  async completeRegistration(ceremonyId: string, response: { id: string }, details?: SessionDetails, addingTo?: string) {
+  async completeRegistration(ceremonyId: string, response: { id: string }, details?: SessionDetails, addingTo?: string,
+    onlyComputer?: string) {
     const ceremony = await this.store.consumeCeremony(ceremonyId);
     const adding = ceremony?.kind === "add-passkey";
     if (!ceremony || (!adding && ceremony.kind !== "registration") || !ceremony.accountId
@@ -161,7 +166,7 @@ export class AccountAuth {
       const result = await this.verifier.register(response, ceremony.challenge);
       if (!result.verified || !result.credential || result.credential.id !== response.id) return null;
       const credential = { ...result.credential, accountId: ceremony.accountId };
-      const saved = adding ? await this.store.addPasskey?.(ceremony.accountId, credential) ?? false
+      const saved = adding ? await this.store.addPasskey?.(ceremony.accountId, credential, onlyComputer) ?? false
         : await this.store.createAccount(ceremony.accountId, credential);
       return saved ? this.createSession(ceremony.accountId, details) : null;
     } catch { return null; }

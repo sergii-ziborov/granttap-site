@@ -15,10 +15,26 @@ Internal, no HTTP route of its own. `index.ts` exports:
   credential applies to what moves.
 - `aliasTarget(db, id)`: the account an alias was merged into;
   `accountAliases(db, accountId)`: the IDs merged into an account.
+- `nothingElseHeld(accountId, only?, now?)`: the condition "the account holds
+  nothing but `only`" (one computer by `machineId`, or one phone session by
+  `sessionHash`): no other unrevoked computer, no other live session, no
+  purchase or tester grant, no sign-in token and no web key.
+  `holdsNothingElse(db, accountId, only?, now?)` evaluates it now for a
+  decision; `allOf(...conditions)` joins conditions for one write.
+
+A caller that merges only because an account holds nothing but one device
+passes `nothingElseHeld` as part of the merge's `condition`, so the merge
+checks it again in its own transaction: a pairing scan (`../automatic`
+`computerJoins`, `phoneJoins`), a computer's sign-in (`../credential-entry`
+`signInMachine`), and the same condition guards a full `pairing` session and a
+first passkey or login from a computer's connect page. Only a device that holds
+the automatic account's full session (a phone's passkey or password sign-in
+with `X-GrantTap-Current-Session`) merges it with everything in it.
 
 Only an automatic account is ever merged away. A credentialed account is never
 merged into another one: a device of a credentialed account that signs in to
-another account moves alone (`moveMachine` for a computer).
+another account moves alone (`moveMachine` for a computer), and so does a
+computer of an automatic account that holds more than that computer.
 
 ## What a merge does
 
@@ -28,7 +44,8 @@ comes from a subquery that is null, and so fails the whole batch, unless `from`
 exists and is automatic, `into` exists and differs, `into` is still as
 automatic as it was when the batch was built, and the caller's `condition`
 holds (redemption passes "the grant is open and its machine is still in the
-account the decision saw", and deletes the grant in `after`).
+account the decision saw", and that the merged-away account still holds nothing
+but the one device, and deletes the grant in `after`).
 
 Every table of migrations 0001-0018 that holds an account ID, and what happens
 to the rows of `from`:

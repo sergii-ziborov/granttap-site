@@ -34,32 +34,6 @@ export async function createAutomaticAccount(db: D1Database, name: string, origi
   } catch { return null; }
 }
 
-/**
- * What a merge of `accountId` would carry along besides one device: its unrevoked computers other than
- * `machineId`, its live sessions other than `sessionHash`, whether it holds a purchase or a tester grant, and
- * whether it holds anything else that acts for it (a sign-in token or a web key).
- */
-export async function accountHoldings(db: D1Database, accountId: string,
-  except: { machineId?: string; sessionHash?: string } = {}, now = Date.now()) {
-  const row = await db.prepare(`SELECT
-      (SELECT COUNT(*) FROM account_machines WHERE account_id=? AND revoked_at IS NULL AND id<>?) AS computers,
-      (SELECT COUNT(*) FROM sessions WHERE account_id=? AND expires_at>? AND token_hash<>?) AS sessions,
-      (EXISTS(SELECT 1 FROM account_subscriptions WHERE account_id=?)
-        OR EXISTS(SELECT 1 FROM account_sandbox_subscriptions WHERE account_id=?)
-        OR EXISTS(SELECT 1 FROM account_beta_relay_grants WHERE account_id=?)) AS purchases,
-      (EXISTS(SELECT 1 FROM account_login_tokens WHERE account_id=?)
-        OR EXISTS(SELECT 1 FROM account_web_keys WHERE account_id=?)) AS other`)
-    .bind(accountId, except.machineId ?? "", accountId, now, except.sessionHash ?? "", accountId, accountId, accountId,
-      accountId, accountId).first<{ computers: number; sessions: number; purchases: number; other: number }>();
-  return { computers: row?.computers ?? 0, sessions: row?.sessions ?? 0, purchases: row?.purchases === 1,
-    other: row?.other === 1 };
-}
-
-/** The account holds nothing but the one device `accountHoldings` left out. */
-export function holdsNothingElse(holdings: Awaited<ReturnType<typeof accountHoldings>>): boolean {
-  return !holdings.computers && !holdings.sessions && !holdings.purchases && !holdings.other;
-}
-
 /** One-use, fifteen-minute account grants a computer seals into its pairing QR. Only hashes are stored. */
 export class AccountPairingGrants {
   constructor(private readonly db: D1Database, private readonly now: () => number = Date.now) {}

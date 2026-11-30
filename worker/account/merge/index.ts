@@ -4,6 +4,39 @@ import { automaticAccountSql } from "../machines";
 /** A further condition the merge checks inside its own transaction, with the values it binds. */
 export type MergeCondition = { sql: string; values: unknown[] };
 const ALWAYS: MergeCondition = { sql: "1", values: [] };
+/** The one device `nothingElseHeld` leaves out: a computer, or a phone's session (by token hash). */
+export type OnlyDevice = { machineId?: string; sessionHash?: string };
+
+/** Every condition at once. */
+export function allOf(...conditions: MergeCondition[]): MergeCondition {
+  return { sql: conditions.map(condition => `(${condition.sql})`).join(" AND "),
+    values: conditions.flatMap(condition => condition.values) };
+}
+
+/**
+ * The account holds nothing but `only`: no unrevoked computer other than `only.machineId`, no live session other
+ * than `only.sessionHash`, no purchase or tester grant, no sign-in token and no web key. Whatever is decided on
+ * this (a merge, a full session, a first credential from a computer) checks it again in its own transaction.
+ */
+export function nothingElseHeld(accountId: string, only: OnlyDevice = {}, now = Date.now()): MergeCondition {
+  return { sql: `NOT EXISTS(SELECT 1 FROM account_machines WHERE account_id=? AND revoked_at IS NULL AND id<>?)
+      AND NOT EXISTS(SELECT 1 FROM sessions WHERE account_id=? AND expires_at>? AND token_hash<>?)
+      AND NOT EXISTS(SELECT 1 FROM account_subscriptions WHERE account_id=?)
+      AND NOT EXISTS(SELECT 1 FROM account_sandbox_subscriptions WHERE account_id=?)
+      AND NOT EXISTS(SELECT 1 FROM account_beta_relay_grants WHERE account_id=?)
+      AND NOT EXISTS(SELECT 1 FROM account_login_tokens WHERE account_id=?)
+      AND NOT EXISTS(SELECT 1 FROM account_web_keys WHERE account_id=?)`,
+  values: [accountId, only.machineId ?? "", accountId, now, only.sessionHash ?? "", accountId, accountId, accountId,
+    accountId, accountId] };
+}
+
+/** `nothingElseHeld` as it stands now, for the decision; the write checks it again. */
+export async function holdsNothingElse(db: D1Database, accountId: string, only: OnlyDevice = {},
+  now = Date.now()): Promise<boolean> {
+  const condition = nothingElseHeld(accountId, only, now);
+  const row = await db.prepare(`SELECT (${condition.sql}) AS alone`).bind(...condition.values).first<{ alone: number }>();
+  return row?.alone === 1;
+}
 
 /**
  * Statements for the transaction that gives `accountId` its first passkey or password, or that merges it into an

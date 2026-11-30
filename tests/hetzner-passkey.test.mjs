@@ -190,6 +190,7 @@ test("live Hetzner connect service exposes account ceremonies but cannot forge p
   const pc = await automaticRequest(`${origin}/api/connect/requests/${mergeId}`, "Unsigned PC");
   const offered = await (await fetch(`${origin}/api/connect/requests/${mergeId}`)).json();
   assert.equal(offered.accountAutomatic, true);
+  assert.equal(offered.accountShared, false);
   assert.equal(offered.machineId, undefined);
   const again = await (await jsonPost("/api/account/authentication/options", {})).json();
   const merged = await jsonPost(`/api/connect/requests/${mergeId}/passkey`, {

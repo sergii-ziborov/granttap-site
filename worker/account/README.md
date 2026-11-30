@@ -46,9 +46,10 @@ delegated one otherwise);
 with a full session, the automatic account of the two joins the other one, and
 two different credentialed accounts are refused with nothing changed. A
 computer's automatic account that holds more than that computer stays where it
-is and only the scanned computer moves; a phone's automatic account that holds a
-computer or a purchase moves only after the phone confirms (`409
-confirm_merge`, then `confirm: true`). `GET machine/identity` and
+is and only the scanned computer moves; a phone's automatic account that holds
+more than that phone (its computers, a purchase) never joins an account with a
+credential by a scan (`409 sign_in_to_merge`): the phone signs in with that
+account's passkey or login to bring it along. `GET machine/identity` and
 `GET machine/requests` now carry `accountId` and `automatic`, so a computer
 follows such a move. Unused automatic accounts are deleted after 30 days.
 `merge/` folds an automatic account into another one in one transaction
@@ -71,16 +72,21 @@ the account's phone approved by QR keep what they could do before.
 `credential-entry/` handles a passkey, a login and password, or a full session
 entered on a device that is already in an account. `POST machine/sign-in` signs
 a computer in to the account of a full session it holds (`same`, `merged` or
-`moved`). `authentication/verify` and `password/sign-in` accept
-`X-GrantTap-Current-Session` and merge the device's automatic account into the
-one signed in to (`"merged": true`). `registration/options` with a full session
+`moved`): its automatic account is merged only while it holds nothing but that
+computer, and otherwise the computer moves alone, so one computer's token never
+carries the owner's phone, other computers or subscription. `authentication/verify`
+and `password/sign-in` accept `X-GrantTap-Current-Session` and merge the device's
+automatic account, with everything in it, into the one signed in to
+(`"merged": true`). `registration/options` with a full session
 of an automatic account adds the passkey to that account instead of creating
 one. `GET me` and `GET summary` carry `automatic`. The computer's connect page
 (`/api/connect/requests/:id/passkey`, `/password`, `/add-passkey-options`,
-`/add-passkey`, `/add-password`) merges or moves the computer, or gives its
-automatic account a first passkey or login, but only for a machine ID the
-computer proved with its machine token (`X-GrantTap-Machine`) when it published
-the request; any other request signs in as before accounts could merge.
+`/add-passkey`, `/add-password`) merges or moves the computer by the same rule,
+or gives its automatic account a first passkey or login while that account holds
+nothing but the computer (`409 account_has_devices` otherwise), but only for a
+machine ID the computer proved with its machine token (`X-GrantTap-Machine`)
+when it published the request; any other request signs in as before accounts
+could merge.
 
 `qr-sign-in/` signs a browser in when an already signed-in phone scans its QR
 and approves; the phone may also hand the account a chat key (`web-key/`), which

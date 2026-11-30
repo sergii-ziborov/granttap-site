@@ -3,7 +3,7 @@ import type { AccountStore, Ceremony, SessionRecord, StoredCredential, StoredSes
 import type { D1Database } from "@cloudflare/workers-types";
 import type { SessionTransport } from "./devices/client";
 import { automaticAccountSql } from "./machines";
-import { credentialBoundary, isAutomatic, mergeAccounts } from "./merge";
+import { credentialBoundary, isAutomatic, mergeAccounts, nothingElseHeld } from "./merge";
 
 type CeremonyRow = {
   id: string; kind: Ceremony["kind"]; challenge: string;
@@ -54,15 +54,17 @@ export class D1AccountStore implements AccountStore {
   /**
    * Only while the account is automatic: a passkey added later goes to an account that has a credential. The
    * same transaction drops what the account issued while it had none (`credentialBoundary`); the session made for
-   * the passkey afterwards is then the account's only full one.
+   * the passkey afterwards is then the account's only full one. With `onlyComputer` (a computer's connect page) the
+   * passkey is added only while the account holds nothing but that computer.
    */
-  async addPasskey(accountId: string, credential: StoredCredential): Promise<boolean> {
+  async addPasskey(accountId: string, credential: StoredCredential, onlyComputer?: string): Promise<boolean> {
+    const alone = onlyComputer ? nothingElseHeld(accountId, { machineId: onlyComputer }) : { sql: "1", values: [] };
     try {
       await this.db.batch([
         this.db.prepare(`INSERT INTO passkeys(id,account_id,public_key,counter,transports)
-          SELECT ?,id,?,?,? FROM accounts WHERE id=? AND ${automaticAccountSql("accounts.id")}`)
+          SELECT ?,id,?,?,? FROM accounts WHERE id=? AND ${automaticAccountSql("accounts.id")} AND (${alone.sql})`)
           .bind(credential.id, Buffer.from(credential.publicKey).toString("base64url"), credential.counter,
-            JSON.stringify(credential.transports ?? []), accountId),
+            JSON.stringify(credential.transports ?? []), accountId, ...alone.values),
         ...credentialBoundary(this.db, accountId,
           { sql: "EXISTS(SELECT 1 FROM passkeys WHERE id=? AND account_id=?)", values: [credential.id, accountId] }),
       ]);

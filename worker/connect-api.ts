@@ -189,12 +189,13 @@ export async function handleConnectApi(request: Request, auth?: AccountAuth,
   if (request.method === "GET" && !action) {
     const row = await readRow(id);
     if (!row) return json(404, { error: "This connection request expired. Start again in your coding app." });
-    // The page offers a first passkey or login only for a computer that proved it is in an automatic account.
-    const accountAutomatic = !!db && !row.decision
-      && !!await automaticAccountOf(db, provenMachine(row)).catch(() => null);
+    // The page offers a first passkey or login only for a computer that proved it is in an automatic account that
+    // holds nothing but that computer; a shared one (`accountShared`) gets it on its phone.
+    const account = db && !row.decision ? await automaticAccountOf(db, provenMachine(row)).catch(() => null) : null;
     return json(200, { ...secret(request) && secret(request) === row.requestSecret
       ? { ...visible(row), machineId: row.machineId, machineToken: row.machineToken,
-        accountId: row.accountId } : visible(row), accountAutomatic });
+        accountId: row.accountId } : visible(row),
+    accountAutomatic: !!account, accountShared: !!account && !account.alone });
   }
 
   if (request.method === "PUT" && !action) {

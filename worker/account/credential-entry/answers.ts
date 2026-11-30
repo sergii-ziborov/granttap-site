@@ -21,6 +21,9 @@ export type ConnectHandler = (row: ConnectRow, call: ConnectCall, services: Read
 
 export const NOT_AUTOMATIC = "This computer's account already has a passkey or password. Sign in with it instead.";
 export const UNPROVEN = "Update GrantTap on this computer, then open this page from it again.";
+/** `409 account_has_devices`: the computer's automatic account holds a phone, another computer or a purchase. */
+export const HAS_DEVICES = "This computer's account also holds your phone, other computers or a subscription. "
+  + "Add a passkey or login in GrantTap on your phone, or sign in above to move only this computer.";
 
 /** The header a computer sends with its connect request: its machine token, proving the machine ID it names. */
 export const MACHINE_PROOF = "x-granttap-machine";

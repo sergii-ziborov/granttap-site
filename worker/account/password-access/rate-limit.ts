@@ -5,9 +5,14 @@ const windowMs=15*60_000;
 const scopeRows=10_000;
 export type AttemptBucket=readonly [scope:string,value:string,limit:number];
 
-/** Hashed fifteen-minute counters shared by every anonymous or per-account limit. */
+/**
+ * Hashed fifteen-minute counters shared by every anonymous or per-account limit. All or nothing: when one bucket
+ * refuses, the ones already counted for this attempt are given back, so a request a wider limit (a network, every
+ * address) refuses uses up neither its address's counter nor a row of that scope.
+ */
 export async function reserveAttempts(db:D1Database,buckets:readonly AttemptBucket[],now=Date.now()):Promise<boolean> {
  await db.prepare('DELETE FROM account_password_attempts WHERE expires_at<=?').bind(now).run();
+ const counted:string[]=[];
  for(const [scope,value,limit] of buckets){
   const bucket=scope+':'+createHash('sha256').update(value).digest('hex');
   // Every bucket of the scope, and only those, sorts between "scope:" and "scope;".
@@ -15,7 +20,14 @@ export async function reserveAttempts(db:D1Database,buckets:readonly AttemptBuck
    +'SELECT ?,1,? WHERE (SELECT count(*) FROM account_password_attempts WHERE bucket>=? AND bucket<?)<? '
    +'ON CONFLICT(bucket) DO UPDATE SET attempts=attempts+1 WHERE attempts<? RETURNING attempts')
    .bind(bucket,now+windowMs,scope+':',scope+';',scopeRows,limit).first<{attempts:number}>();
-  if(!row)return false;
+  if(!row){
+   for(const given of counted){
+    await db.prepare('UPDATE account_password_attempts SET attempts=attempts-1 WHERE bucket=?').bind(given).run();
+    await db.prepare('DELETE FROM account_password_attempts WHERE bucket=? AND attempts<=0').bind(given).run();
+   }
+   return false;
+  }
+  counted.push(bucket);
  }
  return true;
 }

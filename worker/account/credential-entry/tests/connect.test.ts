@@ -10,10 +10,10 @@ const passkeyOf = async (f: Page, accountId: string) =>
   ({ ceremonyId: (await f.auth.authenticationOptions()).ceremonyId, response: { id: `passkey-${accountId}` } });
 
 describe("signing the connect page's computer in", () => {
-  it("merges the computer's automatic account into the passkey's account and keeps its machine and token", async () => {
+  it("merges an automatic account that holds only this computer into the passkey's account, keeping machine and token", async () => {
     const f = await entryFixture();
     const owner = await f.credentialed();
-    const pc = await f.automaticPhone();
+    const pc = await f.computer();
     const answer = await f.page("passkey", f.row(pc.machineId), await passkeyOf(f, owner.accountId));
     expect(answer).toMatchObject({ status: 200, body: { ok: true, decision: "passkey", outcome: "merged" } });
     expect(answer.row).toMatchObject({ decision: "passkey", accountId: owner.accountId, machineId: pc.machineId,
@@ -22,6 +22,27 @@ describe("signing the connect page's computer in", () => {
     expect(await f.auth.accountForToken(answer.token!)).toBe(owner.accountId);
     expect(await f.machines.identity(pc.machineToken)).toMatchObject({ accountId: owner.accountId, automatic: false });
     expect(f.count("SELECT COUNT(*) AS count FROM accounts WHERE id=?", pc.accountId)).toBe(0);
+  });
+
+  it("moves only the computer when its automatic account also holds a phone or other computers", async () => {
+    const f = await entryFixture();
+    const other = await f.credentialed();
+    const home = await f.automaticPhone("Home PC"), laptop = await f.computer("Laptop");
+    expect((await f.redeem(await f.grant(laptop.machineToken), home.phone)).body.outcome).toBe("computer_joined");
+    // Whoever holds the laptop's own connect page signs in there with their own passkey: the laptop goes alone.
+    expect(await f.page("passkey", f.row(laptop.machineId), await passkeyOf(f, other.accountId)))
+      .toMatchObject({ status: 200, body: { outcome: "moved" } });
+    expect(await f.machines.identity(laptop.machineToken)).toMatchObject({ accountId: other.accountId });
+    expect(await f.machines.identity(home.machineToken)).toMatchObject({ accountId: home.accountId, automatic: true });
+    expect(await f.auth.accountForToken(home.phone)).toBe(home.accountId);
+    expect(await f.auth.canManageCredentials(home.phone)).toBe(true);
+    // Approving a coding app takes a computer out of a shared automatic account the same way, alone.
+    const desk = await f.computer("Desk");
+    expect((await f.redeem(await f.grant(desk.machineToken), home.phone)).body.outcome).toBe("computer_joined");
+    const consent = await f.page("passkey", { ...f.row(desk.machineId), purpose: undefined },
+      await passkeyOf(f, other.accountId));
+    expect(consent.body.outcome).toBe("moved");
+    expect(await f.machines.list(home.accountId)).toHaveLength(1);
   });
 
   it("moves only a computer of a credentialed account, and keeps a computer already in the account", async () => {
@@ -94,7 +115,7 @@ describe("signing the connect page's computer in", () => {
   it("signs in with a login and password the same way, with the password sign-in's answers and limits", async () => {
     const f = await entryFixture();
     const owner = await f.passwordAccount("owner.fixture");
-    const pc = await f.automaticPhone();
+    const pc = await f.computer();
     const row = f.row(pc.machineId);
     expect(await f.page("password", row, { login: "owner.fixture", password: "Not the fixture passphrase" }))
       .toMatchObject({ status: 401, body: { error: "The login or password is incorrect." } });

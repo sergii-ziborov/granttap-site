@@ -70,9 +70,12 @@ The first QR scan creates or joins an Account Mesh. Scanning a computer's
 pairing QR with GrantTap signs the computer in to the phone's account, or the
 phone in to the computer's; when neither has one, both share an *automatic*
 account with no passkey or password. A passkey or login is optional and can
-come later: entered on either device, it merges an automatic account into the
-account it belongs to, or is added to the automatic account when that account
-is new. Its **Devices** view lists computers by their user-assigned names; one
+come later. Entered on the phone, it merges the phone's automatic account, with
+its computers and subscription, into the account it belongs to, or is added to
+the automatic account when that account is new. Entered on a computer, it
+brings the automatic account along, or is added to it, only while that account
+holds nothing but this computer; otherwise only this computer moves, and the
+passkey or login is added on the phone. Its **Devices** view lists computers by their user-assigned names; one
 account can contain many computers and Project Meshes. Each computer running
 GrantTap MCP contributes its own encrypted connection and Task catalog; the
 phone combines those catalogs without changing the computer route of any Task.
@@ -87,8 +90,8 @@ phone that scans the computer of an automatic account that already has other
 devices or a subscription. A computer's automatic account that also holds
 other devices or a subscription stays where it is when a signed-in phone scans
 it, and only the scanned computer moves; a phone whose automatic account
-holds computers or a subscription asks before moving it into the computer's
-account.
+holds computers or a subscription does not join an account with a passkey or
+login by a scan: it signs in with that passkey or login to bring them along.
 
 On GrantTap's relay the QR is also the sign-in; with your own relay it pairs
 without an account. The Mac app needs the separately installed local helper to

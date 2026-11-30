@@ -3,9 +3,13 @@
 What happens when a passkey, a login and password, or a full account session is
 entered on a device that is already in an account. An *automatic* account (a
 computer's own account with no passkey and no password, see `../automatic`) is
-merged into the account the credential proves, with everything in it. A device
-of an account that has a credential moves alone. When the credential is new, it
-is added to the automatic account instead. Only an automatic account is ever
+merged into the account the credential proves when the device that enters it
+proves it owns the whole automatic account: a phone holding its full session,
+or a computer that is the only thing in it. A computer of an automatic account
+that holds more (a phone, other computers, a purchase) moves alone, as does a
+device of an account that has a credential. When the credential is new, it is
+added to the automatic account instead, from a computer's page only while that
+account holds nothing but the computer. Only an automatic account is ever
 merged away (`../merge`).
 
 ## Computer sign-in with a session
@@ -18,8 +22,17 @@ example the GrantTap for Mac session.
 | computer's account P | answer |
 | --- | --- |
 | X | `same` |
-| automatic | `merged`: P is merged into X |
+| automatic, holds only this computer | `merged`: P is merged into X |
+| automatic, holds more (a phone, other computers, a purchase, a sign-in token or a web key) | `moved`: only this computer moves to X; the rest stays in P |
 | has a credential, not X | `moved`: only this computer moves to X; its seat in P is released |
+
+A machine token proves one computer, not the account around it: whoever holds
+one computer of an automatic account never receives its other computers, the
+owner's phone or its subscription. The owner's phone brings those along by
+signing in itself (below). The merge checks "only this computer" again inside
+its own transaction (`nothingElseHeld` in `../merge`), so a phone or a computer
+that joins P meanwhile is never carried along: the second look then moves the
+computer alone.
 
 Success is `200 { accountId: X, machineId, outcome, automatic }`, where
 `automatic` describes X. The machine ID and token stay in every case. Refusals:
@@ -43,6 +56,12 @@ a credential, a delegated or sign-in token session, the same account, an ended
 or malformed token) merges nothing, and the sign-in answers as before.
 `AccountAuth.mergeCurrentSession` decides; `D1AccountStore.mergeAutomatic` runs
 `mergeAccounts` guarded by "the old session is still in the automatic account".
+The device proves it owns the whole automatic account by holding its full
+session (only the first phone to join a computer that held nothing else gets
+one), so everything in it comes along: its computers, its purchases and its other
+sessions, which become delegated. This is how the owner's phone brings a shared
+automatic account into an existing account, and what
+`409 sign_in_to_merge` from a pairing scan asks for.
 
 ## A first passkey for an automatic account
 
@@ -78,27 +97,42 @@ the request's `machineId` only when the computer proved it: the `PUT` that set i
 carried that machine's token in `X-GrantTap-Machine` (`provedAfterPut` in
 `answers.ts`). The server records this as `machineVerified`, never takes it from
 the snapshot, keeps it while later snapshots name the same machine, and drops it
-when one names another. GET answers `accountAutomatic` only for a proved machine.
+when one names another. GET answers `accountAutomatic` and `accountShared` only
+for a proved machine.
 
 - `passkey` `{ ceremonyId, response }` and `password` `{ login, password }` sign
-  the page's computer in to the account they prove (`linkComputer`). For a proved
-  machine, its automatic account is merged into that account, or, when its
-  account has a credential, only this computer moves. That move happens only on
-  the account sign-in page (`purpose: "account-link"`); approving a coding app
-  still answers `409` for a computer of another account with a credential. A
-  machine ID that was not proved (an older GrantTap, or anyone else) is handled
-  as before accounts could merge: `409` when it is in another account, `same`
-  when it is already in this one. A computer the page does not name, or one no
-  longer linked, is registered as a new computer of that account. `password` has
-  the same rules, answers and limits as `password/sign-in`.
+  the page's computer in to the account they prove (`linkComputer`), with
+  `signInMachine`'s rules for a proved machine: its automatic account is merged
+  into that account only while it holds nothing but this computer; otherwise,
+  and when its account has a credential, only this computer moves. A move out of
+  an account with a credential happens only on the account sign-in page
+  (`purpose: "account-link"`); approving a coding app still answers `409` for a
+  computer of another account with a credential, and moves one out of an
+  automatic account alone. A machine ID that was not proved (an older GrantTap,
+  or anyone else) is handled as before accounts could merge: `409` when it is in
+  another account, `same` when it is already in this one. A computer the page
+  does not name, or one no longer linked, is registered as a new computer of
+  that account. `password` has the same rules, answers and limits as
+  `password/sign-in`.
 - `add-passkey-options` `{}`, `add-passkey` `{ ceremonyId, response }` and
   `add-password` `{ login, password }` give the proved computer's automatic
-  account its first passkey or login (`409` for a machine ID that was not
-  proved). `add-passkey` accepts only an add-passkey ceremony of that account. A
-  login and password are written only while the account is still automatic.
-  Either way the account's phones stay signed in, as delegated sessions
-  (`credentialBoundary`). Add-passkey ceremonies are limited to 30 per address,
-  logins as `password/credential` limits them.
+  account its first passkey or login, only while that account holds nothing but
+  this computer. An account that also holds a phone, other computers or a
+  purchase answers `409 { code: "account_has_devices", error }`: its first
+  passkey or login is added on its phone, whose full session proves it owns the
+  account; a computer's page never makes itself the only full sign-in of an
+  account with more in it. A machine ID that was not proved answers `409`.
+  `add-passkey` accepts only an add-passkey ceremony of that account. The
+  passkey or login is written only while the account is still automatic and
+  still holds nothing but this computer, checked in the same transaction
+  (`D1AccountStore.addPasskey` with `onlyComputer`, `firstPassword`).
+  Add-passkey ceremonies are limited to 30 per address, logins as
+  `password/credential` limits them.
+
+GET answers `accountAutomatic` (a proved machine in an automatic account) and
+`accountShared` (that account holds more than this computer). The page offers a
+first passkey or login only when `accountAutomatic` is true and `accountShared`
+is false; for a shared account it sends the person to their phone.
 
 Every success answers `200 { ok: true, decision: "passkey", outcome }` (`outcome`:
 `same`, `merged`, `moved`, `registered` or `added`), sets the browser's session
@@ -110,17 +144,21 @@ leaves no browser session behind.
 
 ## Trust
 
-Whoever holds the computer's connect page can sign the computer in to their own
-account or give its automatic account their passkey or login, as before: the page
-is shared only with the person at the computer. A computer of an account with a
-credential now moves to the account proved on its page instead of being refused,
-but only when the computer itself proved its machine ID: a request that only
-names another computer's ID changes nothing in that computer's account. Merges
-into an account with a credential make the moved sessions delegated
-(`../merge`).
+Whoever holds the computer's connect page, or its machine token, can sign that
+computer in to their own account: the page is shared only with the person at
+the computer. They get that one computer and nothing else of its account: an
+automatic account comes along only when it holds nothing but this computer, and
+a first passkey or login is added from the page only then. A computer of an
+account with a credential moves to the account proved on its page, but only when
+the computer itself proved its machine ID: a request that only names another
+computer's ID changes nothing in that computer's account. Merges into an account
+with a credential make the moved sessions delegated (`../merge`).
 
 Tests: `tests/machine-sign-in.test.ts`, `tests/passkey.test.ts`,
 `tests/password.test.ts`, `tests/connect.test.ts`, `tests/connect-add.test.ts`;
-the live Hetzner service in `tests/hetzner-passkey.test.mjs`.
+the takeovers and the owner's flows end to end in
+`../automatic/tests/flows.test.ts`, stale decisions in
+`../automatic/tests/races.test.ts`; the live Hetzner service in
+`tests/hetzner-passkey.test.mjs`.
 
 Copyright (c) 2026 Serhii Ziborov. See the GrantTap Commercial Source License in the repository root.

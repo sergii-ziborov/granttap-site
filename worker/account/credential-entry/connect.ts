@@ -100,9 +100,10 @@ async function signIn(row: ConnectRow, session: { accountId: string; token: stri
 
 /**
  * Whether the page may sign in a computer that is in another account. Anyone can publish a request naming any
- * machine ID, so only one the computer proved with its machine token counts. Then the account sign-in page merges
- * an automatic account or moves the computer alone; approving a coding app merges an automatic account but never
- * takes a computer from an account that has a credential.
+ * machine ID, so only one the computer proved with its machine token counts. Then the account sign-in page takes
+ * the computer from any account; approving a coding app takes it only from an automatic account, never from one
+ * that has a credential. Either way `signInMachine` merges an automatic account only while it holds nothing but
+ * this computer, and otherwise moves this computer alone.
  */
 async function mayTake(row: ConnectRow, owner: string, services: ReadyServices): Promise<boolean> {
   if (!provenMachine(row)) return false;
