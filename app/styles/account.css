@@ -25,7 +25,10 @@ html[data-theme="light"] .account-page { --field-line: #8a837a; --error-ink: #a5
 .account-aside a { color: var(--accent-ink, var(--orange)); font-size: .875rem; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
 
 .account-methods fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-.account-method-choice > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 24px; }
+.account-main .account-method-prompt { margin-top: 24px; color: var(--ink); font-size: .875rem; font-weight: 650; }
+.account-method-choice > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.account-method.token { grid-column: 1 / -1; min-height: 44px; border-style: dashed; color: var(--muted); font-size: .875rem; }
+.account-method.token:has(input:checked) { border-style: solid; color: var(--ink); }
 .account-method { position: relative; display: grid; align-content: center; justify-items: center; gap: 2px; min-width: 0; min-height: 60px; padding: 10px 6px; border: 1px solid var(--field-line); border-radius: 14px; color: var(--ink); font-size: .9375rem; font-weight: 600; text-align: center; overflow-wrap: anywhere; cursor: pointer; }
 .account-method input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
 .account-method small { color: var(--muted); font-size: .75rem; font-weight: 500; }
@@ -98,8 +101,15 @@ html[data-theme="light"] .account-page { --field-line: #8a837a; --error-ink: #a5
 .account-token-consent { display: flex; align-items: flex-start; gap: 10px; font-size: .875rem; line-height: 1.5; }
 .account-token-consent input { flex: 0 0 auto; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--orange); }
 
-/* Signed in: heading, section index and section cards. */
+/* Signed in: heading, the way into chats, section index and section cards. */
 .account-head { display: grid; gap: 6px; margin-bottom: 32px; }
+.account-chats { display: grid; gap: 14px; max-width: 1040px; margin-bottom: 32px; padding: clamp(20px, 3vw, 30px); border: 1px solid color-mix(in srgb, var(--orange) 45%, var(--line)); border-radius: 20px; background: color-mix(in srgb, var(--orange) 5%, var(--panel)); scroll-margin-top: 24px; }
+.account-chats h2 { margin: 0; font-size: 1.375rem; }
+.account-chats > :is(p, .account-warning) { max-width: 760px; }
+.account-chats > p:not(.account-note) { color: var(--muted); font-size: .9375rem; }
+.account-main .account-chats > .account-chats-lead { color: var(--ink); font-size: 1rem; }
+.account-chats .account-note a { color: var(--accent-ink, var(--orange)); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.account-chats .account-phone { padding-top: 6px; }
 .account-head-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .account-layout { display: grid; grid-template-columns: 200px minmax(0, 800px); align-items: start; gap: 40px; }
 .account-nav { position: sticky; top: 24px; }
@@ -175,7 +185,8 @@ html[data-theme="light"] .account-page { --field-line: #8a837a; --error-ink: #a5
   .account-nav a { padding: 8px 12px; border: 1px solid var(--line); }
 }
 @media (max-width: 560px) {
-  .account-method-choice > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .account-method-choice > div { grid-template-columns: minmax(0, 1fr); }
+  .account-method { min-height: 52px; grid-auto-flow: column; justify-content: center; gap: 8px; }
   .account-phone-body { grid-template-columns: minmax(0, 1fr); }
   .account-phone-code { width: min(240px, 100%); justify-self: center; }
   .account-facts > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }

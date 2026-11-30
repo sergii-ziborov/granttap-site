@@ -3,15 +3,23 @@ import { useRef, useState } from "react";
 import type { ControlAccount } from "../AccountAccess/use-account";
 import type { ControlView } from "../ControlRuntime";
 
-export function BrowserSafety({ compact = false }: { compact?: boolean }) {
-  return <aside className="gt-browser-safety"><span aria-hidden="true">◈</span><div><h3>Browser storage is less secure than the native app.</h3>
-    <p>This browser stores encryption keys and an encrypted history cache on this device. Website code and extensions with access to this site can use those keys.
-      A compromised website or browser can expose your control session. Native apps add operating-system key storage and signed application code.</p>
-    <p>Messages are decrypted in this browser. Code served by granttap.com can access the messages you read and what you type.
-      GrantTap sends encrypted chat content to relay; browser control still requires trust in the website and your browser.</p>
+const safety = {
+  en: { title: "Browser storage is less secure than the native app.", more: "Read about browser security ↗", moreHref: "/privacy#browser-control",
+    storage: "This browser stores encryption keys and an encrypted history cache on this device. Website code and extensions with access to this site can use those keys. A compromised website or browser can expose your control session. Native apps add operating-system key storage and signed application code.",
+    reading: "Messages are decrypted in this browser. Code served by granttap.com can access the messages you read and what you type. GrantTap sends encrypted chat content to relay; browser control still requires trust in the website and your browser." },
+  ru: { title: "Хранилище браузера защищено слабее, чем нативное приложение.", more: "Подробнее о GrantTap в браузере ↗", moreHref: "/guide/browser-control",
+    storage: "Этот браузер хранит ключи шифрования и зашифрованный кэш истории на этом устройстве. Код сайта и расширения с доступом к нему могут использовать эти ключи. Взломанный сайт или браузер может раскрыть ваш сеанс управления. Нативные приложения добавляют системное хранилище ключей и подписанный код.",
+    reading: "Сообщения расшифровываются в этом браузере. Код, который отдаёт granttap.com, видит сообщения, которые вы читаете, и то, что вы вводите. GrantTap передаёт содержимое чатов на relay зашифрованным; управление из браузера всё равно требует доверия к сайту и браузеру." },
+};
+
+export function BrowserSafety({ compact = false, locale = "en" }: { compact?: boolean; locale?: "en" | "ru" }) {
+  const t = safety[locale];
+  return <aside className="gt-browser-safety"><span aria-hidden="true">◈</span><div><h3>{t.title}</h3>
+    <p>{t.storage}</p>
+    <p>{t.reading}</p>
     {!compact && <p>Use a trusted browser profile. Avoid shared computers. “Forget this browser” removes local keys and history. Relay stores encrypted messages;
       the website transport sees account and routing information, not your private encryption keys.</p>}
-    <a href="/privacy#browser-control">Read about browser security ↗</a></div></aside>;
+    <a href={t.moreHref}>{t.more}</a></div></aside>;
 }
 
 export function ComputerList({ account, view, connect, forget }: { account: ControlAccount; view: ControlView;

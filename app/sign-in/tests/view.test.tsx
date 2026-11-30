@@ -26,6 +26,7 @@ describe("account token landing", () => {
     render(<SignInPage />);
     await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("incomplete"));
     expect(screen.queryByRole("link", { name: "Open GrantTap" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Sign in on this website instead" }).getAttribute("href")).toBe("/account");
   });
 });
 

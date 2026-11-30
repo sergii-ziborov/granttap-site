@@ -1,44 +1,29 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
+import { useLocale, type Locale } from "../../components/Locale";
 import { useControlAccount, type ControlAccount } from "../AccountAccess/use-account";
 import { ApprovalCard } from "../Approvals";
 import type { SessionInfo } from "../ControlProtocol";
 import { TaskChat } from "../Chat";
 import { MeshView } from "../Mesh";
 import { QueuedTaskCards } from "../TaskQueue";
-import { BrowserSafety, ComputerList, UsageView } from "./panels";
+import { AccessGate, KeyNeeded } from "./gate";
+import { ComputerList, UsageView } from "./panels";
 import "../control.css";
 
 export function ControlCenter() {
   const access = useControlAccount();
+  const { locale } = useLocale();
   return <main className="gt-control">
-    {access.status !== "ready" || !access.account ? <AccessGate status={access.status} error={access.error} retry={access.retry} />
-      : <Workspace key={access.account.accountId} account={access.account} connect={access.connect} forget={access.forget} />}
+    {access.status !== "ready" || !access.account ? <AccessGate locale={locale} status={access.status} retry={access.retry} />
+      : <Workspace key={access.account.accountId} locale={locale} account={access.account} connect={access.connect} forget={access.forget} />}
   </main>;
 }
 
-function AccessGate({ status, error, retry }: { status: string; error: string; retry: () => void }) {
-  return <section className="gt-access-gate">
-    <Link href="/"><Image unoptimized src="/app-icon.png" width={52} height={52} alt="GrantTap" /></Link>
-    <p className="gt-eyebrow">GrantTap Web</p><h1>Your agents. Wherever you are.</h1>
-    <p>Continue Tasks, answer questions and keep work moving across your computers.</p>
-    {status === "loading" ? <p role="status">Verifying your account…</p> : status === "signin"
-      ? <><a className="gt-primary" href="/account?returnTo=control">Sign in or create an account →</a>
-        <p className="gt-muted">Use the same account as your GrantTap computers.</p></>
-      : status === "subscription" ? <><h2>GrantTap access is required</h2>
-        <p>An active subscription, including its free trial, unlocks control.</p>
-        <div className="gt-actions"><a className="gt-primary" href="/pricing">View plans</a><a href="/account">Manage account</a></div>
-        <p className="gt-muted">Subscribe in GrantTap for iPhone or iPad from the App Store, then check again. Every plan starts with 7 days free for new subscribers. TestFlight builds need a subscription too, and Apple does not charge for it there.</p>
-        <button onClick={retry}>Check again</button></>
-      : <><p role="alert">{error || "Account verification is temporarily unavailable."}</p><button onClick={retry}>Retry</button></>}
-    <BrowserSafety compact />
-  </section>;
-}
-
-type WorkspaceProps = { account: ControlAccount; connect: (machineId: string, signal: AbortSignal) => Promise<void>; forget: () => Promise<void> };
-function Workspace({ account, connect, forget }: WorkspaceProps) {
+type WorkspaceProps = { locale: Locale; account: ControlAccount; connect: (machineId: string, signal: AbortSignal) => Promise<void>;
+  forget: () => Promise<void> };
+function Workspace({ locale, account, connect, forget }: WorkspaceProps) {
   const view = useSyncExternalStore(account.runtime.subscribe, account.runtime.snapshot, account.runtime.snapshot);
   const [section, setSection] = useState("Now"); const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<{ machineId: string; sessionId: string }>();
@@ -69,7 +54,7 @@ function Workspace({ account, connect, forget }: WorkspaceProps) {
         session={current.session} view={view} back={() => setSelected(undefined)} />
         : <div className="gt-content">
           {section === "Computers" ? <ComputerList account={account} view={view} connect={connect} forget={forget} />
-            : !account.connected.size ? <><h2>Connect your first computer</h2><p>Authorize this browser once. Afterwards relay can keep messages while the computer is offline.</p>
+            : !account.connected.size ? <><KeyNeeded locale={locale} computers={account.machines.length} />
               <ComputerList account={account} view={view} connect={connect} forget={forget} /></>
             : section === "Mesh" ? <><div className="gt-section-heading"><p className="gt-muted">The workspace for your Tasks</p>
               <select aria-label="Mesh computer" value={computer} onChange={event => setComputer(event.target.value)}>

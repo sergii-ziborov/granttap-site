@@ -63,7 +63,8 @@ test("server-renders one Personal product", async () => {
   assert.match(html, /apple-watch-approval\.png/);
   assert.match(html, /content="Free on the App Store for iPhone and iPad/i);
   assert.doesNotMatch(html, /Enterprise|GrantTap Web|Open account|browser workspace|organization policy|scheduler|Copilot/i);
-  assert.doesNotMatch(html, /href="\/(?:account|enterprise)/);
+  assert.doesNotMatch(html, /href="\/enterprise/);
+  assert.match(html, /<a class="nav-account" href="\/account">Sign in<\/a>/);
   assert.match(html, /property="og:image" content="https:\/\/granttap\.com\/brand\/share-en\.png"/i);
   assertCanonical(html, "https://granttap.com/");
 });
@@ -86,7 +87,7 @@ test("main, journal, article, and legal routes use the same navigation shell", a
   for (const path of ["/", "/blog", "/blog/connect-iphone-with-qr", "/data-rights"]) {
     const html = await (await render(`https://granttap.com${path}`)).text();
     assert.match(html, /class="site-header page-shell"/);
-    for (const label of ["Product", "Guide", "Security", "Blog", "Pricing", "Support"]) {
+    for (const label of ["Product", "Guide", "Security", "Blog", "Pricing", "Support", "Sign in"]) {
       assert.match(html, new RegExp(`>${label}<`), `${path}: ${label}`);
     }
   }

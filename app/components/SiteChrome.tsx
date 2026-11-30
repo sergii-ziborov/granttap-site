@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import type { Locale } from "./Locale";
 import { ThemeSelector } from "../Appearance";
 
-type NavKey = "product" | "iphone" | "mac" | "how" | "security" | "blog" | "pricing" | "support";
+type NavKey = "product" | "iphone" | "mac" | "how" | "security" | "blog" | "pricing" | "support" | "account";
 
 const navigation: Array<{ key: NavKey; href: string; en: string; ru: string }> = [
   { key: "product", href: "/#product", en: "Product", ru: "Продукт" },
@@ -29,23 +29,32 @@ export function LocaleLinks({ locale, path }: { locale: Locale; path: string }) 
   </div>;
 }
 
-export function SiteHeader({ locale, active, languageControl }: {
+/**
+ * Every public page links to the account page. The session cookie is HttpOnly, so pages say "Sign in"; only the
+ * account page, which already asked the account service, passes `signedIn` to say "Account" instead.
+ */
+export function SiteHeader({ locale, active, languageControl, signedIn = false }: {
   locale: Locale;
   active?: NavKey;
   languageControl?: ReactNode;
+  signedIn?: boolean;
 }) {
   const links = navigation.map(item => <a href={localeHref(item.href, locale)} key={item.key}
     aria-current={active === item.key ? "page" : undefined}>{item[locale]}</a>);
+  const account = (className: string) => <a className={className} href={localeHref("/account", locale)}
+    aria-current={active === "account" ? "page" : undefined}>
+    {signedIn ? locale === "ru" ? "Аккаунт" : "Account" : locale === "ru" ? "Войти" : "Sign in"}</a>;
   return <header className="site-header page-shell">
     <a className="brand" href={localeHref("/", locale)} aria-label="GrantTap home">
       <Image src="/brand/icon-72.webp" alt="" width={34} height={34} priority unoptimized /><span>GrantTap</span>
     </a>
     <nav className="site-nav" aria-label={locale === "ru" ? "Основная навигация" : "Primary navigation"}>{links}</nav>
     <div className="site-header-actions">{languageControl}<ThemeSelector locale={locale} />
+      {account("nav-account")}
       <a className="nav-cta" href={localeHref("/#install", locale)}>{locale === "ru" ? "Установка" : "Install"} <span aria-hidden="true">↗</span></a>
     </div>
     <details className="site-menu"><summary>{locale === "ru" ? "Меню" : "Menu"}</summary>
-      <nav aria-label={locale === "ru" ? "Мобильная навигация" : "Mobile navigation"}>{links}</nav>
+      <nav aria-label={locale === "ru" ? "Мобильная навигация" : "Mobile navigation"}>{links}{account("site-menu-account")}</nav>
     </details>
   </header>;
 }
@@ -81,6 +90,8 @@ export function SiteFooter({ locale }: { locale: Locale }) {
     <nav className="footer-links" aria-label={locale === "ru" ? "Сайт и документы" : "Site and legal"}>
       <a href={localeHref("/pricing", locale)}>{locale === "ru" ? "Цена" : "Pricing"}</a>
       <a href={localeHref("/support", locale)}>{locale === "ru" ? "Помощь" : "Support"}</a>
+      <a href={localeHref("/account", locale)}>{locale === "ru" ? "Войти в аккаунт" : "Sign in to your account"}</a>
+      <a href={localeHref("/control", locale)}>{locale === "ru" ? "Чаты в браузере" : "Chats in the browser"}</a>
       {legal.map(item => <a href={localeHref(item.href, locale)} key={item.href}>{item[locale]}</a>)}
     </nav>
     <p>{locale === "ru" ? "© 2026 GrantTap. Не связан с Anthropic, OpenAI, Anysphere, xAI или Apple." : "© 2026 GrantTap. Not affiliated with Anthropic, OpenAI, Anysphere, xAI, or Apple."}</p>

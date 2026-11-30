@@ -48,11 +48,19 @@ test("passkey sign-in opens the account sections with this browser first", async
   passkeys.get.mockResolvedValue({ id: "credential" });
   render(<AccountView />);
   expect(within(await screen.findByRole("radiogroup", { name: "Sign-in method" })).getAllByRole("radio")).toHaveLength(4);
+  const primary = screen.getByRole("banner");
+  expect(within(primary).getAllByRole("link", { name: "Sign in" }).map(link => link.getAttribute("aria-current"))).toEqual(["page", "page"]);
+  expect(screen.getByText(/^One account for your iPhone/)).toBeTruthy();
   await userEvent.click(screen.getByRole("button", { name: "Sign in with passkey" }));
   expect(passkeys.get).toHaveBeenCalledWith({ optionsJSON: { challenge: "challenge" } });
   expect(await screen.findByRole("heading", { level: 1, name: "Your GrantTap account" })).toBeTruthy();
+  expect(within(primary).getAllByRole("link", { name: "Account" })[0].getAttribute("href")).toBe("/account");
   expect(screen.getByText(accountId)).toBeTruthy();
   expect(screen.getByText("Signed in on this browser with a passkey.")).toBeTruthy();
+  const chats = screen.getByRole("region", { name: "Chats in the browser" });
+  expect(within(chats).getByRole("button", { name: "Get the key from my iPhone" })).toBeTruthy();
+  expect(within(chats).getByText(/If granttap.com is ever hacked/)).toBeTruthy();
+  expect(screen.queryByRole("link", { name: "Open GrantTap Web" })).toBeNull();
   const nav = screen.getByRole("navigation", { name: "Account sections" });
   expect(within(nav).getAllByRole("link").map(link => link.textContent)).toEqual(
     ["Account", "Sign-in methods", "Devices", "Encryption key", "Subscription", "Danger zone"]);
@@ -135,12 +143,25 @@ test("a stored key is explained plainly and can be removed after confirmation", 
   "DELETE web-key": () => { stored = false; return Response.json({ removed: true }); } });
   render(<AccountView />);
   const key = await screen.findByRole("region", { name: "Encryption key" });
+  const chats = screen.getByRole("region", { name: "Chats in the browser" });
+  expect(within(chats).getByRole("link", { name: "Open chats" }).getAttribute("href")).toBe("/control");
+  expect(within(chats).queryByRole("button", { name: "Get the key from my iPhone" })).toBeNull();
   expect(within(key).getByText("Stored in your account")).toBeTruthy();
   expect(within(key).getByText(/If granttap.com is ever hacked/)).toBeTruthy();
   await userEvent.click(within(key).getByRole("button", { name: "Remove the key from my account" }));
   await userEvent.click(within(key).getByRole("button", { name: "Remove key" }));
   expect(await within(key).findByText("Not stored in your account")).toBeTruthy();
   expect(fetcher).toHaveBeenCalledWith("/api/account/web-key", expect.objectContaining({ method: "DELETE" }));
+  expect(within(screen.getByRole("region", { name: "Chats in the browser" })).getByRole("button", { name: "Get the key from my iPhone" }))
+    .toBeTruthy();
+});
+
+test("arriving from the browser chats says why to sign in", async () => {
+  window.history.replaceState(null, "", "/account?returnTo=control");
+  serve({}, false);
+  render(<AccountView />);
+  expect(await screen.findByText(/^Sign in to open your chats in this browser\./)).toBeTruthy();
+  window.history.replaceState(null, "", "/");
 });
 
 test("signing out returns to the sign-in choices and a failed load says so", async () => {

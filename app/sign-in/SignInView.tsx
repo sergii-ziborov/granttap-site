@@ -16,6 +16,7 @@ const copy = {
     qrLead: "You scanned a sign-in code from granttap.com. GrantTap shows which browser asked, so you can approve or decline it.",
     qrTrust: "Approve only if you opened granttap.com yourself on a computer in front of you. Never approve a code someone sent you or a code shown on another website.",
     qrFallback: "If the app doesn't open, open GrantTap and tap Devices → Account → Sign in on the web, then scan the code again.",
+    account: "Sign in on this website instead",
   },
   ru: {
     title: "Вход в GrantTap", open: "Открыть GrantTap", missing: "Эта ссылка неполная или недействительна.",
@@ -27,6 +28,7 @@ const copy = {
     qrLead: "Вы отсканировали код входа с granttap.com. GrantTap покажет, какой браузер его запросил, и вы подтвердите или отклоните вход.",
     qrTrust: "Подтверждайте, только если вы сами открыли granttap.com на компьютере перед вами. Никогда не подтверждайте код, который вам прислали или показали на другом сайте.",
     qrFallback: "Если приложение не открылось, откройте GrantTap, нажмите Устройства → Аккаунт → Войти на сайте и отсканируйте код снова.",
+    account: "Войти на этом сайте",
   },
 };
 
@@ -54,7 +56,8 @@ export function SignInView() {
       {handoff ? <><div className="account-warning" role="note"><p>{handoff.kind === "qr" ? t.qrTrust : t.trust}</p></div>
         <a className="account-link-button primary" href={handoff.link}>{t.open}</a>
         <p className="account-note">{handoff.kind === "qr" ? t.qrFallback : t.fallback}</p></>
-        : ready ? <p role="alert" className="account-error">{t.missing}</p> : <p role="status">…</p>}
+        : ready ? <><p role="alert" className="account-error">{t.missing}</p>
+          <a className="account-link-button" href="/account">{t.account} <span aria-hidden="true">→</span></a></> : <p role="status">…</p>}
       {handoff?.kind !== "qr" && <p className="account-note">{t.create}</p>}
     </section></main>
     <SiteFooter locale={locale} />
