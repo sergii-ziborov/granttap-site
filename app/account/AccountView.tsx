@@ -42,8 +42,9 @@ export function AccountView() {
     return () => { active = false; };
   }, []);
 
-  function signedIn(id: string, key: KeyResult = "none") {
-    setError(null); setNotice(key === "failed" ? t.keyNotSaved : undefined); setAccountId(id);
+  function signedIn(id: string, key: KeyResult = "none", keyProblem?: string) {
+    setError(null); setNotice(key === "failed" ? `${t.keyNotSaved}${keyProblem ? ` ${t.keyReason} ${keyProblem}.` : ""}` : undefined);
+    setAccountId(id);
     const destination = accountReturnPath(window.location.search);
     if (destination) window.location.assign(destination);
   }

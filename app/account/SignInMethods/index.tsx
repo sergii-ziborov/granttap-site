@@ -7,7 +7,7 @@ import { PhoneSignIn, type KeyResult } from "../PhoneSignIn";
 type Method = "passkey" | "phone" | "password" | "token";
 type Props = { locale: "en" | "ru"; busy: boolean; error?: string | null;
   onPasskey: (kind: "registration" | "authentication", crossDevice: boolean) => void;
-  onBusyChange: (busy: boolean) => void; onSignedIn: (accountId: string, key?: KeyResult) => void };
+  onBusyChange: (busy: boolean) => void; onSignedIn: (accountId: string, key?: KeyResult, keyProblem?: string) => void };
 
 const copy = {
   en: {
@@ -58,7 +58,7 @@ export function SignInMethods({ locale, busy, error, onPasskey, onBusyChange, on
       <p className="account-note">{t.createNote}</p>
     </section>}
     {method === "phone" && <section className="account-method-panel" aria-label={t.methods.phone}>
-      <PhoneSignIn locale={locale} purpose="sign-in" onDone={(accountId, key) => onSignedIn(accountId, key)} />
+      <PhoneSignIn locale={locale} purpose="sign-in" onDone={(accountId, key, problem) => onSignedIn(accountId, key, problem)} />
     </section>}
     {method === "password" && <section className="account-method-panel" aria-label={t.methods.password}>
       <AccountPassword locale={locale} disabled={busy} onBusyChange={onBusyChange} onSignedIn={onSignedIn} />

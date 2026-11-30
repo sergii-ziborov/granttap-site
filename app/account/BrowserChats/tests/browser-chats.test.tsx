@@ -3,10 +3,12 @@ import { afterEach, expect, test, vi } from "vitest";
 import { BrowserChats } from "..";
 
 const phone = vi.hoisted(() => ({ purposes: [] as string[] }));
-vi.mock("../../PhoneSignIn", () => ({ PhoneSignIn: ({ purpose, onDone }: { purpose: string; onDone: (account: string, key: string) => void }) => {
+vi.mock("../../PhoneSignIn", () => ({ PhoneSignIn: ({ purpose, onDone }: { purpose: string; onDone: (account: string, key: string, problem?: string) => void }) => {
   phone.purposes.push(purpose);
   return <div><button type="button" onClick={() => onDone("a", "stored")}>phone stored</button>
-    <button type="button" onClick={() => onDone("a", "failed")}>phone failed</button></div>;
+    <button type="button" onClick={() => onDone("a", "failed")}>phone failed</button>
+    <button type="button" onClick={() => onDone("a", "failed", "its digest is not the one the phone approved (HTTP 400)")}>phone refused</button>
+    <button type="button" onClick={() => onDone("a", "none")}>phone none</button></div>;
 } }));
 afterEach(() => { vi.restoreAllMocks(); phone.purposes.length = 0; });
 
@@ -35,6 +37,14 @@ test("without the key it explains the encryption and the risk before asking the 
   fireEvent.click(screen.getByRole("button", { name: "phone failed" }));
   expect(screen.getByRole("alert").textContent).toBe("The key wasn't saved. Try again.");
   expect(stored).not.toHaveBeenCalled();
+  // What failed is said, so a refusal can be told apart from an approval without the key.
+  fireEvent.click(screen.getByRole("button", { name: "Get the key from my iPhone" }));
+  fireEvent.click(screen.getByRole("button", { name: "phone refused" }));
+  expect(screen.getByRole("alert").textContent)
+    .toBe("The key wasn't saved. Try again. Why: its digest is not the one the phone approved (HTTP 400).");
+  fireEvent.click(screen.getByRole("button", { name: "Get the key from my iPhone" }));
+  fireEvent.click(screen.getByRole("button", { name: "phone none" }));
+  expect(screen.getByRole("alert").textContent).toMatch(/Why: the iPhone approved without the key/);
   fireEvent.click(screen.getByRole("button", { name: "Get the key from my iPhone" }));
   expect(screen.queryByRole("alert")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "phone stored" }));

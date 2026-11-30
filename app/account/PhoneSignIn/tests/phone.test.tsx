@@ -3,7 +3,7 @@ import nacl from "tweetnacl";
 import { webcrypto } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PhoneSignIn } from "..";
-import { openKeyTransfer, openPhoneRequest, pollPhoneRequest } from "../protocol";
+import { openKeyTransfer, storeAccountKey, openPhoneRequest, pollPhoneRequest } from "../protocol";
 
 const accountId = "0b6f0e7e-3a43-4c49-8a8e-5ad2c3a1b2c4";
 const code = "C".repeat(43), secret = "S".repeat(43);
@@ -57,6 +57,21 @@ describe("phone sign-in protocol", () => {
     expect(await openKeyTransfer(transfer, nacl.box.keyPair().secretKey, accountId)).toBeNull();
     const other = await sealed(JSON.stringify({ schema: "other", accountId, pairings: [] }), browserKey);
     expect(await openKeyTransfer(other, pair.secretKey, accountId)).toBeNull();
+  });
+
+  it("says why a key was not stored, without showing the key", async () => {
+    const pair = nacl.box.keyPair(), browserKey = Buffer.from(pair.publicKey).toString("base64url");
+    const bundle = JSON.stringify({ schema: "granttap.account-web-key.v1", accountId, createdAt: 1, pairings: [] });
+    const transfer = await sealed(bundle, browserKey);
+    expect(await storeAccountKey(transfer, nacl.box.keyPair().secretKey, accountId)).toBe("this browser could not open the sealed key");
+    expect(await storeAccountKey({ ...transfer, keyDigest: "0".repeat(64) }, pair.secretKey, accountId))
+      .toBe("its digest is not the one the phone approved");
+    expect(await storeAccountKey(transfer, pair.secretKey, "4db0fc90-3ad4-4427-aec8-9b6405ec72d2")).toMatch(/^it is for account .{8}…, not 4db0fc90…$/);
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ code: "invalid",
+      error: "The key was not stored: pairing 2 of 2: relayUrl wss://other.example/ws." }, { status: 400 })));
+    expect(await storeAccountKey(transfer, pair.secretKey, accountId)).toBe("pairing 2 of 2: relayUrl wss://other.example/ws (HTTP 400)");
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ stored: true })));
+    expect(await storeAccountKey(transfer, pair.secretKey, accountId)).toBeNull();
   });
 });
 

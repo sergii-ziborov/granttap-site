@@ -12,7 +12,8 @@ export function BrowserChats({ locale, stored, onKeyStored }: { locale: "en" | "
   onKeyStored: () => void }) {
   const t = chatsCopy[locale], key = keyCopy[locale];
   const [asking, setAsking] = useState(false);
-  const [failed, setFailed] = useState(false);
+  // Why the last request left no key, as the page says it: the iPhone sent none, or why it was not stored.
+  const [failed, setFailed] = useState<string | false>(false);
   return <section id="chats" className={"account-chats" + (stored ? " ready" : "")} aria-labelledby="chats-title">
     <h2 id="chats-title">{t.title}</h2>
     {stored ? <>
@@ -23,13 +24,14 @@ export function BrowserChats({ locale, stored, onKeyStored }: { locale: "en" | "
     </> : <>
       <p className="account-chats-lead">{t.locked}</p>
       <div className="account-warning" role="note"><p><strong>{key.beforeTitle}</strong> {key.risk}</p></div>
-      {asking ? <PhoneSignIn locale={locale} purpose="key" onDone={(_account, result) => {
+      {asking ? <PhoneSignIn locale={locale} purpose="key" onDone={(_account, result, problem) => {
         setAsking(false);
-        if (result === "stored") onKeyStored(); else setFailed(true);
+        if (result === "stored") onKeyStored(); else setFailed(result === "none" ? key.noKeySent : problem ?? "");
       }} /> : <div className="account-row-actions">
         <button type="button" className="account-link-button primary" onClick={() => { setFailed(false); setAsking(true); }}>{key.ask}</button>
       </div>}
-      {failed && <p role="alert" className="account-error">{key.notSaved}</p>}
+      {failed !== false && <p role="alert" className="account-error">
+        {key.notSaved}{failed ? ` ${key.reason} ${failed}.` : ""}</p>}
       <p className="account-note">{t.direct} <a href="/control">{t.directLink}</a></p>
     </>}
     <p className="account-note">{t.plan}</p>

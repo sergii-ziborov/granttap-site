@@ -12,7 +12,7 @@ const AUTO_REFRESHES = 5, POLL_MS = 2_000;
 
 /** Shows a QR that a signed-in iPhone approves; refreshes itself a few times, then waits for a click. */
 export function PhoneSignIn({ locale, purpose, onDone }: { locale: "en" | "ru"; purpose: Purpose;
-  onDone: (accountId: string, key: KeyResult) => void }) {
+  onDone: (accountId: string, key: KeyResult, keyProblem?: string) => void }) {
   const t = phoneCopy[locale], id = useId();
   const [view, setView] = useState<View>({ phase: "loading" });
   const [now, setNow] = useState(() => Date.now());
@@ -49,9 +49,11 @@ export function PhoneSignIn({ locale, purpose, onDone }: { locale: "en" | "ru"; 
       } else if (state.status === "approved") {
         active = false;
         setView({ phase: "finishing", storing: !!state.keyTransfer });
-        const key: KeyResult = state.keyTransfer
-          ? await storeAccountKey(state.keyTransfer, request.secretKey, state.accountId).catch(() => false) ? "stored" : "failed" : "none";
-        done.current(state.accountId, key);
+        // Why the key was not stored is shown to the person, so a failure can be told apart from another.
+        const problem = state.keyTransfer ? await storeAccountKey(state.keyTransfer, request.secretKey, state.accountId)
+          .catch((error: unknown) => `the page could not reach the server (${error instanceof Error ? error.message : "error"})`) : null;
+        if (problem) done.current(state.accountId, "failed", problem);
+        else done.current(state.accountId, state.keyTransfer ? "stored" : "none");
       } else {
         active = false;
         if (state.status === "expired" && refreshes.current < AUTO_REFRESHES) { refreshes.current++; void start(); }

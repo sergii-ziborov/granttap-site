@@ -20,6 +20,8 @@ export const keyCopy = {
     cancel: "Keep key",
     removeNote: "To be thorough, also remove the matching web key on each computer in the app: Devices → Manage computer → Phones.",
     notSaved: "The key wasn't saved. Try again.",
+    reason: "Why:",
+    noKeySent: "the iPhone approved without the key: the box wasn't ticked, or none of your computers answered in time",
     failed: "The key couldn't be removed. Refresh the page and try again.",
   },
   ru: {
@@ -43,6 +45,8 @@ export const keyCopy = {
     cancel: "Оставить ключ",
     removeNote: "Для надёжности удалите и соответствующий веб-ключ на каждом компьютере в приложении: Устройства → Управление компьютером → Телефоны.",
     notSaved: "Ключ не сохранился. Попробуйте ещё раз.",
+    reason: "Причина:",
+    noKeySent: "iPhone одобрил без ключа: галочка не стояла или ни один компьютер не ответил вовремя",
     failed: "Не удалось удалить ключ. Обновите страницу и попробуйте снова.",
   },
 };
