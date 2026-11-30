@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { BlogArticleView } from "../BlogViews";
 import { blogLocale } from "../locale";
 import { publishedArticle, publishedArticles, articlePublicationDate } from "../publication";
+import { articleSearchTitle, coverSize, searchDescription } from "../seo";
 
 export const dynamic = "force-dynamic";
 
@@ -16,12 +17,14 @@ export async function generateMetadata({ params, searchParams }: { params: Promi
   const locale = blogLocale(lang);
   const copy = article[locale];
   const canonical = locale === "ru" ? `/blog/${article.slug}?lang=ru` : `/blog/${article.slug}`;
+  const description = searchDescription(copy.summary);
+  const image = { url: article.cover, ...coverSize(article), alt: copy.coverAlt || copy.title };
   return {
-    title: copy.title,
-    description: copy.summary,
+    title: articleSearchTitle(copy.title),
+    description,
     alternates: { canonical, languages: { en: `/blog/${article.slug}`, ru: `/blog/${article.slug}?lang=ru`, "x-default": `/blog/${article.slug}` } },
-    openGraph: { ...localizedMetadata(`/blog/${article.slug}`, locale, copy.title, copy.summary).openGraph, type: "article", url: canonical, publishedTime: articlePublicationDate(article), modifiedTime: article.reviewedOn || articlePublicationDate(article), title: copy.title, description: copy.summary, images: [{ url: article.cover, width: 1600, height: 900, alt: copy.title }] },
-    twitter: { card: "summary_large_image", title: copy.title, description: copy.summary, images: [article.cover] },
+    openGraph: { ...localizedMetadata(`/blog/${article.slug}`, locale, copy.title, description).openGraph, type: "article", url: canonical, publishedTime: articlePublicationDate(article), modifiedTime: article.reviewedOn || articlePublicationDate(article), section: copy.category, title: copy.title, description, images: [image] },
+    twitter: { card: "summary_large_image", title: copy.title, description, images: [image] },
   };
 }
 
@@ -38,7 +41,7 @@ export default async function ArticlePage({ params, searchParams }: { params: Pr
     "@type": "BlogPosting",
     headline: copy.title,
     description: copy.summary,
-    image: `https://granttap.com${article.cover}`,
+    image: { "@type": "ImageObject", url: `https://granttap.com${article.cover}`, ...coverSize(article) },
     datePublished: articlePublicationDate(article),
     dateModified: article.reviewedOn || articlePublicationDate(article),
     inLanguage: locale,

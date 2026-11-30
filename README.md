@@ -156,7 +156,7 @@ help](https://granttap.com/support) walks through both.
 
 ## Explore GrantTap
 
-- [Journal](https://granttap.com/blog) — twenty-five sourced, illustrated stories
+- [Journal](https://granttap.com/blog) — sixty-four sourced, illustrated stories
   in English and Russian. A story shows a real GrantTap interface capture when one
   shows its feature, and explains where a product claim can be verified.
 - [Agent security briefings](https://granttap.com/blog/microsoft-agent-365-mcp-tool-governance-september-2026) — original analysis of
@@ -352,6 +352,20 @@ covers 1.0.2, GrantTap MCP 0.8.188–0.8.195 and the next iPhone update, which i
 describes as arriving after Apple approves it. It has at least 2,000 body words
 per language and three diagrams from `scripts/blog/research-illustrations.mjs`;
 see [its editorial record](docs/editorial/november2026-release).
+
+### November 22–30 stories
+
+Five bilingual stories published on November 30, 2026, dated every second day
+back from that day: [GrantTap 1.0.8: approve and steer coding agents from your
+phone](https://granttap.com/blog/granttap-1-0-8-phone-control-coding-agents),
+[permission modes](https://granttap.com/blog/coding-agent-permission-modes-per-chat),
+[context compaction](https://granttap.com/blog/coding-agent-context-compaction-long-chats),
+[token spend and limits](https://granttap.com/blog/coding-agent-token-spend-usage-limits)
+and [code maps](https://granttap.com/blog/code-maps-static-analysis-for-coding-agents).
+Each has more than 2,500 body characters and 1,000 body words per language and
+three illustrations from Codex's built-in image generation; 1.0.9, video sending
+and computer QR sign-in are described only as in review or in testing. See
+[their editorial record](docs/editorial/november2026-ai).
 
 ## Website appearance and discovery
 

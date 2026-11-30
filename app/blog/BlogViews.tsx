@@ -13,7 +13,7 @@ function blogHref(path: string, locale: BlogLocale) {
 }
 
 export function BlogIndex({ articles, locale }: { articles: BlogArticle[]; locale: BlogLocale }) {
-  const first = articles.find(article => article.slug === "granttap-light-dark-auto-theme-testing") || articles[0];
+  const first = articles[0];
   return <main className="blog-shell" lang={locale}>
     <SiteHeader locale={locale} active="blog" languageControl={<LocaleLinks locale={locale} path="/blog" />} />
     <section className="blog-lead section-shell">
