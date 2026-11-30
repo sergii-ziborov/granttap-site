@@ -44,9 +44,9 @@ export const copy = {
     ],
     shareKicker: "Shared Mesh",
     shareTitle: "Two people, connected work, explicit access.",
-    shareText: "Grant repository access to a company account, pair a device, then separately grant that device access to selected Mesh spaces. Your phone checks both grants before forwarding Mesh data or actions.",
+    shareText: "Pair a device, then grant it selected Mesh spaces with a role and rules. Your phone checks that grant before forwarding Mesh data or actions.",
     shareFacts: [
-      ["Company account", "Grant one, selected, or all repository IDs to a person. This alone does not join a Mesh or change Git provider access."],
+      ["Selected Mesh spaces", "An invite opens only the Mesh spaces you pick; linked and nested ones are chosen one by one. It does not change Git provider access."],
       ["Invite with a role", "Viewer, Member, or Admin—and the permissions under it: reading and posting Mesh messages, Governance, creating Tasks, using an allowed computer, choosing a host model, and pinning execution."],
       ["Pin the host", "A Mesh can pin new Tasks to one confirmed computer. The display name is not the route. Offline, the request is refused or queued until a deadline—there is no silent fallback."],
       ["A refusal says why", "What a role does not allow never reaches a computer, and the member's phone is told which rule stopped it."],
@@ -158,9 +158,9 @@ export const copy = {
     ],
     shareKicker: "Общий Mesh",
     shareTitle: "Два человека, связанная работа и явные права.",
-    shareText: "Выдайте аккаунту компании доступ к репозиториям, привяжите устройство и отдельно дайте ему доступ к выбранным Mesh. Перед пересылкой данных и действий телефон проверяет оба разрешения.",
+    shareText: "Привяжите устройство и дайте ему доступ к выбранным Mesh с ролью и правилами. Перед пересылкой данных и действий Mesh телефон проверяет этот доступ.",
     shareFacts: [
-      ["Аккаунт компании", "Дайте человеку доступ к одному, выбранным или всем ID репозиториев. Сам по себе он не добавляет в Mesh и не меняет права в Git-провайдере."],
+      ["Выбранные Mesh", "Приглашение открывает только выбранные пространства Mesh; связанные и вложенные выбираются по одному. Права в Git-провайдере оно не меняет."],
       ["Приглашение с ролью", "Viewer, Member или Admin — с правами на чтение и отправку сообщений Mesh, Governance, создание задач, executor, модель хоста и закрепление выполнения."],
       ["Закрепить хост", "Mesh может закрепить новые задачи за одним подтверждённым компьютером. Имя на экране не маршрут. Офлайн — отказ или очередь до дедлайна, без тихого запасного хоста."],
       ["Отказ называет причину", "То, что роль не разрешает, не доходит до компьютера, а телефон участника узнаёт, какое правило это остановило."],

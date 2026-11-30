@@ -62,7 +62,7 @@ granttap phone reconnect
 
 На этом экране может также предлагаться QR одного компьютера. Он даёт другую область связи. Не путайте пять минут account invite с пятнадцатью минутами **Project invite**, который назначает роль в конкретном проекте.
 
-При прямом device-network приглашении учитываются компьютеры, способные сейчас выдать credential; offline entries могут быть пропущены. Ориентируйтесь на перечисленные в приглашении устройства. Прямой pairing сам по себе не выдаёт Project membership или company repository grants.
+При прямом device-network приглашении учитываются компьютеры, способные сейчас выдать credential; offline entries могут быть пропущены. Ориентируйтесь на перечисленные в приглашении устройства. Прямой pairing сам по себе не выдаёт Project membership.
 
 ## Authenticate в coding app — отдельный шаг {#mcp-consent}
 

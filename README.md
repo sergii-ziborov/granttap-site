@@ -111,9 +111,10 @@ Mesh also keeps dependencies, resource claims, questions, and bounded handoff
 records close to the Task. It shares compact state, not private hidden
 reasoning. [See how Mesh works](https://granttap.com/project-mesh).
 
-Sharing remains explicit. A company account can grant selected repository IDs;
-a device separately receives access to selected Mesh spaces and a role. A Mesh
-invitation does not change Git provider permissions.
+Sharing remains explicit. A device receives access to the Mesh spaces selected
+for it, with a role and rules. Company accounts were retired in GrantTap 1.0.8; a
+device given one earlier keeps that account's repository check. A Mesh invitation
+does not change Git provider permissions.
 
 ## Install
 

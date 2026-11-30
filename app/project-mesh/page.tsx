@@ -18,7 +18,7 @@ export default function ProjectMeshPage() {
       { title: "Mesh Governance", text: "Skills, MCP servers, and shell are allowed, asked, or denied in a Mesh—for a kind or one named capability. Each computer reports its applied revision and enforcement coverage." },
       { title: "Observed usage", text: "Task and computer observations retain their source and coverage. Account quota, token usage, and sampled machine resources have different meanings and are not added into one cost figure." },
       { title: "Shared with people", text: "A Mesh is shared by a one-time invite with a role—Viewer, Member, or Admin. The current controller checks messages, pauses, handoffs, and releases before they reach a computer." },
-      { title: "Company accounts and repositories", text: "A company account receives selected repository grants. A device also needs a separate Mesh invite and role before it can receive a Mesh's data or actions." },
+      { title: "Selected Mesh spaces", text: "An invite gives a device only the Mesh spaces chosen for it, with its role and rules; linked and nested Mesh spaces are selected one by one. Company accounts were retired in GrantTap 1.0.8; a device given one earlier keeps that account's repository check." },
       { title: "Computers of their own", text: "A member adds an allowed Mac or PC to a Mesh. Its claims are visible to other permitted computers and a Task can be handed to it." },
       { title: "Linked repositories", text: "A Mesh can bind several repositories. Separate Mesh spaces can share a repository without merging their access; Weavatrix relations provide code-dependency evidence." },
       { title: "Mesh memory", text: "A person can record a Task-bound decision through Engine Memory, then correct it while the old record remains in audit history." },
@@ -32,7 +32,7 @@ export default function ProjectMeshPage() {
       "GrantTap never pushes, fetches, merges, or resolves resource conflicts by itself.",
       "Cursor has scoped author attribution but no phase-one remote start. Grok Build has no trusted caller hook yet.",
       "A pin is not a secure VM. Isolation from a toggle is not claimed.",
-      "Company repository grants mediate the owner's GrantTap forwarding; they do not change Git provider or filesystem ACLs. Previously delivered data cannot be recalled.",
+      "Mesh access mediates the owner's GrantTap forwarding; it does not change Git provider or filesystem ACLs. Previously delivered data cannot be recalled.",
       "MCP and skill requests do not yet carry a complete bundle to every host or prove native installation.",
       "Usage is observational. A strict spending cap and use-only secret broker are not available yet; agent process environment secrets are readable by that process.",
     ]}

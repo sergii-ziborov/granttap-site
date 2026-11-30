@@ -14,7 +14,7 @@
 | Автоматический аккаунт (без passkey и логина) | Сканом QR компьютера (`granttap phone reconnect` или **Show a QR**) новым телефоном без входа: телефон входит в аккаунт компьютера |
 | Apple purchase | Apple Account покупателя и Restore purchases |
 | Coding provider | Его собственным входом и подпиской |
-| Доступ к Project | Выбранными membership, repository grants и computer permissions |
+| Доступ к Project | Выбранными membership и computer permissions |
 
 Passkey GrantTap не является Sign in with Apple. Apple Passwords может синхронизировать его через iCloud, но успешный Apple purchase не выбирает нужный GrantTap account. Вход в OpenAI или Claude также не возвращает автоматически device pairing.
 
@@ -56,7 +56,7 @@ granttap status
 | Computer QR | Связь с указанным компьютером; срок указан в текущем приглашении |
 | Project invite, пятнадцать минут | Выбранный Mesh, роль и права участника |
 
-Project invite не открывает весь личный аккаунт, а новый account controller не отменяет [repository grants](/guide/members#repository-grants).
+Project invite не открывает весь личный аккаунт, а новый account controller не меняет [доступ участников к Project](/guide/members#scopes).
 
 ## Одинаковые названия компьютеров {#identity}
 

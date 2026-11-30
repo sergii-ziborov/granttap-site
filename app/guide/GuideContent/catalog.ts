@@ -52,7 +52,7 @@ export const guideCatalog: GuideMeta[] = [
   page("skills-mcp-shell", "Skills, MCP и Shell", "Каталог возможностей, точечные правила и реальное использование.", "rules", "skills,skill,mcp,shell,терминал,инструменты,capability"),
   page("restrictions", "Restrictions: проверки и рекомендации", "Редактируемые лимиты, принципы, архитектура и Markdown с подтверждением компьютера.", "rules", "restrictions,poodr,clean code,архитектура,markdown,лимиты,пресет"),
   page("capability-setup", "Настроить инструменты по шагам", "От подключения в coding app до подтверждённого правила на компьютере.", "rules", "настроить,инструменты,mcp,skills,shell,coverage,pending"),
-  page("members", "Участники и доступ", "Роли, приглашения, repository grants и отдельные устройства.", "rules", "участник,viewer,member,admin,доступ,приглашение"),
+  page("members", "Участники и доступ", "Роли, приглашения, выбранные Mesh и отдельные устройства.", "rules", "участник,viewer,member,admin,доступ,приглашение"),
   page("audit-evidence", "Runtime, аудит и доказательства", "Запрос, результат, отказ и подтверждённое изменение — разные факты.", "rules", "runtime,аудит,invocation,engine,доказательство,claim"),
   page("security", "Безопасность и приватность", "Ключи устройств, реле, локальные данные и границы доверия.", "rules", "безопасность,ключи,шифрование,приватность,секреты"),
   page("security-lock", "PIN, Face ID и приватность экрана", "Локальная блокировка, фоновый экран и независимые уровни доступа.", "rules", "face id,touch id,pin,блокировка,биометрия,приватность"),
