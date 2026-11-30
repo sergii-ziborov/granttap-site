@@ -3,7 +3,7 @@ import { isLimitedSession, tokenHash, type AccountAuth } from "../auth";
 import { describeClient, isNativeClient } from "../devices/client";
 import { boundedJSON, json, problem, sameOriginBrowser, sessionToken, UUID } from "../http";
 import { QrSignInRequests } from "../qr-sign-in/store";
-import { digest, parseWebKeyBundle } from "./bundle";
+import { digest, parseWebKeyBundle, webKeyBundleProblem } from "./bundle";
 import { AccountWebKeys } from "./store";
 export { AccountWebKeys } from "./store";
 
@@ -40,10 +40,20 @@ export async function routeWebKey(request: Request, db: D1Database, auth: Accoun
   }
   const requests = new QrSignInRequests(db);
   const expected = await requests.consumeDeposit(body.transferId, session.accountId, tokenHash(token));
-  if (!expected) return problem(404, "not-found", "This key handoff expired or was already stored.");
+  // Why a deposit was refused goes to the service log, by rule name only: on 30 November 2026 a browser said
+  // only "the key wasn't saved" and nothing recorded which check refused it.
+  const refused = (reason: string) => console.warn(`[web-key] deposit for ${session.accountId.slice(0, 8)}… refused: ${reason}`);
+  if (!expected) {
+    refused("no handoff waits for this browser session (expired, used, or another session)");
+    return problem(404, "not-found", "This key handoff expired or was already stored.");
+  }
+  if (digest(body.bundle) !== expected) refused("the bundle's digest is not the one the phone approved");
   const bundle = digest(body.bundle) === expected ? parseWebKeyBundle(body.bundle, session.accountId) : null;
+  if (digest(body.bundle) === expected && !bundle) refused(webKeyBundleProblem(body.bundle, session.accountId));
   if (!bundle || !await keys.save(session.accountId, body.bundle, bundle, describeClient(request.headers, "qr").name)) {
+    if (bundle) refused("storage refused it: a computer in it is not this account's, or storage failed");
     return problem(400, "invalid", "The key does not match what your phone approved.");
   }
+  console.log(`[web-key] key stored for ${session.accountId.slice(0, 8)}… with ${bundle.pairings.length} computer(s)`);
   return json(200, await keys.status(session.accountId));
 }

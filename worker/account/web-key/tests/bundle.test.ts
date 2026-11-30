@@ -4,7 +4,7 @@ import { expect, it } from "vitest";
 import { handleAccountApi } from "../../api";
 import type { ManagedBilling } from "../../subscriptions/api";
 import { accountFixture, computerPairing } from "../../qr-sign-in/tests/fixture";
-import { parseWebKeyBundle, recipientKeyId } from "../bundle";
+import { parseWebKeyBundle, recipientKeyId, webKeyBundleProblem } from "../bundle";
 import { AccountWebKeys } from "../store";
 
 it("accepts only the exact bundle shape with consistent controller keys", async () => {
@@ -70,4 +70,20 @@ it("refuses relay admission for a controller whose key left the account", async 
   const refused = await admit(pairing.myPublicKey);
   expect(refused.status).toBe(403);
   expect((await refused.json()).error).toContain("removed from the account");
+});
+
+it("names the rule a refused bundle breaks, never its keys", async () => {
+  const f = await accountFixture();
+  const pairing = await computerPairing(f.db, f.accountId);
+  const make = (patch: Record<string, unknown> = {}, top: Record<string, unknown> = {}) => JSON.stringify({
+    schema: "granttap.account-web-key.v1", accountId: f.accountId, createdAt: 1, pairings: [{ ...pairing, ...patch }], ...top });
+  expect(webKeyBundleProblem(make(), f.accountId)).toBe("accepted");
+  expect(webKeyBundleProblem(make({ relayUrl: "wss://evil.example/ws" }), f.accountId)).toBe("pairing 1 of 1: relayUrl wss://evil.example/ws");
+  expect(webKeyBundleProblem(make({ pushAuth: "nope" }), f.accountId)).toBe("pairing 1 of 1: pushAuth");
+  expect(webKeyBundleProblem(make({ myPublicKey: pairing.peerPublicKey }), f.accountId)).toBe("pairing 1 of 1: key pair");
+  expect(webKeyBundleProblem(make({}, { accountId: randomUUID() }), f.accountId)).toMatch(/^accountId .{8}… is not .{8}…$/);
+  expect(webKeyBundleProblem(make({}, { pairings: [pairing, pairing] }), f.accountId)).toBe("a computer appears twice");
+  expect(webKeyBundleProblem("{", f.accountId)).toBe("not JSON");
+  const reason = webKeyBundleProblem(make({ pushAuth: "nope" }), f.accountId);
+  expect(reason.includes(String(pairing.mySecretKey))).toBe(false);
 });
