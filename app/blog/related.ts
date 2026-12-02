@@ -1,9 +1,14 @@
 import type { BlogArticle } from "./articleTypes";
 
 const editorialPaths: Record<string, string[]> = {
-  "granttap-1-0-8-phone-control-coding-agents": ["coding-agent-permission-modes-per-chat", "coding-agent-token-spend-usage-limits", "granttap-1-0-2-app-store-whats-new"],
-  "coding-agent-permission-modes-per-chat": ["granttap-agent-approval-request-lifecycle", "granttap-mesh-governance-allow-ask-deny-local-agents", "granttap-1-0-8-phone-control-coding-agents"],
-  "coding-agent-context-compaction-long-chats": ["granttap-agent-context-fresh-evidence", "coding-agent-token-spend-usage-limits", "granttap-1-0-8-phone-control-coding-agents"],
+  "granttap-send-video-to-coding-agent-iphone": ["show-coding-agent-the-bug-reproduction", "granttap-chat-key-browser-end-to-end-encryption", "granttap-1-0-8-phone-control-coding-agents"],
+  "granttap-chat-key-browser-end-to-end-encryption": ["granttap-agent-privacy-devices-tools-data", "granttap-send-video-to-coding-agent-iphone", "local-cloud-hybrid-agent-boundaries"],
+  "agents-md-claude-md-project-instructions": ["granttap-better-coding-agent-task-briefs", "coding-agent-hooks-guardrails", "coding-agent-context-compaction-long-chats"],
+  "coding-agent-hooks-guardrails": ["coding-agent-permission-modes-per-chat", "agents-md-claude-md-project-instructions", "agent-approvals-at-the-execution-boundary"],
+  "show-coding-agent-the-bug-reproduction": ["granttap-send-video-to-coding-agent-iphone", "agents-md-claude-md-project-instructions", "granttap-verify-agent-work-release-evidence"],
+  "granttap-1-0-8-phone-control-coding-agents": ["granttap-send-video-to-coding-agent-iphone", "coding-agent-permission-modes-per-chat", "granttap-chat-key-browser-end-to-end-encryption"],
+  "coding-agent-permission-modes-per-chat": ["coding-agent-hooks-guardrails", "granttap-agent-approval-request-lifecycle", "granttap-mesh-governance-allow-ask-deny-local-agents"],
+  "coding-agent-context-compaction-long-chats": ["agents-md-claude-md-project-instructions", "granttap-agent-context-fresh-evidence", "coding-agent-token-spend-usage-limits"],
   "coding-agent-token-spend-usage-limits": ["granttap-subscription-limits-auto-continue", "coding-agent-context-compaction-long-chats", "granttap-1-0-8-phone-control-coding-agents"],
   "code-maps-static-analysis-for-coding-agents": ["granttap-graph-health-investigate-code-boundaries", "granttap-mesh-repositories-computers", "granttap-1-0-8-phone-control-coding-agents"],
   "granttap-1-0-2-app-store-whats-new": ["granttap-iphone-ipad-app-store-launch", "granttap-mesh-repositories-computers", "granttap-devices-runtime-login-cache-maintenance"],
@@ -21,7 +26,7 @@ const editorialPaths: Record<string, string[]> = {
   "aws-agentcore-temporal-policy-agent-security-2026": ["agent-approvals-at-the-execution-boundary", "granttap-mesh-governance-allow-ask-deny-local-agents", "anthropic-agent-security-incident-lessons-local-coding-agents"],
   "anthropic-agent-security-incident-lessons-local-coding-agents": ["local-cloud-hybrid-agent-boundaries", "agent-approvals-at-the-execution-boundary", "aws-agentcore-temporal-policy-agent-security-2026"],
   "governance-that-reaches-the-computer": ["granttap-mesh-governance-allow-ask-deny-local-agents", "microsoft-agent-365-mcp-tool-governance-september-2026"],
-  "agent-approvals-at-the-execution-boundary": ["granttap-mesh-governance-allow-ask-deny-local-agents", "aws-agentcore-temporal-policy-agent-security-2026"],
+  "agent-approvals-at-the-execution-boundary": ["coding-agent-hooks-guardrails", "granttap-mesh-governance-allow-ask-deny-local-agents", "aws-agentcore-temporal-policy-agent-security-2026"],
   "connect-iphone-with-qr": ["control-claude-code-codex-iphone-granttap", "task-continuity-across-agents"],
   "mcp-skills-and-governance-status": ["granttap-mesh-governance-allow-ask-deny-local-agents", "microsoft-agent-365-mcp-tool-governance-september-2026"],
 };

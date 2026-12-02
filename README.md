@@ -95,8 +95,8 @@ login by a scan: it signs in with that passkey or login to bring them along.
 
 On GrantTap's relay the QR is also the sign-in; with your own relay it pairs
 without an account. QR sign-in needs GrantTap MCP 0.8.216 or newer on the
-computer and, on the phone, GrantTap 1.0.9, on the App Store since 30 November
-2026. The Mac app needs the separately installed local helper to
+computer and, on the phone, GrantTap 1.0.9 or newer (1.0.10 has been on the App Store
+since 1 December 2026). The Mac app needs the separately installed local helper to
 show agent work; installing the app alone still lets you join the Account Mesh.
 
 ## One Project Mesh for connected work
@@ -174,9 +174,9 @@ help](https://granttap.com/support) walks through both.
 
 GrantTap for iPhone and iPad is a free download on the
 [App Store](https://apps.apple.com/app/id6809739366) (since 13 November 2026;
-the current version, 1.0.9, since 30 November); Watch is a companion through
+the current version, 1.0.10, since 1 December; 1.0.11 is in App Review); Watch is a companion through
 iPhone. GrantTap for Mac is a free download on the Mac App Store (since 24 November 2026; the current version,
-1.0.7, since 27 November). US prices are Personal $4.99/month for 2 publishing
+1.0.10, since 2 December). US prices are Personal $4.99/month for 2 publishing
 computers, Personal Plus $7.99 for 5, and Fleet $13.99 for 15, sold through
 Apple in the iPhone and iPad app. Mac Local is $39.99 once for local control and your own
 relay, bought in the Mac app. An active Personal plan covers the managed Mac
@@ -268,8 +268,8 @@ erasing local history. Beta grants and own-relay use remain separate.
 
 The server configuration is described in [the admission module](worker/account/subscriptions/README.md).
 Commercial relay mode must be enabled and verified before claiming paid
-server enforcement. iPhone and iPad are on the App Store (version 1.0.9); the
-Mac app is on the Mac App Store (version 1.0.7).
+server enforcement. iPhone and iPad are on the App Store (version 1.0.10); the
+Mac app is on the Mac App Store (version 1.0.10).
 
 ### Browser control (Beta)
 
@@ -368,6 +368,23 @@ while 1.0.9 was in App Review; dated update notes in the 1.0.8 and permission-mo
 stories record that 1.0.9, with computer QR sign-in, reached the App Store the same
 day, while video sending is still described as in testing. See
 [their editorial record](docs/editorial/november2026-ai).
+
+### November 23–December 1 stories
+
+Five bilingual stories published on December 2, 2026, in the free slots between
+the November stories: [send a video to your coding agent from
+iPhone](https://granttap.com/blog/granttap-send-video-to-coding-agent-iphone) and
+[the chat key for reading agent chats in a
+browser](https://granttap.com/blog/granttap-chat-key-browser-end-to-end-encryption),
+two GrantTap features of 1.0.10, then [AGENTS.md and CLAUDE.md project
+instructions](https://granttap.com/blog/agents-md-claude-md-project-instructions),
+[hooks as guardrails on every tool call](https://granttap.com/blog/coding-agent-hooks-guardrails)
+and [showing a coding agent the bug](https://granttap.com/blog/show-coding-agent-the-bug-reproduction).
+Each has at least 2,500 body words per language, seven or more sections, links to
+guide chapters, sibling stories and product pages, and three illustrations from
+Codex's built-in image generation. GrantTap facts are as of December 2: 1.0.10 on
+the App Store for iPhone, iPad and Mac, 1.0.11 in App Review, GrantTap MCP 0.8.230.
+See [their editorial record](docs/editorial/december2026-five).
 
 ## Website appearance and discovery
 

@@ -6,7 +6,7 @@ test("Mac page shows real demo captures and explains both connection paths", asy
   render(await MacPage({ searchParams: Promise.resolve({}) }));
   expect(screen.getByRole("heading", { name: "GrantTap for Mac" })).toBeTruthy();
   expect(screen.getByText("Mac · On the Mac App Store")).toBeTruthy();
-  expect(screen.getByText(/GrantTap 1\.0\.7 for Mac is a free download on the Mac App Store\. Subscriptions and the one-time Mac Local purchase are made through Apple in the app\. The same App Store app runs on iPhone and iPad/)).toBeTruthy();
+  expect(screen.getByText(/GrantTap 1\.0\.10 for Mac is a free download on the Mac App Store\. Subscriptions and the one-time Mac Local purchase are made through Apple in the app\. The same App Store app runs on iPhone and iPad/)).toBeTruthy();
   expect(screen.getByRole("link", { name: "Download on the Mac App Store" }).getAttribute("href")).toBe("https://apps.apple.com/app/id6809739366");
   expect(screen.queryByRole("link", { name: /TestFlight/ })).toBeNull();
   expect(screen.queryByText(/App Review/)).toBeNull();
@@ -23,7 +23,7 @@ test("Mac page localizes content and canonical metadata for Russian", async () =
   render(await MacPage({ searchParams: Promise.resolve({ lang: "ru" }) }));
   expect(screen.getByRole("heading", { name: "GrantTap для Mac" })).toBeTruthy();
   expect(screen.getByText("Mac · в Mac App Store")).toBeTruthy();
-  expect(screen.getByText(/GrantTap 1\.0\.7 для Mac — бесплатная загрузка в Mac App Store\. Подписки и разовая покупка Mac Local оформляются через Apple в приложении\. То же приложение/)).toBeTruthy();
+  expect(screen.getByText(/GrantTap 1\.0\.10 для Mac — бесплатная загрузка в Mac App Store\. Подписки и разовая покупка Mac Local оформляются через Apple в приложении\. То же приложение/)).toBeTruthy();
   expect(screen.getByRole("link", { name: "Загрузить в Mac App Store" }).getAttribute("href")).toBe("https://apps.apple.com/app/id6809739366");
   expect(screen.queryByRole("link", { name: /TestFlight/ })).toBeNull();
   expect(screen.getByText(/одноразовым QR/)).toBeTruthy();

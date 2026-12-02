@@ -245,9 +245,14 @@ figcaption strong {
   box-shadow: 0 35px 110px rgba(0, 0, 0, 0.72);
 }
 
+/* The frame follows the screen it holds. Sized by width alone, a phone held in
+   Safari (about 660px of visible height) capped the capture's height but kept
+   the frame wide: black bars beside the screen, its corners cut by the bezel,
+   and the close button over the device. The width now also fits the height
+   left after the caption, at the captures' 1320 × 2868 ratio plus the bezel. */
 .lightbox-device.phone {
-  width: min(410px, 76vw);
-  border-radius: 50px;
+  width: min(410px, 76vw, calc((100dvh - 150px) * 1320 / 2868 + 14px));
+  border-radius: min(50px, 12vw);
 }
 
 .lightbox-device.watch {
@@ -270,10 +275,11 @@ figcaption strong {
   line-height: 1.55;
 }
 
+/* The lightbox is dark in both themes; the page's ink left the title dark on dark. */
 .capture-lightbox > p strong {
   display: block;
   margin-bottom: 5px;
-  color: var(--ink);
+  color: #f5f2ec;
 }
 
 .availability {

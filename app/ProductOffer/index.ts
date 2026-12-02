@@ -32,12 +32,12 @@ type VersionInReview = { version: string; submittedOn: string };
  * purchase screen is in the Mac app, so it follows the Mac app's availability.
  */
 export const releaseAvailability = {
-  checkedOn: "2026-11-30",
+  checkedOn: "2026-12-02",
   ios: { state: "live" as StoreState, storeURL: appStoreListingURL as string | null, submittedOn: "2026-11-30",
-    version: "1.0.9", publishedOn: "2026-11-30" as string | null, firstPublishedOn: "2026-11-13" as string | null,
-    inReview: null as VersionInReview | null },
-  mac: { state: "live" as StoreState, storeURL: appStoreListingURL as string | null, submittedOn: "2026-11-25" as string | null,
-    version: "1.0.7", publishedOn: "2026-11-27" as string | null, firstPublishedOn: "2026-11-24" as string | null,
+    version: "1.0.10", publishedOn: "2026-12-01" as string | null, firstPublishedOn: "2026-11-13" as string | null,
+    inReview: { version: "1.0.11", submittedOn: "2026-12-02" } as VersionInReview | null },
+  mac: { state: "live" as StoreState, storeURL: appStoreListingURL as string | null, submittedOn: "2026-11-30" as string | null,
+    version: "1.0.10", publishedOn: "2026-12-02" as string | null, firstPublishedOn: "2026-11-24" as string | null,
     inReview: null as VersionInReview | null },
   managedPurchases: "live" as StoreState, macLocalPurchase: "live" as StoreState,
 } as const;

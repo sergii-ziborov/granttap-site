@@ -13,9 +13,8 @@ describe("what's new", () => {
     expect(app.label).toContain(releaseAvailability.ios.version);
     expect(app.status).toMatch(/App Store/);
     expect(computer.label).toContain(helperRelease.version);
-    expect(releaseAvailability.ios.inReview).toBeNull();
-    expect(next.status).not.toMatch(/App Store|App Review|npm/);
-    expect(next.status).toBe(locale === "ru" ? "В тестировании" : "In testing");
+    expect(releaseAvailability.ios.inReview).toEqual({ version: "1.0.11", submittedOn: "2026-12-02" });
+    expect(next.status).toBe(locale === "ru" ? "Версия 1.0.11 на проверке App Review" : "Version 1.0.11 in App Review");
     expect(next.label).not.toMatch(/\d+\.\d+\.\d+/);
     expect(next.items.join(" ")).not.toMatch(/\d+\.\d+\.\d+|App Review|App Store/);
     expect(next.items).toHaveLength(2);
@@ -23,7 +22,7 @@ describe("what's new", () => {
     expect(news.mac).toContain(`GrantTap ${releaseAvailability.mac.version} `);
     expect(news.mac).not.toMatch(/App Review|TestFlight/);
     for (const column of [app, computer]) expect(column.items).toHaveLength(4);
-    expect(app.items.join(" ")).toContain("0.8.216");
+    expect(app.items.join(" ")).toMatch(locale === "ru" ? /60 секунд/ : /60 seconds/);
   });
 
   it("names the version in App Review while Apple reviews one", () => {
@@ -32,23 +31,24 @@ describe("what's new", () => {
       ios.inReview = { version: "1.0.10", submittedOn: "2026-12-01" };
       expect(whatsNew("en").columns[2].status).toBe("Version 1.0.10 in App Review");
       expect(whatsNew("ru").columns[2].status).toBe("Версия 1.0.10 на проверке App Review");
-    } finally { ios.inReview = null; }
+    } finally { ios.inReview = { version: "1.0.11", submittedOn: "2026-12-02" }; }
   });
 
   it("matches the version history for the published releases and the helper", () => {
     for (const locale of ["en", "ru"] as const) {
       const bullets = versionHistory(locale).bullets!;
-      const release = bullets.find(bullet => bullet.includes(`${releaseAvailability.ios.version} (`))!;
+      const release = bullets.find(bullet => bullet.includes(`${releaseAvailability.ios.version} (`)
+        && bullet.includes(locale === "ru" ? "для iPhone и iPad ·" : "for iPhone and iPad ·"))!;
       expect(release).toContain("App Store ·");
-      expect(release).toContain(locale === "ru" ? "опубликована 30 ноября 2026" : "published November 30, 2026");
+      expect(release).toContain(locale === "ru" ? "опубликована 1 декабря 2026" : "published December 1, 2026");
       const mac = bullets.find(bullet => bullet.includes(`${releaseAvailability.mac.version} (`) && bullet.includes("Mac"))!;
       expect(mac).toContain("Mac App Store");
       expect(bullets.find(bullet => bullet.startsWith("MCP "))).toContain(helperRelease.version);
       expect(versionHistory(locale).links![0].href).toContain(helperRelease.version);
     }
-    expect(releaseAvailability.ios).toMatchObject({ version: "1.0.9", publishedOn: "2026-11-30", firstPublishedOn: "2026-11-13", inReview: null });
-    expect(helperRelease.version).toBe("0.8.218");
-    expect(releaseAvailability.mac).toMatchObject({ state: "live", version: "1.0.7", publishedOn: "2026-11-27", firstPublishedOn: "2026-11-24", inReview: null });
+    expect(releaseAvailability.ios).toMatchObject({ version: "1.0.10", publishedOn: "2026-12-01", firstPublishedOn: "2026-11-13", inReview: { version: "1.0.11", submittedOn: "2026-12-02" } });
+    expect(helperRelease.version).toBe("0.8.230");
+    expect(releaseAvailability.mac).toMatchObject({ state: "live", version: "1.0.10", publishedOn: "2026-12-02", firstPublishedOn: "2026-11-24", inReview: null });
     expect(releaseAvailability.macLocalPurchase).toBe("live");
   });
 });

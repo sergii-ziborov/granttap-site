@@ -31,7 +31,7 @@ export const iphoneCopy: Record<Locale, PageCopy> = {
     features: [
       ["Needs You comes first", "Approvals, agent questions and failed deliveries appear before everything else, with the computer and agent that asked."],
       ["Answer with context", "Pick single or multiple choices in Claude question menus, type a custom answer, or allow and deny an action after reading its parameters."],
-      ["Continue the same Task", "Send the next turn by text, voice, photo or file. Long progress notes stay folded, and the chat's model sits beside the composer."],
+      ["Continue the same Task", "Send the next turn by text, voice, photo, file or video: since 1.0.10 a video up to 60 seconds reaches Claude, Codex or Grok as up to six frames with their times. Long progress notes stay folded, and the chat's model sits beside the composer."],
       ["See the subscription limit", "A small ring next to the model shows how much of the provider's subscription window is left. Tap it for each window's reset time."],
       ["Rules for a whole project", "Mesh Governance allows, asks or denies skills, MCP servers and shell. Auto allow for one chat counts only after the computer confirms it."],
       ["Architecture at a glance", "Open the repository Graph and code towers once the local Engine has analyzed a bound repository."],
@@ -70,7 +70,7 @@ export const iphoneCopy: Record<Locale, PageCopy> = {
     features: [
       ["Сначала то, что ждёт вас", "Запросы, вопросы агентов и неудавшиеся доставки показываются раньше всего остального, вместе с компьютером и агентом."],
       ["Ответ с контекстом", "Выберите один или несколько вариантов в меню вопроса Claude, напишите свой ответ или разрешите и запретите действие, прочитав его параметры."],
-      ["Та же задача дальше", "Отправьте следующий ход текстом, голосом, фото или файлом. Длинные заметки о прогрессе свёрнуты, а модель чата видна рядом с полем ввода."],
+      ["Та же задача дальше", "Отправьте следующий ход текстом, голосом, фото, файлом или видео: с 1.0.10 видео до 60 секунд доходит до Claude, Codex или Grok как до шести кадров с их временем. Длинные заметки о прогрессе свёрнуты, а модель чата видна рядом с полем ввода."],
       ["Остаток лимита подписки", "Маленькое кольцо рядом с моделью показывает, сколько осталось в окне подписки провайдера. По тапу — время сброса каждого окна."],
       ["Правила для всего проекта", "Правила Mesh разрешают, спрашивают или запрещают skills, MCP-серверы и shell. Auto allow для чата действует, только когда компьютер его подтвердил."],
       ["Архитектура одним взглядом", "Graph репозитория и башни кода открываются, когда локальный Engine проанализировал привязанный репозиторий."],

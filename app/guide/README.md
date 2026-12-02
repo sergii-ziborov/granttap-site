@@ -30,9 +30,9 @@ plus the claude/quote-jump commits up to 0f04aaaa (quote jump, redesigned About 
 released in iPhone 1.0.7 and Mac 1.0.6), MCP 58667cc (0.8.203 on npm),
 the What's New texts of 1.0.2–1.0.5, and the website revision containing this file. Captures do not establish live
 provider authentication, successful user-project transfer or physical-device QA.
-Release status checked on 30 November 2026: iPhone and iPad 1.0.9 (build 337) on the App Store since
-November 30 (App Store Connect: Ready for Sale), after 1.0.8 (build 334) on November 28; Mac 1.0.7
-(build 323) on the Mac App Store since November 27; MCP 0.8.218 on npm. Apart from the quote jump and About, features added after
+Release status checked on 2 December 2026: iPhone and iPad 1.0.10 (build 339) on the App Store since
+December 1 (App Store Connect: Ready for Sale), after 1.0.9 (build 337) on November 30, with 1.0.11 (build 345)
+in App Review since December 2; Mac 1.0.10 (build 341) on the Mac App Store since December 2; MCP 0.8.230 on npm. Apart from the quote jump and About, features added after
 1.0.5 have no chapters or captures yet; limits.md lists the MCP versions they need.
 Native bundled Learn content is exported with `npm run guide:export -- --apple-root /path/to/apple`. This snapshot documents current CLI queue behavior without promising mid-turn steering. License and purchase instructions link to the canonical full legal documents.
 

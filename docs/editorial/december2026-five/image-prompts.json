@@ -1,0 +1,175 @@
+{
+  "mode": "Codex built-in image generation",
+  "preparedOn": "2026-12-02",
+  "tool": "OpenAI Codex CLI 0.167.0, headless codex exec with its built-in image generation tool",
+  "command": "codex exec --skip-git-repo-check -s workspace-write -C /tmp/site-art/<article> \"Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/<article>/<name>.png. Subject: <subject> <style> ...\"",
+  "conversion": "cwebp -q 82 -m 6 -metadata none -resize 1280 720",
+  "style": "Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces.",
+  "images": [
+    {
+      "key": "video-cover",
+      "article": "granttap-send-video-to-coding-agent-iphone",
+      "destination": "public/blog/december2026-five/video-cover.webp",
+      "subject": "a smartphone with a plain dark blank screen standing upright on a low round stone plinth; from its screen a short ribbon of six small square translucent glass frames unspools in a gentle arc toward a small graphite desktop workstation miniature on a second plinth; the fourth frame glows soft orange. It stands for a short video sent from a phone reaching a coding agent on a computer as a few still frames.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/granttap-send-video-to-coding-agent-iphone/cover.png. Subject: a smartphone with a plain dark blank screen standing upright on a low round stone plinth; from its screen a short ribbon of six small square translucent glass frames unspools in a gentle arc toward a small graphite desktop workstation miniature on a second plinth; the fourth frame glows soft orange. It stands for a short video sent from a phone reaching a coding agent on a computer as a few still frames. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1600,
+      "height": 900,
+      "originalSha256": "3d4e1a525f365728336091494108aff267d404317a54ce638fbb5ce89fee4df3",
+      "webpSha256": "f23463b2fb1edc4914badea36f93e73be4020844bd839193e91d99dcab58272b"
+    },
+    {
+      "key": "video-frames",
+      "article": "granttap-send-video-to-coding-agent-iphone",
+      "destination": "public/blog/december2026-five/video-frames.webp",
+      "subject": "a long low stone rail seen from a three-quarter angle holding six evenly spaced upright translucent glass tiles; beneath the tiles a thin glowing orange thread runs along the rail with a small round bead under each tile, like marks on a timeline; behind the rail a long uncut ribbon lies coiled on the sand, much longer than the row of tiles. It stands for a video reduced to a handful of frames, each with its moment in time.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/granttap-send-video-to-coding-agent-iphone/frames.png. Subject: a long low stone rail seen from a three-quarter angle holding six evenly spaced upright translucent glass tiles; beneath the tiles a thin glowing orange thread runs along the rail with a small round bead under each tile, like marks on a timeline; behind the rail a long uncut ribbon lies coiled on the sand, much longer than the row of tiles. It stands for a video reduced to a handful of frames, each with its moment in time. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "499b77918e8e05fd0a3ebe46c0468cae8fd65232de96f1578889261a00bb8d8f",
+      "webpSha256": "716c01d77a027a830b5d03075aeb261dac2a203c8f939a566fd91090a783ca1e"
+    },
+    {
+      "key": "video-fit",
+      "article": "granttap-send-video-to-coding-agent-iphone",
+      "destination": "public/blog/december2026-five/video-fit.webp",
+      "subject": "a small sand hourglass of clear glass and graphite on a stone tile beside a compact ivory stone press that gently squeezes a long loose ribbon into a short neat folded stack; a thin orange band ties the folded stack. It stands for a video limited to about a minute and shrunk to fit before it is sent.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/granttap-send-video-to-coding-agent-iphone/fit.png. Subject: a small sand hourglass of clear glass and graphite on a stone tile beside a compact ivory stone press that gently squeezes a long loose ribbon into a short neat folded stack; a thin orange band ties the folded stack. It stands for a video limited to about a minute and shrunk to fit before it is sent. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "1861e9fe640ef50987229c6699d3f8cb356133edfbfa178856debb902e2237dc",
+      "webpSha256": "04540014b15240d4580960fcb9bebac49d188f37619952532c68258e05f20db6"
+    },
+    {
+      "key": "chatkey-cover",
+      "article": "granttap-chat-key-browser-end-to-end-encryption",
+      "destination": "public/blog/december2026-five/chatkey-cover.webp",
+      "subject": "a smartphone with a plain dark blank screen lying on a round stone plinth on the left, an open laptop miniature with a plain blank screen on a second plinth on the right, and between them a small clear glass box holding a single brass key with an orange bow, carried along a thin graphite bridge from the phone toward the laptop. It stands for a phone handing a browser the key that opens end-to-end encrypted chats.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/granttap-chat-key-browser-end-to-end-encryption/cover.png. Subject: a smartphone with a plain dark blank screen lying on a round stone plinth on the left, an open laptop miniature with a plain blank screen on a second plinth on the right, and between them a small clear glass box holding a single brass key with an orange bow, carried along a thin graphite bridge from the phone toward the laptop. It stands for a phone handing a browser the key that opens end-to-end encrypted chats. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "5f17f04c11dac77910de8a0601fcd90f0bcaea641eac79edfcce2924230f4b37",
+      "webpSha256": "93734d1f59f18028771537fd57f1f9ef77f76b674fb1408c350a8e0a9eaca0c0"
+    },
+    {
+      "key": "chatkey-boundary",
+      "article": "granttap-chat-key-browser-end-to-end-encryption",
+      "destination": "public/blog/december2026-five/chatkey-boundary.webp",
+      "subject": "a low stone wall running across the scene; on one side three small sealed glass envelopes with orange wax seals glide along a narrow channel; on the other side a plain stone relay tower with a small slot passes the envelopes through without opening them; nothing inside the envelopes is visible. It stands for a relay that carries encrypted messages it cannot read.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/granttap-chat-key-browser-end-to-end-encryption/boundary.png. Subject: a low stone wall running across the scene; on one side three small sealed glass envelopes with orange wax seals glide along a narrow channel; on the other side a plain stone relay tower with a small slot passes the envelopes through without opening them; nothing inside the envelopes is visible. It stands for a relay that carries encrypted messages it cannot read. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "0a7641d9a99f206cdbdc38e0a80fce990201a2421cf6efe7938ea7403a455ebc",
+      "webpSha256": "ac002f7cda68b18bbcc9dd942f1311cab7666d7bf23f53a8244779345c3c4cc9"
+    },
+    {
+      "key": "chatkey-tradeoff",
+      "article": "granttap-chat-key-browser-end-to-end-encryption",
+      "destination": "public/blog/december2026-five/chatkey-tradeoff.webp",
+      "subject": "two small stone vaults side by side on a sand plane: the left vault is closed with a heavy round door and a tiny orange light; the right vault stands open with a brass key resting on a stone shelf inside and a second identical key lying on the threshold outside. It stands for the trade-off of keeping a chat key only on the phone versus also storing it with an account so browsers can read chats.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/granttap-chat-key-browser-end-to-end-encryption/tradeoff.png. Subject: two small stone vaults side by side on a sand plane: the left vault is closed with a heavy round door and a tiny orange light; the right vault stands open with a brass key resting on a stone shelf inside and a second identical key lying on the threshold outside. It stands for the trade-off of keeping a chat key only on the phone versus also storing it with an account so browsers can read chats. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "7ca8a511c64401bd675a05ac34baabdd533e7d64e882d2df9ce77eddd522a71c",
+      "webpSha256": "9ab78f6dd1a6f420060ddc2d3c361afcd3edfa09edfb703c8bb9850c47d55fa2"
+    },
+    {
+      "key": "instructions-cover",
+      "article": "agents-md-claude-md-project-instructions",
+      "destination": "public/blog/december2026-five/instructions-cover.webp",
+      "subject": "an architectural stone model of a small workshop building with an open doorway; mounted beside the doorway is a plain blank ivory plaque, and a thin glowing orange thread runs from the plaque through the doorway into the building toward a small workbench. It stands for a project instruction file that every coding agent reads on the way into a repository.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/agents-md-claude-md-project-instructions/cover.png. Subject: an architectural stone model of a small workshop building with an open doorway; mounted beside the doorway is a plain blank ivory plaque, and a thin glowing orange thread runs from the plaque through the doorway into the building toward a small workbench. It stands for a project instruction file that every coding agent reads on the way into a repository. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "4b4aba4c5f53fbff2566bd5315c637cbb743c3bdf939c1853a7cdde99ab3042c",
+      "webpSha256": "273ce396ae7a4ba56c8d835ea285c1b045875e791e07ee1e6179994ee614545f"
+    },
+    {
+      "key": "instructions-nested",
+      "article": "agents-md-claude-md-project-instructions",
+      "destination": "public/blog/december2026-five/instructions-nested.webp",
+      "subject": "three shallow stone trays stacked like terraces, each smaller tray sitting inside the one below, and each holding one plain blank ivory card; the card on the smallest, highest tray glows with a soft orange edge while the lower cards stay plain. It stands for instruction files nested in folders, where the one closest to the work adds the most specific rules.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/agents-md-claude-md-project-instructions/nested.png. Subject: three shallow stone trays stacked like terraces, each smaller tray sitting inside the one below, and each holding one plain blank ivory card; the card on the smallest, highest tray glows with a soft orange edge while the lower cards stay plain. It stands for instruction files nested in folders, where the one closest to the work adds the most specific rules. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "4169ee8f7643714107031d9a9956a448fc212ff255fe1e0188b24a978cd6f947",
+      "webpSha256": "653a7024307ac1975418c55fad7a11212e144fb2ea67a40e795fc9751777dcbf"
+    },
+    {
+      "key": "instructions-concise",
+      "article": "agents-md-claude-md-project-instructions",
+      "destination": "public/blog/december2026-five/instructions-concise.webp",
+      "subject": "a graphite balance scale on a stone base; on the lower, heavier pan lies one small neat plain card with an orange corner; on the raised pan sits a tall untidy stack of blank papers, some slipping off. It stands for short, specific instructions outweighing a long pile of general advice.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/agents-md-claude-md-project-instructions/concise.png. Subject: a graphite balance scale on a stone base; on the lower, heavier pan lies one small neat plain card with an orange corner; on the raised pan sits a tall untidy stack of blank papers, some slipping off. It stands for short, specific instructions outweighing a long pile of general advice. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "7e84ee6eddea62700da09ba63f86139d41482d93a7875434369c969d2dfee877",
+      "webpSha256": "fdf3384898f98f89fc319eff637ac22ea45e63bff350474ab66b8b7022929a6c"
+    },
+    {
+      "key": "hooks-cover",
+      "article": "coding-agent-hooks-guardrails",
+      "destination": "public/blog/december2026-five/hooks-cover.webp",
+      "subject": "a long gently curving graphite track on a sand plane carrying a line of small identical stone blocks; the track passes through two slim stone arches, one before a small workbench and one after it, and each arch has a single small glowing orange lamp at its top. It stands for checks that run automatically before and after every tool call a coding agent makes.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/coding-agent-hooks-guardrails/cover.png. Subject: a long gently curving graphite track on a sand plane carrying a line of small identical stone blocks; the track passes through two slim stone arches, one before a small workbench and one after it, and each arch has a single small glowing orange lamp at its top. It stands for checks that run automatically before and after every tool call a coding agent makes. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "d97559061b1d8f93a23b1d7a96e2a3ae4d4adccf1de8e32aa8859f66b5e5b793",
+      "webpSha256": "db7cd06c559c18ee6df0549b271ebde35dcb863d917c29f371ad2af865bf855d"
+    },
+    {
+      "key": "hooks-block",
+      "article": "coding-agent-hooks-guardrails",
+      "destination": "public/blog/december2026-five/hooks-block.webp",
+      "subject": "a graphite track with a switch point: most small stone blocks continue straight ahead, while one block with a thin orange band has been diverted onto a short side spur that ends at a low stone buffer; a slim stone arch stands at the switch. It stands for a hook that stops one dangerous command while ordinary work continues.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/coding-agent-hooks-guardrails/block.png. Subject: a graphite track with a switch point: most small stone blocks continue straight ahead, while one block with a thin orange band has been diverted onto a short side spur that ends at a low stone buffer; a slim stone arch stands at the switch. It stands for a hook that stops one dangerous command while ordinary work continues. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "07def52562bcc0ecd64371b8c14f21c9d490d7a2b90ae20c7503b65212b3f520",
+      "webpSha256": "14adbadd7752f124a99574ad43ae7ad5ef2658e1abc2b3282b887330a9aa24ea"
+    },
+    {
+      "key": "hooks-after",
+      "article": "coding-agent-hooks-guardrails",
+      "destination": "public/blog/december2026-five/hooks-after.webp",
+      "subject": "a small stone workstation shaped like a polishing station on a track; rough uneven stone blocks enter on the left and leave on the right as crisp perfectly squared blocks, with a faint orange glow inside the station. It stands for a hook that formats and checks files after an agent edits them.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/coding-agent-hooks-guardrails/after.png. Subject: a small stone workstation shaped like a polishing station on a track; rough uneven stone blocks enter on the left and leave on the right as crisp perfectly squared blocks, with a faint orange glow inside the station. It stands for a hook that formats and checks files after an agent edits them. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "620400b1f0bf1760448d8b3bba89591d37601dc90519363b4e61e8c3f606b783",
+      "webpSha256": "930cb366fa5a8c56f4bf50b950e0b50d4ee6cf1847912026f245b8d27b08a798"
+    },
+    {
+      "key": "repro-cover",
+      "article": "show-coding-agent-the-bug-reproduction",
+      "destination": "public/blog/december2026-five/repro-cover.webp",
+      "subject": "a large clear glass magnifying lens on a slim graphite stand hovering over a miniature landscape of square stone tiles arranged like a circuit board; under the lens one tile has a fine glowing orange crack. It stands for showing a coding agent exactly where a bug is.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/show-coding-agent-the-bug-reproduction/cover.png. Subject: a large clear glass magnifying lens on a slim graphite stand hovering over a miniature landscape of square stone tiles arranged like a circuit board; under the lens one tile has a fine glowing orange crack. It stands for showing a coding agent exactly where a bug is. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "7eb0bd7eee69d475711ed950738bf7829419005ecf95318d89955b23e65d7676",
+      "webpSha256": "6b47eafb2db7728c55e4e6705126479c9c8175e17cf10ba7a8272ee0e2e9d187"
+    },
+    {
+      "key": "repro-evidence",
+      "article": "show-coding-agent-the-bug-reproduction",
+      "destination": "public/blog/december2026-five/repro-evidence.webp",
+      "subject": "a shallow stone tray holding three objects: a tightly rolled blank paper scroll, a small upright frame with plain clear glass, and a short coiled ribbon of tiny translucent film frames; thin orange threads run from all three into one sealed ivory envelope waiting at the front of the tray. It stands for gathering logs, a screenshot and a recording into one report for a coding agent.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/show-coding-agent-the-bug-reproduction/evidence.png. Subject: a shallow stone tray holding three objects: a tightly rolled blank paper scroll, a small upright frame with plain clear glass, and a short coiled ribbon of tiny translucent film frames; thin orange threads run from all three into one sealed ivory envelope waiting at the front of the tray. It stands for gathering logs, a screenshot and a recording into one report for a coding agent. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "0f4f3ec7fa756a543d1f6db75538b2bdd73fff48e1fcdc2fedcf67f6e4188586",
+      "webpSha256": "feefb48d6b8172d47d9e12b1302961a7873772cb39d003acc884cbf63abe30e2"
+    },
+    {
+      "key": "repro-steps",
+      "article": "show-coding-agent-the-bug-reproduction",
+      "destination": "public/blog/december2026-five/repro-steps.webp",
+      "subject": "five low stone steps rising in a gentle staircase across a sand plane, each step slightly higher than the last, with a small orange flag planted on the top step and a faint dotted graphite path tracing the way up. It stands for reproduction steps that lead an agent reliably to the failure.",
+      "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/show-coding-agent-the-bug-reproduction/steps.png. Subject: five low stone steps rising in a gentle staircase across a sand plane, each step slightly higher than the last, with a small orange flag planted on the top step and a faint dotted graphite path tracing the way up. It stands for reproduction steps that lead an agent reliably to the failure. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+      "width": 1672,
+      "height": 941,
+      "originalSha256": "3839f0f2f8649fbbdac9665d5112805bb95d5a957db006dca2ac1c639519c299",
+      "webpSha256": "4e46feb7075867533cde20a93cda7a864afc5abdb864c0da94e7e7301c78869b"
+    }
+  ]
+}

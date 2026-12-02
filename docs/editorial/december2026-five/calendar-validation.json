@@ -1,0 +1,92 @@
+{
+  "preparedOn": "2026-12-02",
+  "publishedOn": "2026-12-02",
+  "rule": "At least 2,500 body words per language: opening and section paragraphs joined and split on whitespace, as app/blog/longform/wordCount.ts counts them; headings, captions, the practice box, sources and the closing note are excluded.",
+  "articles": [
+    {
+      "date": "2026-12-01",
+      "slug": "granttap-send-video-to-coding-agent-iphone",
+      "title": {
+        "en": "Send a video to your coding agent from iPhone with GrantTap",
+        "ru": "Видео для coding-агента с iPhone: как это работает в GrantTap"
+      },
+      "words": {
+        "en": 3429,
+        "ru": 2958
+      },
+      "characters": {
+        "en": 18486,
+        "ru": 19492
+      },
+      "sections": 9
+    },
+    {
+      "date": "2026-11-29",
+      "slug": "granttap-chat-key-browser-end-to-end-encryption",
+      "title": {
+        "en": "The chat key: read agent chats in a browser, encrypted",
+        "ru": "Ключ чатов: агентские чаты в браузере и сквозное шифрование"
+      },
+      "words": {
+        "en": 3808,
+        "ru": 3287
+      },
+      "characters": {
+        "en": 21240,
+        "ru": 22397
+      },
+      "sections": 9
+    },
+    {
+      "date": "2026-11-27",
+      "slug": "agents-md-claude-md-project-instructions",
+      "title": {
+        "en": "AGENTS.md and CLAUDE.md: project instructions that work",
+        "ru": "AGENTS.md и CLAUDE.md: инструкции проекта для coding-агентов"
+      },
+      "words": {
+        "en": 3818,
+        "ru": 3411
+      },
+      "characters": {
+        "en": 22567,
+        "ru": 23539
+      },
+      "sections": 11
+    },
+    {
+      "date": "2026-11-25",
+      "slug": "coding-agent-hooks-guardrails",
+      "title": {
+        "en": "Hooks for coding agents: guardrails on every tool call",
+        "ru": "Хуки coding-агентов: страховка на каждом вызове инструмента"
+      },
+      "words": {
+        "en": 4184,
+        "ru": 3720
+      },
+      "characters": {
+        "en": 24432,
+        "ru": 26208
+      },
+      "sections": 11
+    },
+    {
+      "date": "2026-11-23",
+      "slug": "show-coding-agent-the-bug-reproduction",
+      "title": {
+        "en": "Show a coding agent the bug: logs, screenshots, recordings",
+        "ru": "Покажите coding-агенту баг: логи, скриншоты и запись экрана"
+      },
+      "words": {
+        "en": 4017,
+        "ru": 3383
+      },
+      "characters": {
+        "en": 22164,
+        "ru": 23118
+      },
+      "sections": 13
+    }
+  ]
+}
