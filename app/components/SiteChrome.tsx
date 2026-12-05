@@ -66,6 +66,7 @@ const guides = [
   { href: "/agents/claude-code", en: "Claude Code", ru: "Claude Code" },
   { href: "/agents/codex", en: "Codex", ru: "Codex" },
   { href: "/agents/cursor", en: "Cursor", ru: "Cursor" },
+  { href: "/agents/antigravity", en: "Google Antigravity", ru: "Google Antigravity" },
 ];
 
 const legal = [

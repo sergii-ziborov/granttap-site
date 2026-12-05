@@ -17,7 +17,7 @@ Mac, используемый только как controller других ком
 
 Подготовьте поддерживаемый Node.js LTS **не ниже 22.13.0**, доступ в интернет и установленный coding provider. Node 18 и 20 не поддерживаются. Подписка модели, токены и provider login не входят автоматически в GrantTap.
 
-Не устанавливайте неизвестный provider только потому, что он отображается в списке. Claude Code и Codex поддерживают основные сценарии; Cursor отмечен Beta, Grok Build имеет более узкий контроль. Нужные различия перечислены в [провайдерах](/guide/providers).
+Не устанавливайте неизвестный provider только потому, что он отображается в списке. Claude Code и Codex поддерживают основные сценарии; Cursor отмечен Beta, Grok Build имеет более узкий контроль, Google Antigravity CLI доступен в Beta для текстовых задач. Нужные различия перечислены в [провайдерах](/guide/providers).
 
 GrantTap для iPhone и iPad устанавливается из App Store; подписки оформляются в приложении через Apple. С 24 ноября 2026 года GrantTap для Mac устанавливается из Mac App Store — это то же приложение, что на iPhone и iPad; разовая покупка Mac Local оформляется в нём. Не заменяйте обычную установку инструкцией самостоятельной сборки из Xcode.
 
@@ -62,6 +62,10 @@ claude plugin install granttap@granttap
 В Claude Code откройте `/mcp`, выберите GrantTap и пройдите Authenticate, если coding app его требует. Затем используйте `/granttap:granttap-connect` или connection status. Это разрешение данной coding app пользоваться MCP; привязка iPhone выполняется отдельно через [passkey или QR](/guide/pairing).
 
 Не передавайте agent токены для входа вручную. Provider authentication остаётся его собственной процедурой, которую выполняете вы.
+
+## Google Antigravity CLI {#antigravity}
+
+[Установите agy](https://antigravity.google/docs/cli/tutorial/) и войдите в Google на компьютере. Установите GrantTap MCP на том же компьютере (`npm install --global granttap-mcp`, затем `granttap setup`) и подключите компьютер через Devices. В New task Google Antigravity появится для совместимого runtime. Подробности есть в [руководстве по провайдерам](/guide/providers#antigravity).
 
 ## Cursor и Grok Build {#other-providers}
 

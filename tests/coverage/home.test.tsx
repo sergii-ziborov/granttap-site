@@ -20,6 +20,9 @@ test("renders the Personal product journey and locale control", async () => {
   expect(screen.getByText(/claude plugin install granttap@granttap/)).toBeTruthy();
   expect(screen.getByText(/Install GrantTap from Cursor Marketplace/)).toBeTruthy();
   expect(screen.getAllByText(/npm install -g granttap-mcp/).length).toBeGreaterThan(0);
+  const provider = screen.getByRole("link", { name: "Google Antigravity · Beta" });
+  expect(provider.getAttribute("href")).toBe("/agents/antigravity");
+  expect(provider.querySelector("img")?.getAttribute("src")).toContain("/providers/antigravity.png");
   expect(screen.queryByText(/Enterprise|Open account|GrantTap Web/i)).toBeNull();
   expect(screen.getByRole("img", { name: "GrantTap Now on iPhone" })).toBeTruthy();
 

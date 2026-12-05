@@ -58,7 +58,7 @@ export const guideCatalog: GuideMeta[] = [
   page("security-lock", "PIN, Face ID и приватность экрана", "Локальная блокировка, фоновый экран и независимые уровни доступа.", "rules", "face id,touch id,pin,блокировка,биометрия,приватность"),
   page("usage-reports", "Usage и отчёты", "Токены, контекст, время, ресурсы и экспорт PDF/CSV.", "support", "usage,токены,статистика,расход,pdf,csv,отчёт"),
   page("device-management", "Devices: управление компьютером", "Версии MCP и агентов, обновление, перезапуск и подтверждения.", "support", "devices,девайсы,управление,update,restart,версия"),
-  page("provider-sign-in", "Вход в Claude, Codex, Grok и Cursor", "Авторизация на выбранном компьютере, код, продолжение и отмена входа.", "support", "вход,логин,авторизация,авторизоваться,разлогинился,sign in,authorization,код,claude,grok,codex,cursor,request_sign_in,open sign-in"),
+  page("provider-sign-in", "Вход в Claude, Codex, Grok, Cursor и Antigravity", "Авторизация на выбранном компьютере, код, продолжение и отмена входа.", "support", "вход,логин,авторизация,авторизоваться,разлогинился,sign in,authorization,код,claude,grok,codex,cursor,antigravity,agy,gemini,request_sign_in,open sign-in"),
   page("cache-storage", "Кэш, размер и очистка", "Хранение на телефоне и компьютере: что можно очистить и что сохранится.", "support", "кэш,кеш,cache,размер,место,очистить,storage,retention"),
   page("devices-watch", "iPad, Watch и другие устройства", "Что удобно делать на каждом устройстве и где есть ограничения.", "support", "ipad,watch,часы,устройства,браузер"),
   page("browser-control", "GrantTap в браузере", "Control center, подключение, локальные данные и границы веб-клиента.", "support", "браузер,browser,control,веб,сайт"),

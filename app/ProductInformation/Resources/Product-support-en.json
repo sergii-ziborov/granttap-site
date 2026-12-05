@@ -135,6 +135,7 @@
         "Codex may require you to trust the exact GrantTap hooks before restarting Codex.",
         "For Cursor, install the GrantTap Marketplace listing, then run granttap setup. Its supported controls are described in the Cursor guide. Do not add GrantTap in Customize → MCPs.",
         "Grok Build controls depend on what the installed local runtime exposes.",
+        "Google Antigravity CLI is available in Beta on a supported GrantTap app and computer runtime. Install and sign in to agy on the computer. The integration starts and continues text tasks created in GrantTap.",
         "Cursor Cloud · fetch failed is a leftover user HTTP MCP at 127.0.0.1:17342, or the unused cloud plugin source — not proof the phone is unpaired.",
         "A provider that is not installed is not an error."
       ]

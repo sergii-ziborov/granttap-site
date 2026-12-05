@@ -69,7 +69,7 @@ function Workspace({ locale, account, connect, forget }: WorkspaceProps) {
                 delivery={account.runtime.approvalDelivery(machineId, request)} decide={(decision, note) => account.runtime.decision(machineId, request, decision, note)} />)}
               <input className="gt-task-search" type="search" aria-label="Search Tasks" placeholder="Search your Tasks" value={query} onChange={event => setQuery(event.target.value)} />
               <div className="gt-card-grid"><QueuedTaskCards commands={queued} query={query} />{matched.map(({ machineId, session }) => <button className="gt-task-card" key={machineId + session.sessionId}
-                onClick={() => open(machineId, session)}><div className="gt-section-heading"><Image unoptimized src={`/providers/${["claude", "codex", "cursor", "grok"].includes(session.agent) ? session.agent : "codex"}.png`}
+                onClick={() => open(machineId, session)}><div className="gt-section-heading"><Image unoptimized src={`/providers/${["claude", "codex", "cursor", "grok", "antigravity"].includes(session.agent) ? session.agent : "codex"}.png`}
                   width={28} height={28} alt={session.agent} /><span className="gt-status" data-state={session.state}>{session.state}</span></div>
                 <h3>{session.title || "Untitled Task"}</h3><small>{session.agent} · {account.machines.find(machine => machine.id === machineId)?.name || "Computer"}</small>
                 <p>{session.summary || "Open conversation →"}</p>{session.transfer && <span className="gt-transfer-label">↗ Transferred</span>}</button>)}</div>

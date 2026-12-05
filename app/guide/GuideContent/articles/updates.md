@@ -55,4 +55,4 @@
 
 :::capture mcp-updated
 
-У каждого coding agent отдельные Update, Sign in и Restart. Обновление MCP не обновляет автоматически Claude, Codex, Grok и Cursor. Подробный маршрут, ограничения установщика и активных запросов — в [управлении компьютером](/guide/device-management).
+У каждого coding agent отдельные Update, Sign in и Restart. Обновление MCP не обновляет автоматически Claude, Codex, Grok, Cursor и Antigravity CLI. Подробный маршрут, ограничения установщика и активных запросов — в [управлении компьютером](/guide/device-management).

@@ -6,7 +6,7 @@ type PageCopy = { title: LocalizedText; description: LocalizedText; updated: str
 export const publicPageCopy: Record<string, PageCopy> = {
   "/": {
     title: { en: "GrantTap: Claude Code and Codex on iPhone, iPad & Mac", ru: "GrantTap: Claude Code и Codex с iPhone, iPad и Mac" },
-    description: { en: "Free on the App Store for iPhone and iPad. Follow Claude Code, Codex, Cursor and Grok Build on your computers and approve from iPhone or Apple Watch, end-to-end encrypted.", ru: "Бесплатно в App Store для iPhone и iPad. Следите за Claude Code, Codex, Cursor и Grok Build на своих компьютерах и подтверждайте действия с iPhone или Apple Watch со сквозным шифрованием." }, updated: "2026-11-18",
+    description: { en: "Free on the App Store for iPhone and iPad. Follow Claude Code, Codex, Cursor, Grok Build and Google Antigravity on your computers with an end-to-end encrypted connection.", ru: "Бесплатно в App Store для iPhone и iPad. Следите за Claude Code, Codex, Cursor, Grok Build и Google Antigravity на своих компьютерах со сквозным шифрованием." }, updated: "2026-11-18",
   },
   "/iphone": { title: { en: iphoneCopy.en.seoTitle, ru: iphoneCopy.ru.seoTitle },
     description: { en: iphoneCopy.en.description, ru: iphoneCopy.ru.description }, updated: "2026-11-18" },

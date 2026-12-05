@@ -39,7 +39,7 @@ function Hero({ t, locale }: Props) {
 }
 
 function Providers({ t, locale }: Props) {
-  const providers = [["claude", "Claude Code", "/agents/claude-code"], ["codex", "Codex", "/agents/codex"], ["cursor", t.cursor, "/agents/cursor"], ["grok", t.grok, "/agents/grok-build"]];
+  const providers = [["claude", "Claude Code", "/agents/claude-code"], ["codex", "Codex", "/agents/codex"], ["cursor", t.cursor, "/agents/cursor"], ["grok", t.grok, "/agents/grok-build"], ["antigravity", t.antigravity, "/agents/antigravity"]];
   return <section className="trust-strip" aria-label="Supported providers"><p>{t.providers}</p><div>{providers.map(([id, label, href]) => <a href={localizedProductPath(href, locale)} className={`provider-badge ${id}`} key={id}><Image className="tool-mark" src={`/providers/${id}.png?v=20260820-2`} alt="" width={192} height={192} unoptimized /><strong>{label}</strong></a>)}<span className="provider-note">{t.additional}</span></div></section>;
 }
 

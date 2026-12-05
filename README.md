@@ -19,11 +19,15 @@ computer changes.
   failed delivery on iPhone or Apple Watch. The decision stays attached to the
   Task and its execution.
 - **Continue where it belongs.** Follow the same Task across supported local
-  Claude Code, Codex, Cursor, and Grok Build sessions where their installed
+  Claude Code, Codex, Cursor, Grok Build, and Google Antigravity CLI sessions where their installed
   integrations expose the needed behavior.
 - **Set the rules once.** Mesh Governance lets you allow, ask, or deny skills,
   MCP servers, and shell access for a Mesh. Linked computers report whether
   they applied those rules.
+
+## Google Antigravity CLI
+
+GrantTap Beta starts and continues local text tasks through the installed `agy` CLI. Use a Google sign-in on that computer and a GrantTap runtime and app that advertise the provider. See the [Antigravity integration](https://granttap.com/agents/antigravity) for scope and setup.
 
 ## Grok Build
 

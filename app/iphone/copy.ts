@@ -22,7 +22,7 @@ export const iphoneCopy: Record<Locale, PageCopy> = {
   en: {
     title: "GrantTap for iPhone",
     seoTitle: "GrantTap for iPhone: Claude Code and Codex on your phone",
-    description: "Follow Claude Code, Codex, Cursor and Grok Build on your own computers. Answer approvals and questions, then continue the same Task from iPhone and iPad.",
+    description: "Follow Claude Code, Codex, Cursor, Grok Build and Google Antigravity on your own computers. Answer approvals and questions, then continue the same Task from iPhone and iPad.",
     kicker: "iPhone · iPad · Apple Watch",
     intro: "Your coding agents keep working on your computers. GrantTap puts their Tasks, questions and approvals in your pocket, so you can step in from anywhere and pick up the same conversation.",
     guide: "Setup guide",
@@ -51,7 +51,7 @@ export const iphoneCopy: Record<Locale, PageCopy> = {
     faqTitle: "Questions",
     faq: [
       ["Does GrantTap include an AI model?", "No. GrantTap controls the coding agents you already run, such as Claude Code and Codex. Model access and charges stay with your provider account, and GrantTap does not proxy model traffic."],
-      ["Which coding agents work with it?", "Claude Code and Codex are the primary integrations. Cursor and Grok Build are supported with the capabilities their installed tools expose; each agent's guide lists the limits."],
+      ["Which coding agents work with it?", "Claude Code and Codex are the primary integrations. Cursor and Grok Build use their installed tools. Google Antigravity CLI in Beta starts and continues text tasks on a paired computer."],
       ["Does my code leave my computer?", "No. Agents run on your computers. Messages between your devices and computers pass the relay end to end encrypted; the relay sees routing metadata and ciphertext only."],
       ["What do I need on the computer?", "A computer with Node.js 22.13 or later, a signed-in coding agent and the GrantTap helper from npm. The Mac app can also act as a controller without the helper."],
       ["Does it work with Apple Watch?", "Yes, as a companion through the paired iPhone: glance at recent Tasks, approve or deny a request, or reply by voice."],
@@ -61,7 +61,7 @@ export const iphoneCopy: Record<Locale, PageCopy> = {
   ru: {
     title: "GrantTap для iPhone",
     seoTitle: "GrantTap для iPhone: Claude Code и Codex с телефона",
-    description: "Следите за Claude Code, Codex, Cursor и Grok Build на своих компьютерах. Отвечайте на запросы и вопросы и продолжайте ту же задачу с iPhone и iPad.",
+    description: "Следите за Claude Code, Codex, Cursor, Grok Build и Google Antigravity на своих компьютерах. Отвечайте на запросы и вопросы и продолжайте ту же задачу с iPhone и iPad.",
     kicker: "iPhone · iPad · Apple Watch",
     intro: "Ваши coding-агенты продолжают работать на ваших компьютерах. GrantTap приносит их задачи, вопросы и запросы на телефон: можно вмешаться откуда угодно и продолжить тот же разговор.",
     guide: "Руководство по настройке",
@@ -90,7 +90,7 @@ export const iphoneCopy: Record<Locale, PageCopy> = {
     faqTitle: "Вопросы",
     faq: [
       ["Есть ли в GrantTap своя AI-модель?", "Нет. GrantTap управляет уже установленными у вас агентами, например Claude Code и Codex. Доступ к моделям и оплата остаются в аккаунте провайдера; GrantTap не проксирует трафик моделей."],
-      ["С какими агентами он работает?", "Основные интеграции — Claude Code и Codex. Cursor и Grok Build поддерживаются в пределах возможностей их установленных инструментов; ограничения описаны в руководстве каждого агента."],
+      ["С какими агентами он работает?", "Основные интеграции — Claude Code и Codex. Cursor и Grok Build используют свои установленные инструменты. Google Antigravity CLI в Beta запускает и продолжает текстовые задачи на подключённом компьютере."],
       ["Уходит ли мой код с компьютера?", "Нет. Агенты работают на ваших компьютерах. Сообщения между устройствами и компьютерами идут через relay в сквозном шифровании; relay видит только метаданные маршрута и шифротекст."],
       ["Что нужно на компьютере?", "Node.js 22.13 или новее, coding-агент с выполненным входом и помощник GrantTap из npm. Приложение для Mac может работать и просто как пульт, без помощника."],
       ["Работает ли с Apple Watch?", "Да, как дополнение через связанный iPhone: недавние задачи, разрешение или запрет запроса, ответ голосом."],

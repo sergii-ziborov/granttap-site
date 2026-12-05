@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
 import AccessibilityPage from "../../app/accessibility/page";
 import ClaudeCodePage from "../../app/agents/claude-code/page";
+import AntigravityPage, { generateMetadata as antigravityMetadata } from "../../app/agents/antigravity/page";
 import CodexPage from "../../app/agents/codex/page";
 import CursorPage from "../../app/agents/cursor/page";
 import GrokBuildPage from "../../app/agents/grok-build/page";
@@ -52,6 +53,19 @@ describe("public legal and support pages", () => {
     cursor.unmount();
     render(<GrokBuildPage />);
     expect(screen.getByText("Available where the local runtime supports it")).toBeTruthy();
+  });
+
+  test.each([
+    ["en", "Google Antigravity in GrantTap", "What works"],
+    ["ru", "Google Antigravity в GrantTap", "Возможности"],
+  ])("Antigravity Beta lists its requirements in %s", async (lang, title, heading) => {
+    const props = { searchParams: Promise.resolve({ lang }) };
+    render(await AntigravityPage(props));
+    expect(screen.getByRole("heading", { name: title, level: 1 })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: heading, level: 2 })).toBeTruthy();
+    expect(screen.getByText(/^Beta ·/)).toBeTruthy();
+    expect((await antigravityMetadata(props)).alternates?.canonical)
+      .toBe("/agents/antigravity" + (lang === "ru" ? "?lang=ru" : ""));
   });
 
   test("Russian legal URLs render Russian immediately and expose a crawlable English link", async () => {

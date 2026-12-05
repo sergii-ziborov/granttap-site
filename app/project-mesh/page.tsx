@@ -30,7 +30,7 @@ export default function ProjectMeshPage() {
     limits={[
       "A capsule carries committed facts, not files. From runtime 0.8.70, uncommitted work stays on the source computer with a warning unless it is checkpointed to a local branch.",
       "GrantTap never pushes, fetches, merges, or resolves resource conflicts by itself.",
-      "Cursor has scoped author attribution but no phase-one remote start. Grok Build has no trusted caller hook yet.",
+      "Cursor has scoped author attribution but no phase-one remote start. Grok Build has no trusted caller hook yet. Google Antigravity Beta can start local text tasks where its runtime is available; it does not provide GrantTap Project policy enforcement.",
       "A pin is not a secure VM. Isolation from a toggle is not claimed.",
       "Mesh access mediates the owner's GrantTap forwarding; it does not change Git provider or filesystem ACLs. Previously delivered data cannot be recalled.",
       "MCP and skill requests do not yet carry a complete bundle to every host or prove native installation.",
