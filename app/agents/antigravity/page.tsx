@@ -6,7 +6,7 @@ const copy = {
   en: {
     title: "Google Antigravity in GrantTap",
     intro: "Start a Google Antigravity CLI task from GrantTap, see its visible progress and answer, and send the next text message to the same conversation on your computer.",
-    status: "Beta · requires an Antigravity-capable GrantTap app and computer runtime",
+    status: "Beta · requires GrantTap 1.0.12 (353) or later on iPhone or iPad and GrantTap MCP 0.8.234 or later",
     facts: [
       { title: "Prepare your computer", text: "Install Google Antigravity CLI and sign in there with agy. Install and connect GrantTap MCP on the same computer through Devices. Sign-in and model access stay with Google." },
       { title: "Start and continue a task", text: "In New task, choose Google Antigravity and a computer that advertises it. Your follow-ups use the native conversation ID from the original turn." },
@@ -23,7 +23,7 @@ const copy = {
   ru: {
     title: "Google Antigravity в GrantTap",
     intro: "Запускайте задачи Google Antigravity CLI из GrantTap, следите за ходом и ответом, продолжайте тот же разговор текстом на своём компьютере.",
-    status: "Beta · нужна версия GrantTap и модуля компьютера с поддержкой Antigravity",
+    status: "Beta · нужны GrantTap 1.0.12 (353) или новее на iPhone или iPad и GrantTap MCP 0.8.234 или новее",
     facts: [
       { title: "Подготовьте компьютер", text: "Установите Google Antigravity CLI и войдите через agy на компьютере. Установите GrantTap MCP там же и подключите компьютер в Devices. Вход и доступ к моделям остаются у Google." },
       { title: "Запустите и продолжите задачу", text: "В New task выберите Google Antigravity и компьютер, на котором он доступен. Следующее сообщение продолжит исходный разговор по его нативному ID." },

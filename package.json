@@ -2,7 +2,7 @@
   "name": "granttap-web",
   "version": "0.1.0",
   "private": true,
-  "description": "Product website for GrantTap \u2014 Mesh, Governance, and coding-agent coordination across Mac, iPhone, iPad, and Apple Watch.",
+  "description": "Product website for GrantTap — Mesh, Governance, and coding-agent coordination across Mac, iPhone, iPad, and Apple Watch.",
   "homepage": "https://granttap.com",
   "repository": {
     "type": "git",
@@ -37,7 +37,7 @@
     "react-dom": "19.3.1",
     "tsx": "^4.23.15",
     "tweetnacl": "^1.0.3",
-    "ws": "^8.22.0"
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.63.1",
