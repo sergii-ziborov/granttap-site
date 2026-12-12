@@ -1,0 +1,41 @@
+[
+  {
+    "key": "notify-cover",
+    "article": "coding-agent-iphone-notifications-troubleshooting",
+    "destination": "public/blog/december2026-thirty/notify-cover.webp",
+    "subject": "a small graphite desktop workstation miniature stands on a low round stone plinth on the left, and beside it a single small bright orange bell hangs from a slender graphite post, tilted as if it has just rung; on the right, on a second plinth with a wide gap of empty sand between them, a smartphone with a plain dark blank screen lies face-up, completely still and unlit; a line of small pale stepping stones leaves the bell toward the phone and stops halfway across the gap. It stands for a coding agent waiting for a decision while the phone that should alert its owner stays silent.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/coding-agent-iphone-notifications-troubleshooting/cover.png. Subject: a small graphite desktop workstation miniature stands on a low round stone plinth on the left, and beside it a single small bright orange bell hangs from a slender graphite post, tilted as if it has just rung; on the right, on a second plinth with a wide gap of empty sand between them, a smartphone with a plain dark blank screen lies face-up, completely still and unlit; a line of small pale stepping stones leaves the bell toward the phone and stops halfway across the gap. It stands for a coding agent waiting for a decision while the phone that should alert its owner stays silent. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-12",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "cfee66898bfee274a9eee1010a1b9c8803f1678ad4e704b18a6badf5eef5d90f",
+    "webpSha256": "56dbbc78f8b9416da1e57c0ff600b5d4dfe6aeaa54336f140bba81daddab6960"
+  },
+  {
+    "key": "notify-path",
+    "article": "coding-agent-iphone-notifications-troubleshooting",
+    "destination": "public/blog/december2026-thirty/notify-path.webp",
+    "subject": "a long low stone base seen from a three-quarter angle carrying a row of five small separate stone pavilions, evenly spaced; from left to right they hold a tiny graphite desktop workstation, a small server tower, a tall slim relay mast, a smartphone with a plain dark blank screen, and a small smartwatch with a plain dark blank face; a single sealed bright orange envelope-shaped token sits on the base just in front of the fourth pavilion, whose low graphite gate is closed, while the pavilions before it stand open. It stands for an agent's alert travelling from the computer through several separate stages, held up at one of them.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/coding-agent-iphone-notifications-troubleshooting/path.png. Subject: a long low stone base seen from a three-quarter angle carrying a row of five small separate stone pavilions, evenly spaced; from left to right they hold a tiny graphite desktop workstation, a small server tower, a tall slim relay mast, a smartphone with a plain dark blank screen, and a small smartwatch with a plain dark blank face; a single sealed bright orange envelope-shaped token sits on the base just in front of the fourth pavilion, whose low graphite gate is closed, while the pavilions before it stand open. It stands for an agent's alert travelling from the computer through several separate stages, held up at one of them. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-12",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "de9de7bbeabb83d9599cc76c37b24df4d99c00f2093312a01dbdb479e0f6bbaf",
+    "webpSha256": "e4be17cf0255e645f5730343e0c4b5629a93c075bae349ff8f69cc70e93d740d"
+  },
+  {
+    "key": "notify-checks",
+    "article": "coding-agent-iphone-notifications-troubleshooting",
+    "destination": "public/blog/december2026-thirty/notify-checks.webp",
+    "subject": "a neat flat stone tray holding a single row of six small graphite toggle switches, all set in the same position except one that is flipped and glowing bright orange; beside the tray lie a smartphone with a plain dark blank screen and a small smartwatch with a plain dark blank face, side by side; in the foreground a small blank ivory paper card shows a single column of six empty square boxes, only one of them filled with orange. It stands for testing one notification setting at a time and recording the result of each change.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/coding-agent-iphone-notifications-troubleshooting/checks.png. Subject: a neat flat stone tray holding a single row of six small graphite toggle switches, all set in the same position except one that is flipped and glowing bright orange; beside the tray lie a smartphone with a plain dark blank screen and a small smartwatch with a plain dark blank face, side by side; in the foreground a small blank ivory paper card shows a single column of six empty square boxes, only one of them filled with orange. It stands for testing one notification setting at a time and recording the result of each change. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-12",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "9f3cb41fa979e5ad81bcfd4a93ccea1dadf31b464befd523db9d684ec0575311",
+    "webpSha256": "bef5b21c78472bc07187ed3a15547a65a6588d740d82a663b87e72214e22c418"
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "key": "antigravity-cover",
+    "article": "antigravity-iphone-cli-ide-remote-sessions",
+    "destination": "public/blog/december2026-thirty/antigravity-cover.webp",
+    "subject": "a smartphone with a plain dark blank screen standing upright on a low round stone plinth at the left; a thin glowing orange ribbon arcs from the phone across the scene to a small graphite desktop workstation miniature with a blank dark monitor on a stone desk at the right; high above and clearly apart, a separate pale stone pavilion rests on a soft paper cloud form, not touched by the ribbon. It stands for a phone reaching an agent conversation that lives on one particular computer, while a cloud environment stays a separate place.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/antigravity-iphone-cli-ide-remote-sessions/cover.png. Subject: a smartphone with a plain dark blank screen standing upright on a low round stone plinth at the left; a thin glowing orange ribbon arcs from the phone across the scene to a small graphite desktop workstation miniature with a blank dark monitor on a stone desk at the right; high above and clearly apart, a separate pale stone pavilion rests on a soft paper cloud form, not touched by the ribbon. It stands for a phone reaching an agent conversation that lives on one particular computer, while a cloud environment stays a separate place. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-12",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1672,
+    "height": 941,
+    "originalSha256": "b903be069077e0ed1378ac04f18fdd0fd413248ae6473bc43d040580c3e78bee",
+    "webpSha256": "8b59ac2d61764b9f3bdc25f95daf66e541be8d5da5d54cebc9ac4c304d9887c5"
+  },
+  {
+    "key": "antigravity-routes",
+    "article": "antigravity-iphone-cli-ide-remote-sessions",
+    "destination": "public/blog/december2026-thirty/antigravity-routes.webp",
+    "subject": "three small open-front architectural rooms standing side by side on a long stone base: the left room holds a tiny graphite block with a blank dark face like a terminal, the middle room holds a tiny desk with a blank ivory board like an editor, the right room sits under a pale paper cloud canopy; in the foreground a single small round orange token rests at the start of a stone path that splits into three faint grooves, one toward each room, and only the groove to the left room is lit orange. It stands for finding the one place where an agent conversation actually lives before trying to continue it.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/antigravity-iphone-cli-ide-remote-sessions/routes.png. Subject: three small open-front architectural rooms standing side by side on a long stone base: the left room holds a tiny graphite block with a blank dark face like a terminal, the middle room holds a tiny desk with a blank ivory board like an editor, the right room sits under a pale paper cloud canopy; in the foreground a single small round orange token rests at the start of a stone path that splits into three faint grooves, one toward each room, and only the groove to the left room is lit orange. It stands for finding the one place where an agent conversation actually lives before trying to continue it. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-12",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "61545f01faac074b27883b842c4106ca92123c1422f7ee1cb26f4eb0634facf2",
+    "webpSha256": "c38c5ac93790b0baa53584bf5510cc4ce4d1599957dff2ac15e845cd26bb04f2"
+  },
+  {
+    "key": "antigravity-return",
+    "article": "antigravity-iphone-cli-ide-remote-sessions",
+    "destination": "public/blog/december2026-thirty/antigravity-return.webp",
+    "subject": "a small round orange token rolling back along a curved stone groove into a matching round slot on a graphite desk miniature, beside a closed stone block shaped like a document folder; at the far end of the groove a smartphone with a plain dark blank screen stands on a low plinth; a side branch of the groove leads toward a distant pale pavilion but is closed by a small stone gate with a lowered graphite bar. It stands for a follow-up from the phone returning to the same computer and source folder, while a route the computer cannot enforce is stopped at a gate.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/antigravity-iphone-cli-ide-remote-sessions/return.png. Subject: a small round orange token rolling back along a curved stone groove into a matching round slot on a graphite desk miniature, beside a closed stone block shaped like a document folder; at the far end of the groove a smartphone with a plain dark blank screen stands on a low plinth; a side branch of the groove leads toward a distant pale pavilion but is closed by a small stone gate with a lowered graphite bar. It stands for a follow-up from the phone returning to the same computer and source folder, while a route the computer cannot enforce is stopped at a gate. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-12",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "1e2988e4ff0ab8e6676b0fe4cc73e9880366a3c6eac08a94f89faa45105fda57",
+    "webpSha256": "27dc1b24c49374228218d3e9d23c0d8184481a4f6dfb8ce2c9663089c095de48"
+  }
+]

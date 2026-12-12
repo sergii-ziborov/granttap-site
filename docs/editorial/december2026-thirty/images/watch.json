@@ -1,0 +1,41 @@
+[
+  {
+    "key": "watch-cover",
+    "article": "apple-watch-coding-agent-approvals",
+    "destination": "public/blog/december2026-thirty/watch-cover.webp",
+    "subject": "a small graphite smartwatch with a plain dark blank face and a soft stone band lies curled on a low round stone plinth in the foreground; just above its face floats one tiny ivory card holding two small round tokens side by side, one bright orange and one graphite, like a single yes-or-no choice; far behind, a long winding sand path leads across the empty landscape to a distant miniature desktop workstation on its own plinth. It stands for one short, clear decision taken on the wrist for an agent that keeps working on a distant computer.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/apple-watch-coding-agent-approvals/cover.png. Subject: a small graphite smartwatch with a plain dark blank face and a soft stone band lies curled on a low round stone plinth in the foreground; just above its face floats one tiny ivory card holding two small round tokens side by side, one bright orange and one graphite, like a single yes-or-no choice; far behind, a long winding sand path leads across the empty landscape to a distant miniature desktop workstation on its own plinth. It stands for one short, clear decision taken on the wrist for an agent that keeps working on a distant computer. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-12",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "a621e613e1e1c5af657e62e594c67d8876b447d0fd8ec9b0dc16bd27ba6a1746",
+    "webpSha256": "5a5059842e5df1c55cf87763e5a378f37663d617929d2816118da64b49489c47"
+  },
+  {
+    "key": "watch-escalation",
+    "article": "apple-watch-coding-agent-approvals",
+    "destination": "public/blog/december2026-thirty/watch-escalation.webp",
+    "subject": "three stone plinths of rising height stand in a gentle diagonal from left to right: the lowest holds a small graphite smartwatch with a blank dark face, the middle one a smartphone with a blank dark screen standing upright, the tallest a desktop monitor with a blank dark screen; a single folded strip of ivory paper starts as a tiny square beside the watch, unfolds into a longer strip beside the phone and lies fully open and long beside the monitor, with one thin orange thread running through all three. It stands for moving a decision from the watch to the phone and then to a larger screen as it needs more context.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/apple-watch-coding-agent-approvals/escalation.png. Subject: three stone plinths of rising height stand in a gentle diagonal from left to right: the lowest holds a small graphite smartwatch with a blank dark face, the middle one a smartphone with a blank dark screen standing upright, the tallest a desktop monitor with a blank dark screen; a single folded strip of ivory paper starts as a tiny square beside the watch, unfolds into a longer strip beside the phone and lies fully open and long beside the monitor, with one thin orange thread running through all three. It stands for moving a decision from the watch to the phone and then to a larger screen as it needs more context. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-12",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1672,
+    "height": 941,
+    "originalSha256": "a1d5f074dcb451fe21a4bd8c641994922a89828e00e52551deb963e41410a8a9",
+    "webpSha256": "de0d42393a0dc6a9fd4c6a3d54495f9a3257810260bd56da05afd9f243ebab5a"
+  },
+  {
+    "key": "watch-filter",
+    "article": "apple-watch-coding-agent-approvals",
+    "destination": "public/blog/december2026-thirty/watch-filter.webp",
+    "subject": "a calm, orderly desk miniature in soft afternoon light: a graphite desktop workstation with a blank dark screen sits at the back; in front of it a smartphone lies face down and a small graphite smartwatch with a blank dark face rests beside it on a stone tray; in the foreground a shallow stone sieve holds a heap of small grey pebbles, and a single bright orange bead has passed through the mesh into a small dish below. It stands for selective notifications: only the decisions that truly need a person reach the wrist while the work continues quietly.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/apple-watch-coding-agent-approvals/filter.png. Subject: a calm, orderly desk miniature in soft afternoon light: a graphite desktop workstation with a blank dark screen sits at the back; in front of it a smartphone lies face down and a small graphite smartwatch with a blank dark face rests beside it on a stone tray; in the foreground a shallow stone sieve holds a heap of small grey pebbles, and a single bright orange bead has passed through the mesh into a small dish below. It stands for selective notifications: only the decisions that truly need a person reach the wrist while the work continues quietly. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-12",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "6d43c9def6c533837ff9bf9f6a6904e5cb0aa1601549a17586b964225834f559",
+    "webpSha256": "4f679a333a4fbac5ff8eba9752c7e56663132c9d9370f741481d8df05ad53f22"
+  }
+]
