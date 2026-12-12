@@ -12,7 +12,8 @@ export function publicationDay(now = new Date()): string {
 export function publishedArticles(now = new Date()) {
   const today = publicationDay(now);
   return articles.filter(article => article.date <= today && articlePublicationDate(article) <= today)
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .sort((a, b) => articlePublicationDate(b).localeCompare(articlePublicationDate(a))
+      || b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
 
 export function publishedArticle(slug: string, now = new Date()) {

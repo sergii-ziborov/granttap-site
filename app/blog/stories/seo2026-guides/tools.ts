@@ -34,8 +34,8 @@ export const toolsStory = composeStory({
         "url": "https://developers.openai.com/plugins/concepts/skills"
       },
       {
-        "label": "GrantTap: capability catalog",
-        "url": "/guide/capability-catalog"
+        "label": "GrantTap guide: Skills, MCP and Shell",
+        "url": "/guide/skills-mcp-shell"
       }
     ],
     "editorialNote": "Prepared and reviewed on November 5, 2026. The earlier date is an archive slot, not the original publication date or a news report from that day. Diagnostic scenarios are proposed checks, not claims about tests performed on your device.",
@@ -85,8 +85,8 @@ export const toolsStory = composeStory({
         "url": "https://developers.openai.com/plugins/concepts/skills"
       },
       {
-        "label": "GrantTap: capability catalog",
-        "url": "/guide/capability-catalog"
+        "label": "GrantTap guide: Skills, MCP and Shell",
+        "url": "/guide/skills-mcp-shell"
       }
     ],
     "editorialNote": "Подготовлено и проверено 5 ноября 2026 года. Более ранняя дата — слот архива, а не дата первоначальной публикации или новость того дня. Сценарии диагностики — предлагаемые проверки, а не утверждение об их выполнении на вашем устройстве.",

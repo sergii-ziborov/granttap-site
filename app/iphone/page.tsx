@@ -49,7 +49,7 @@ export default async function IPhonePage(props: PublicPageProps = {}) {
       <p className="kicker">{t.kicker}</p><h1>{t.title}</h1><p>{t.intro}</p>
       <p className="mac-availability">{availabilityNote(locale, "ios")}</p>
       <div className="mac-page-links"><a className="button button-primary" href={action.href}>{action.label}</a>
-        <Link href="/guide/quick-start">{t.guide} →</Link><a href={localizedProductPath("/pricing", locale)}>{t.pricing} →</a></div>
+        <Link href={locale === "ru" ? "/guide/quick-start" : "/guide/en/quick-start"}>{t.guide} →</Link><a href={localizedProductPath("/pricing", locale)}>{t.pricing} →</a></div>
     </section>
     {releaseAvailability.ios.storeURL && <ReleaseNews locale={locale} />}
     <section className="section-shell mac-page-connect">

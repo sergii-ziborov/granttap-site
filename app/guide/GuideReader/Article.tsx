@@ -1,18 +1,21 @@
 import Link from "next/link";
 import { GuideReader } from ".";
+import { englishGuidePath } from "../GuideContent/english";
+import { guideChapterUpdates, guideRevisionLabel } from "../GuideContent/revisions";
 import { parseGuide, plainText } from "./markdown";
 import { guideCatalog, guideGroups, type GuideMeta } from "../GuideContent/catalog";
 
 export function GuideArticle({ page, content }: { page: GuideMeta; content: string }) {
   const sections = parseGuide(content); const current = guideCatalog.findIndex(item => item.slug === page.slug);
+  const english = englishGuidePath(page.slug);
   const group = guideGroups.find(item => item.id === page.group);
   const minutes = Math.max(1, Math.ceil(plainText(content).split(/\s+/).length / 180));
   return <div className="guide-article-grid">
     <article className="guide-article">
       <nav className="guide-breadcrumb" aria-label="Путь"><Link href="/guide">Руководство</Link><span>/</span><span>{group?.title}</span></nav>
       <header className="guide-article-head"><span className="guide-eyebrow">{group?.title}</span>
-        <h1>{page.title}</h1><p>{page.summary}</p>
-        <div className="guide-article-meta"><span>{minutes} мин чтения</span><span>Обновлено 24.11.2026</span><Link href="/guide/coverage">Версии и проверка</Link></div>
+        <h1>{page.title}</h1><p>{page.summary}</p>{english && <a href={english} hrefLang="en">English version</a>}
+        <div className="guide-article-meta"><span>{minutes} мин чтения</span><span>Обновлено <time dateTime={guideChapterUpdates[page.slug]}>{guideRevisionLabel(guideChapterUpdates[page.slug])}</time></span><Link href="/guide/coverage">Версии и проверка</Link></div>
       </header>
       <details className="guide-mobile-toc"><summary>В этой главе · {sections.length - 1} разделов</summary>
         <nav>{sections.filter(section => section.title).map(section => <a href={`#${section.id}`} key={section.id}>{section.title}</a>)}</nav>

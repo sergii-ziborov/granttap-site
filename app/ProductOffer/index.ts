@@ -22,25 +22,74 @@ export const appStoreId = "6809739366";
 export const appStoreListingURL = `https://apps.apple.com/app/id${appStoreId}`;
 
 type VersionInReview = { version: string; submittedOn: string };
+type PublishedVersion = { version: string; publishedOn: string };
 
 /**
- * Store availability is verified separately from copy and prices. After Apple
- * publishes a version, set its state to "live", storeURL to appStoreListingURL and
- * publishedOn to the day Apple released it; firstPublishedOn stays the first release.
- * `inReview` names a later version Apple is reviewing while the published one stays live.
- * Purchases: subscriptions are sold in the App Store iPhone and iPad app; Mac Local's
- * purchase screen is in the Mac app, so it follows the Mac app's availability.
+ * The single release manifest. Store availability is verified separately from copy and prices.
+ * After Apple publishes a version, set its state to "live", storeURL to appStoreListingURL and
+ * publishedOn to the day Apple released it (the UTC date App Store Connect and the public App
+ * Store list); `previous` keeps the version it replaced, firstPublishedOn stays the first release.
+ * `inReview` names a later version only while Apple reviews it; a TestFlight-only build is never
+ * named here. `mcp` is what `npm view granttap-mcp version` reports. Purchases: subscriptions are
+ * sold in the App Store iPhone and iPad app; Mac Local's purchase screen is in the Mac app, so it
+ * follows the Mac app's availability.
  */
 export const releaseAvailability = {
-  checkedOn: "2026-12-02",
-  ios: { state: "live" as StoreState, storeURL: appStoreListingURL as string | null, submittedOn: "2026-11-30",
-    version: "1.0.10", publishedOn: "2026-12-01" as string | null, firstPublishedOn: "2026-11-13" as string | null,
-    inReview: { version: "1.0.11", submittedOn: "2026-12-02" } as VersionInReview | null },
+  checkedOn: "2026-12-12",
+  ios: { state: "live" as StoreState, storeURL: appStoreListingURL as string | null, submittedOn: null as string | null,
+    version: "1.0.12", publishedOn: "2026-12-08" as string | null, firstPublishedOn: "2026-11-13" as string | null,
+    previous: { version: "1.0.11", publishedOn: "2026-12-02" } as PublishedVersion | null,
+    inReview: null as VersionInReview | null },
   mac: { state: "live" as StoreState, storeURL: appStoreListingURL as string | null, submittedOn: "2026-11-30" as string | null,
     version: "1.0.10", publishedOn: "2026-12-02" as string | null, firstPublishedOn: "2026-11-24" as string | null,
+    previous: { version: "1.0.7", publishedOn: "2026-11-27" } as PublishedVersion | null,
     inReview: null as VersionInReview | null },
+  mcp: { channel: "npm", version: "0.8.243", publishedOn: "2026-12-11" },
   managedPurchases: "live" as StoreState, macLocalPurchase: "live" as StoreState,
 } as const;
+
+type Requirement = { app: string; appBuild?: string; mcp?: string; beta?: true };
+
+/**
+ * What each scenario the site promotes needs on the phone and on the computer: the oldest
+ * GrantTap app version (and build, when only part of a version's builds carries it) and the
+ * oldest GrantTap MCP. Tests keep every entry at or below the published versions above, so a
+ * TestFlight-only or unpublished feature cannot be promoted as available.
+ */
+export const capabilityRequirements = {
+  qrSignIn: { app: "1.0.9", mcp: "0.8.216" },
+  video: { app: "1.0.10" },
+  browserChatKey: { app: "1.0.10" },
+  tokensByTool: { app: "1.0.11", mcp: "0.8.223" },
+  meshSkills: { app: "1.0.11", mcp: "0.8.223" },
+  queueEditsOnComputer: { app: "1.0.11", mcp: "0.8.223" },
+  changedFilesByRequest: { app: "1.0.12" },
+  antigravity: { app: "1.0.12", appBuild: "353", mcp: "0.8.234", beta: true },
+  /** Until MCP 0.8.243 the Antigravity route was refused in every Mesh Project (its adapter README). */
+  antigravityInMeshProject: { app: "1.0.12", appBuild: "353", mcp: "0.8.243", beta: true },
+} as const satisfies Record<string, Requirement>;
+
+export type Capability = keyof typeof capabilityRequirements;
+
+/** Numeric comparison of dotted versions: negative when a is older than b. */
+export function compareVersions(a: string, b: string): number {
+  const left = a.split(".").map(Number), right = b.split(".").map(Number);
+  for (let index = 0; index < Math.max(left.length, right.length); index++) {
+    const difference = (left[index] ?? 0) - (right[index] ?? 0);
+    if (difference) return difference;
+  }
+  return 0;
+}
+
+/** "Beta · requires GrantTap 1.0.12 (353) or later on iPhone or iPad and GrantTap MCP 0.8.234 or later". */
+export function requirementText(capability: Capability, locale: OfferLocale): string {
+  const need: Requirement = capabilityRequirements[capability];
+  const app = need.appBuild ? `${need.app} (${need.appBuild})` : need.app;
+  const text = locale === "ru"
+    ? `нужны GrantTap ${app} или новее на iPhone или iPad${need.mcp ? ` и GrantTap MCP ${need.mcp} или новее` : ""}`
+    : `requires GrantTap ${app} or later on iPhone or iPad${need.mcp ? ` and GrantTap MCP ${need.mcp} or later` : ""}`;
+  return need.beta ? `Beta · ${text}` : text[0].toUpperCase() + text.slice(1);
+}
 
 export function localizedProductPath(path: string, locale: OfferLocale): string {
   if (locale === "en") return path;

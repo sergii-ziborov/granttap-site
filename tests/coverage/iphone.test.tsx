@@ -6,16 +6,16 @@ import { appStoreListingURL, availabilityNote, installationAction, releaseAvaila
 test("iPhone page links the App Store release, shows real captures and answers common questions", async () => {
   const { container } = render(await IPhonePage({ searchParams: Promise.resolve({}) }));
   expect(screen.getByRole("heading", { level: 1, name: "GrantTap for iPhone" })).toBeTruthy();
-  expect(screen.getByText(/1\.0\.10 for iPhone and iPad is a free download on the App Store\. Subscriptions are purchased through Apple in the app\. Version 1\.0\.11 was submitted to App Review on December 2, 2026\.$/)).toBeTruthy();
+  expect(screen.getByText(/1\.0\.12 for iPhone and iPad is a free download on the App Store\. Subscriptions are purchased through Apple in the app\.$/)).toBeTruthy();
   expect(screen.queryByText(/for iPhone and iPad (is in|was submitted to) App Review/)).toBeNull();
   const installs = screen.getAllByRole("link", { name: "Download on the App Store" });
   expect(installs.length).toBeGreaterThanOrEqual(2);
   expect(installs.every(link => link.getAttribute("href") === appStoreListingURL)).toBe(true);
-  const news = screen.getByRole("region", { name: "What’s new in GrantTap\u00a01.0.10" });
-  expect(within(news).getByRole("heading", { name: "iPhone and iPad · 1.0.10" })).toBeTruthy();
+  const news = screen.getByRole("region", { name: "What’s new in GrantTap\u00a01.0.12" });
+  expect(within(news).getByRole("heading", { name: "iPhone and iPad · 1.0.12" })).toBeTruthy();
   expect(within(news).getByText("On the App Store")).toBeTruthy();
-  expect(within(news).getByRole("heading", { name: "Next iPhone update" })).toBeTruthy();
-  expect(within(news).getByText("Version 1.0.11 in App Review")).toBeTruthy();
+  expect(within(news).getByRole("heading", { name: "iPhone and iPad · 1.0.11" })).toBeTruthy();
+  expect(within(news).getByText("On the App Store · December 2, 2026")).toBeTruthy();
   expect(within(news).queryByText("In testing")).toBeNull();
   expect(within(news).getByText(/Mac: GrantTap 1\.0\.10 is now on the Mac App Store, released on December 2, 2026/)).toBeTruthy();
   const gallery = screen.getByRole("heading", { name: "The real app" }).parentElement!;

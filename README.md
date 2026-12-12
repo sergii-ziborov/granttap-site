@@ -178,7 +178,7 @@ help](https://granttap.com/support) walks through both.
 
 GrantTap for iPhone and iPad is a free download on the
 [App Store](https://apps.apple.com/app/id6809739366) (since 13 November 2026;
-the current version, 1.0.10, since 1 December; 1.0.11 is in App Review); Watch is a companion through
+the current version, 1.0.12, since 8 December); Watch is a companion through
 iPhone. GrantTap for Mac is a free download on the Mac App Store (since 24 November 2026; the current version,
 1.0.10, since 2 December). US prices are Personal $4.99/month for 2 publishing
 computers, Personal Plus $7.99 for 5, and Fleet $13.99 for 15, sold through

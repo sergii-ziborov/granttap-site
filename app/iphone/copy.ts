@@ -52,7 +52,7 @@ export const iphoneCopy: Record<Locale, PageCopy> = {
     faq: [
       ["Does GrantTap include an AI model?", "No. GrantTap controls the coding agents you already run, such as Claude Code and Codex. Model access and charges stay with your provider account, and GrantTap does not proxy model traffic."],
       ["Which coding agents work with it?", "Claude Code and Codex are the primary integrations. Cursor and Grok Build use their installed tools. Google Antigravity CLI in Beta starts and continues text tasks on a paired computer."],
-      ["Does my code leave my computer?", "No. Agents run on your computers. Messages between your devices and computers pass the relay end to end encrypted; the relay sees routing metadata and ciphertext only."],
+      ["Does my code leave my computer?", "The agent runs where you installed it, and the checkout stays on that computer. Your model provider may receive code or other context under its own terms. Paired devices can read chat messages and attachments shared through GrantTap. If you enable a browser chat key, an authorized browser can also decrypt the chats it receives. The relay handles routing metadata and encrypted content."],
       ["What do I need on the computer?", "A computer with Node.js 22.13 or later, a signed-in coding agent and the GrantTap helper from npm. The Mac app can also act as a controller without the helper."],
       ["Does it work with Apple Watch?", "Yes, as a companion through the paired iPhone: glance at recent Tasks, approve or deny a request, or reply by voice."],
     ],
@@ -91,7 +91,7 @@ export const iphoneCopy: Record<Locale, PageCopy> = {
     faq: [
       ["Есть ли в GrantTap своя AI-модель?", "Нет. GrantTap управляет уже установленными у вас агентами, например Claude Code и Codex. Доступ к моделям и оплата остаются в аккаунте провайдера; GrantTap не проксирует трафик моделей."],
       ["С какими агентами он работает?", "Основные интеграции — Claude Code и Codex. Cursor и Grok Build используют свои установленные инструменты. Google Antigravity CLI в Beta запускает и продолжает текстовые задачи на подключённом компьютере."],
-      ["Уходит ли мой код с компьютера?", "Нет. Агенты работают на ваших компьютерах. Сообщения между устройствами и компьютерами идут через relay в сквозном шифровании; relay видит только метаданные маршрута и шифротекст."],
+      ["Уходит ли мой код с компьютера?", "Агент работает на компьютере, где вы его установили, и рабочая копия репозитория хранится там. Провайдер модели может получать фрагменты кода и другой контекст на своих условиях. Подключённые устройства читают переданные через GrantTap сообщения и вложения. Если вы включили ключ чатов для браузера, авторизованный браузер сможет расшифровать полученные чаты. Реле обрабатывает метаданные маршрута и зашифрованное содержимое."],
       ["Что нужно на компьютере?", "Node.js 22.13 или новее, coding-агент с выполненным входом и помощник GrantTap из npm. Приложение для Mac может работать и просто как пульт, без помощника."],
       ["Работает ли с Apple Watch?", "Да, как дополнение через связанный iPhone: недавние задачи, разрешение или запрет запроса, ответ голосом."],
     ],

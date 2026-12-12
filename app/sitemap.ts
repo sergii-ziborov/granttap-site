@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 import { publishedArticles, articlePublicationDate } from "./blog/publication";
+import { englishGuidePath } from "./guide/GuideContent/english";
 import { guideCatalog } from "./guide/GuideContent/catalog";
+import { guideChapterUpdates, guideOverviewUpdated } from "./guide/GuideContent/revisions";
+import { englishOnlyPublicRoutes } from "./SearchMetadata/routeLanguages";
 import { publicPageCopy } from "./SearchMetadata/pages";
 import { siteOrigin } from "./SearchMetadata";
 
@@ -17,9 +20,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...Object.entries(publicPageCopy).flatMap(([path, page]) => translated(path, page.updated, path === "/" ? 1 : .7)),
     ...translated("/agents/antigravity", "2026-12-05"),
     ...translated("/mac", "2026-11-16"), ...translated("/blog", latest, .8),
-    ...["agents/claude-code", "agents/codex", "agents/cursor", "agents/grok-build", "project-mesh", "grok-bot", "apple-watch-coding-agents"].map(path => ({ url: `${siteOrigin}/${path}`, lastModified: "2026-11-05", changeFrequency: "monthly" as const, priority: .7 })),
-    ...["", ...guideCatalog.map(page => `/${page.slug}`)].map(path => ({ url: `${siteOrigin}/guide${path}`,
-      lastModified: "2026-11-05", changeFrequency: "monthly" as const, priority: .8, alternates: { languages: { ru: `${siteOrigin}/guide${path}` } } })),
+    ...englishOnlyPublicRoutes.map(path => ({ url: `${siteOrigin}${path}`, lastModified: "2026-11-05", changeFrequency: "monthly" as const, priority: .7 })),
+    { url: `${siteOrigin}/guide`, lastModified: guideOverviewUpdated, changeFrequency: "monthly", priority: .8 },
+    ...guideCatalog.flatMap(({ slug }) => {
+      const ru = `${siteOrigin}/guide/${slug}`;
+      const path = englishGuidePath(slug);
+      const en = path ? siteOrigin + path : undefined;
+      const alternates = { languages: { ru, ...(en ? { en } : {}) } };
+      return [{ url: ru, lastModified: guideChapterUpdates[slug], changeFrequency: "monthly" as const, priority: .8, alternates },
+        ...(en ? [{ url: en, lastModified: "2026-12-12", changeFrequency: "monthly" as const, priority: .8, alternates }] : [])];
+    }),
     ...articles.flatMap(article => translated(`/blog/${article.slug}`, article.reviewedOn || articlePublicationDate(article))),
   ];
 }

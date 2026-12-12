@@ -65,7 +65,7 @@ claude plugin install granttap@granttap
 
 ## Google Antigravity CLI {#antigravity}
 
-[Установите agy](https://antigravity.google/docs/cli/tutorial/) и войдите в Google на компьютере. Установите GrantTap MCP на том же компьютере (`npm install --global granttap-mcp`, затем `granttap setup`) и подключите компьютер через Devices. В New task Google Antigravity появится для совместимого runtime. Подробности есть в [руководстве по провайдерам](/guide/providers#antigravity).
+[Установите agy](https://antigravity.google/docs/getting-started/?tab=cli) и войдите в Google на компьютере. Установите GrantTap MCP на том же компьютере (`npm install --global granttap-mcp`, затем `granttap setup`) и подключите компьютер через Devices. В New task Google Antigravity появится для совместимого runtime. Подробности есть в [руководстве по провайдерам](/guide/providers#antigravity).
 
 ## Cursor и Grok Build {#other-providers}
 

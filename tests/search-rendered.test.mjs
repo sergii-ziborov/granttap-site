@@ -9,7 +9,7 @@ const origin='https://granttap.com';
 async function page(path){const response=await render(origin+path,{'user-agent':'Googlebot'});assert.equal(response.status,200,path);return new JSDOM(await response.text());}
 
 test('translated public pages expose their own language, canonical and reciprocal alternatives to crawlers',async()=>{
- for(const path of ['/','/about','/blog','/support','/pricing','/privacy','/mac']){
+ for(const path of ['/','/about','/blog','/support','/pricing','/privacy','/mac','/agents/antigravity']){
   for(const locale of ['en','ru']){
    const route=path+(locale==='ru'?'?lang=ru':'');const dom=await page(route);const d=dom.window.document;
    assert.equal(d.documentElement.lang,locale,route);
@@ -30,6 +30,21 @@ test('single-language pages do not advertise a translation that does not exist',
  const guide=await page('/guide/device-management');
  assert.equal(guide.window.document.documentElement.lang,'ru');
  assert.equal(guide.window.document.querySelector('link[hreflang="en"]'),null);guide.window.close();
+});
+
+test('translated guide chapters are reachable from product setup and cross-link both languages', async () => {
+  const product = await page('/iphone');
+  assert.ok(product.window.document.querySelector('a[href="/guide/en/quick-start"]'));
+  product.window.close();
+  const english = await page('/guide/en/quick-start');
+  const russian = await page('/guide/quick-start');
+  for (const [dom, locale] of [[english, 'en'], [russian, 'ru']]) {
+    const document = dom.window.document;
+    assert.equal(document.documentElement.lang, locale);
+    assert.equal(document.querySelector('link[hreflang="en"]').href, origin + '/guide/en/quick-start');
+    assert.equal(document.querySelector('link[hreflang="ru"]').href, origin + '/guide/quick-start');
+    dom.window.close();
+  }
 });
 
 test('RSS is valid localized XML and uses actual publication for retrospective articles',async()=>{

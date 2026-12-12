@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import type { Locale } from "./Locale";
 import { ThemeSelector } from "../Appearance";
+import { isEnglishOnlyPublicRoute } from "../SearchMetadata/routeLanguages";
 
 type NavKey = "product" | "iphone" | "mac" | "how" | "security" | "blog" | "pricing" | "support" | "account";
 
@@ -17,8 +18,8 @@ const navigation: Array<{ key: NavKey; href: string; en: string; ru: string }> =
 ];
 
 function localeHref(href: string, locale: Locale) {
-  if (locale === "en" || href.startsWith("/guide")) return href;
   const [path, hash] = href.split("#");
+  if (locale === "en" || path.startsWith("/guide") || isEnglishOnlyPublicRoute(path)) return href;
   return `${path || "/"}?lang=ru${hash ? `#${hash}` : ""}`;
 }
 

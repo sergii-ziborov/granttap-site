@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isEnglishOnlyPublicRoute } from "./app/SearchMetadata/routeLanguages";
 
 export function middleware(request: NextRequest) {
   const url = request.nextUrl;
@@ -7,8 +8,8 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL(url.pathname + url.search, "https://granttap.com"), 308);
   }
   const headers = new Headers(request.headers);
-  const englishOnly = url.pathname.startsWith("/agents/") || ["/project-mesh", "/grok-bot", "/apple-watch-coding-agents"].includes(url.pathname);
-  headers.set("x-granttap-locale", url.pathname.startsWith("/guide") || (!englishOnly && url.searchParams.get("lang") === "ru") ? "ru" : "en");
+  const englishOnly = isEnglishOnlyPublicRoute(url.pathname);
+  headers.set("x-granttap-locale", !url.pathname.startsWith("/guide/en/") && (url.pathname.startsWith("/guide") || (!englishOnly && url.searchParams.get("lang") === "ru")) ? "ru" : "en");
   return NextResponse.next({ request: { headers } });
 }
 

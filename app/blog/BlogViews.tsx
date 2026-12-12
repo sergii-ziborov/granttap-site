@@ -12,6 +12,11 @@ function blogHref(path: string, locale: BlogLocale) {
   return locale === "ru" ? `${path}?lang=ru` : path;
 }
 
+function PublishedDate({ article, locale }: { article: BlogArticle; locale: BlogLocale }) {
+  const date = articlePublicationDate(article);
+  return <time dateTime={date}>{locale === "ru" ? "Опубликовано" : "Published"} {date}</time>;
+}
+
 export function BlogIndex({ articles, locale }: { articles: BlogArticle[]; locale: BlogLocale }) {
   const first = articles[0];
   return <main className="blog-shell" lang={locale}>
@@ -25,7 +30,7 @@ export function BlogIndex({ articles, locale }: { articles: BlogArticle[]; local
       <a className="blog-feature-link" href={blogHref(`/blog/${first.slug}`, locale)}>
         <Image src={first.cover} alt="" width={1600} height={900} priority unoptimized />
         <span className="blog-feature-copy">
-          <small>{first[locale].category} · {first.date} · {first.minutes} {locale === "ru" ? "мин" : "min"}</small>
+          <small>{first[locale].category} · <PublishedDate article={first} locale={locale} /> · {first.minutes} {locale === "ru" ? "мин" : "min"}</small>
           <strong>{first[locale].title}</strong>
           <span>{first[locale].summary}</span>
           <b>{locale === "ru" ? "Читать статью ↗" : "Read the story ↗"}</b>
@@ -36,7 +41,7 @@ export function BlogIndex({ articles, locale }: { articles: BlogArticle[]; local
       <div className="blog-list-heading"><h2>{locale === "ru" ? "Все статьи" : "All stories"}</h2><span>{articles.length} {locale === "ru" ? "материалов" : "stories"}</span></div>
       <div className="blog-grid">{articles.map(article => <a className="blog-card" href={blogHref(`/blog/${article.slug}`, locale)} key={article.slug}>
         <span className="blog-card-image"><Image src={article.cover} alt="" width={800} height={450} unoptimized /></span>
-        <span className="blog-card-body"><small>{article[locale].category} · {article.date} · {article.minutes} {locale === "ru" ? "мин" : "min"}</small><strong>{article[locale].title}</strong><span>{article[locale].summary}</span><b className="blog-card-cta">{locale === "ru" ? "Читать" : "Read story"} ↗</b></span>
+        <span className="blog-card-body"><small>{article[locale].category} · <PublishedDate article={article} locale={locale} /> · {article.minutes} {locale === "ru" ? "мин" : "min"}</small><strong>{article[locale].title}</strong><span>{article[locale].summary}</span><b className="blog-card-cta">{locale === "ru" ? "Читать" : "Read story"} ↗</b></span>
       </a>)}</div>
     </section>
     <SiteFooter locale={locale} />
@@ -56,11 +61,11 @@ export function BlogArticleView({ article, articles, locale }: { article: BlogAr
           <li><a href={blogHref("/blog", locale)}>{locale === "ru" ? "Блог" : "Journal"}</a></li>
           <li aria-current="page">{t.title}</li>
         </ol></nav>
-        <p className="blog-eyebrow">{t.category} <span>·</span> <time dateTime={article.date}>{article.date}</time> <span>·</span> {article.minutes} {locale === "ru" ? "мин чтения" : "min read"}</p>
+        <p className="blog-eyebrow">{t.category} <span>·</span> <PublishedDate article={article} locale={locale} /> <span>·</span> {article.minutes} {locale === "ru" ? "мин чтения" : "min read"}</p>
         <h1>{t.title}</h1>
         <p className="blog-deck">{t.summary}</p>
       </div>
-      <p className="section-shell blog-byline"><a href={blogHref("/about", locale)}>GrantTap</a> · {locale === "ru" ? "Опубликовано" : "Published"} <time dateTime={articlePublicationDate(article)}>{articlePublicationDate(article)}</time>{articlePublicationDate(article) !== article.date && <span> · {locale === "ru" ? "Слот архива" : "Archive slot"}: {article.date}</span>}</p>
+      <p className="section-shell blog-byline"><a href={blogHref("/about", locale)}>GrantTap</a>{articlePublicationDate(article) !== article.date && <span> · {locale === "ru" ? "Слот архива" : "Archive slot"}: {article.date}</span>}</p>
       <figure className="blog-article-cover section-shell"><Image src={article.cover} alt={t.coverAlt ?? ""} width={1600} height={900} priority unoptimized />{article.generatedCover && <figcaption><strong className="blog-visual-label">{locale === "ru" ? "Иллюстрация" : "Editorial illustration"}</strong>{article.screenshot
         ? (locale === "ru" ? "Образ статьи создан специально для этого материала. Настоящие снимки GrantTap ниже имеют отдельные подписи." : "Created for this story. Actual GrantTap captures below are identified separately in their captions.")
         : (locale === "ru" ? "Сгенерированная иллюстрация к материалу. Она передаёт идею статьи и не является экраном приложения." : "AI-generated editorial illustration of the story's ideas, not an application screenshot.")}</figcaption>}</figure>
@@ -68,7 +73,7 @@ export function BlogArticleView({ article, articles, locale }: { article: BlogAr
         railLabel={locale === "ru" ? "Содержание статьи" : "Article contents"} rail={<>
         <p>{locale === "ru" ? "В статье" : "In this story"}</p>
         <nav>{t.sections.map((section, index) => <a href={`#article-section-${index + 1}`} key={section.heading}><span>{String(index + 1).padStart(2, "0")}</span>{section.heading}</a>)}</nav>
-        <small>{article.minutes} {locale === "ru" ? "мин чтения" : "min read"} · {article.date}</small>
+        <small>{article.minutes} {locale === "ru" ? "мин чтения" : "min read"}</small>
 
       </>}><div className="blog-prose">
         <aside className="blog-current-guide">
@@ -76,7 +81,7 @@ export function BlogArticleView({ article, articles, locale }: { article: BlogAr
           <p>{t.editorialNote || (locale === "ru"
             ? "Дата материала сохранена. Порядок работы с текущими интеграциями, Devices, входом, обновлениями и кэшем сверяйте с полным руководством. Исторические скриншоты сохраняют свои реальные версии."
             : "The article retains its editorial date. Consult the complete guide for current integrations, Devices, sign-in, updates and cache controls. Historical screenshots retain their actual versions.")}</p>
-          <Link href="/guide">{locale === "ru" ? "Полное руководство GrantTap ↗" : "Complete GrantTap guide (Russian) ↗"}</Link>
+          <Link href={locale === "ru" ? "/guide" : "/guide/en/quick-start"}>{locale === "ru" ? "Полное руководство GrantTap ↗" : "GrantTap setup guide ↗"}</Link>
         </aside>
         {t.intro.map(paragraph => <p className="blog-intro" key={paragraph}>{inlineStoryLinks(paragraph, locale)}</p>)}
         {t.graphic && <figure className="blog-graphic">
