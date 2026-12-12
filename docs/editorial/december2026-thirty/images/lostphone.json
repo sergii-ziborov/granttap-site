@@ -1,0 +1,41 @@
+[
+  {
+    "key": "lostphone-cover",
+    "article": "lost-iphone-revoke-coding-agent-access",
+    "destination": "public/blog/december2026-thirty/lostphone-cover.webp",
+    "subject": "a calm desk-like stone slab seen from a slight high angle: on its left, a shallow empty phone-shaped recess pressed into the matte surface where a phone usually rests, its rim traced by a faint orange line; on its right, an open miniature graphite laptop with a plain blank screen; behind them two small graphite workstation towers on low stone plinths keep glowing with tiny steady orange lights and are joined to the laptop by thin graphite threads. It stands for a lost phone, computers that keep working, and the owner responding calmly from a trusted laptop.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/lost-iphone-revoke-coding-agent-access/cover.png. Subject: a calm desk-like stone slab seen from a slight high angle: on its left, a shallow empty phone-shaped recess pressed into the matte surface where a phone usually rests, its rim traced by a faint orange line; on its right, an open miniature graphite laptop with a plain blank screen; behind them two small graphite workstation towers on low stone plinths keep glowing with tiny steady orange lights and are joined to the laptop by thin graphite threads. It stands for a lost phone, computers that keep working, and the owner responding calmly from a trusted laptop. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-12",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "fd11e2d1860a455efa345e0148d35318486d58d34d9f8c438ec43ff731fbe0f5",
+    "webpSha256": "fb313cf4e97cb7b74d9d15229724473be60e0c18d5a141856fdca484e466f44c"
+  },
+  {
+    "key": "lostphone-layers",
+    "article": "lost-iphone-revoke-coding-agent-access",
+    "destination": "public/blog/december2026-thirty/lostphone-layers.webp",
+    "subject": "a tall matte stone key board standing like a small wall, with three separate brass hooks at different heights holding three clearly different keys: a large heavy door key, a medium cabinet key and a tiny flat notebook key; the middle hook is empty and its key rests alone in a small shallow orange tray on the floor below, while the other two keys stay in place on their hooks. It stands for separate access layers and removing only the one key that belongs to a lost device.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/lost-iphone-revoke-coding-agent-access/layers.png. Subject: a tall matte stone key board standing like a small wall, with three separate brass hooks at different heights holding three clearly different keys: a large heavy door key, a medium cabinet key and a tiny flat notebook key; the middle hook is empty and its key rests alone in a small shallow orange tray on the floor below, while the other two keys stay in place on their hooks. It stands for separate access layers and removing only the one key that belongs to a lost device. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-12",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1672,
+    "height": 941,
+    "originalSha256": "321b8c4dc82ed6f20d57f4be4875bb0569409449b200c97f6e902be7914aeafb",
+    "webpSha256": "46db304cb4594fd5eaf4955d1bbc7c782e6cd558cea2017feff8e3fc92cb0013"
+  },
+  {
+    "key": "lostphone-recovery",
+    "article": "lost-iphone-revoke-coding-agent-access",
+    "destination": "public/blog/december2026-thirty/lostphone-recovery.webp",
+    "subject": "a new smartphone with a plain blank pale screen lying flat on a low stone tray in the foreground, beside a closed clean ivory notebook tied with a thin orange band; behind them a familiar small graphite desktop workstation miniature on a plinth, joined to the new phone by one thin glowing orange thread; to the side, a small separate stone dish holds a single old brass key set aside. It stands for a replacement phone connected again after the old one was removed, with a written recovery plan and a careful check.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/lost-iphone-revoke-coding-agent-access/recovery.png. Subject: a new smartphone with a plain blank pale screen lying flat on a low stone tray in the foreground, beside a closed clean ivory notebook tied with a thin orange band; behind them a familiar small graphite desktop workstation miniature on a plinth, joined to the new phone by one thin glowing orange thread; to the side, a small separate stone dish holds a single old brass key set aside. It stands for a replacement phone connected again after the old one was removed, with a written recovery plan and a careful check. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-12",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "869647626ac453d1cda54a9987f436a6e532fde669a9f9e2c41ee17b35389216",
+    "webpSha256": "da8504b1038bc21d2cfeaada270c2ebb90a8c63323be716082f9e2b6b89e9d54"
+  }
+]

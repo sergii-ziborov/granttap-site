@@ -1,0 +1,41 @@
+[
+  {
+    "key": "windows-cover",
+    "article": "windows-wsl-coding-agents-iphone",
+    "destination": "public/blog/december2026-thirty/windows-cover.webp",
+    "subject": "an architectural cutaway miniature of one large graphite desktop workstation tower, opened like a dollhouse section to reveal two separate rooms inside it divided by a thick stone wall: on the left a bright, tidy office room with a small ivory desk and neat shelves of folders, on the right a compact workshop room with a small dark workbench, a tool rack and a tiny cabinet; in the foreground a smartphone with a plain blank dark screen stands on a low round stone plinth, and a single thin bright orange thread runs from the phone into exactly one of the two rooms. It stands for one Windows PC that holds two distinct environments, with the phone connected deliberately to only one of them.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/windows-wsl-coding-agents-iphone/cover.png. Subject: an architectural cutaway miniature of one large graphite desktop workstation tower, opened like a dollhouse section to reveal two separate rooms inside it divided by a thick stone wall: on the left a bright, tidy office room with a small ivory desk and neat shelves of folders, on the right a compact workshop room with a small dark workbench, a tool rack and a tiny cabinet; in the foreground a smartphone with a plain blank dark screen stands on a low round stone plinth, and a single thin bright orange thread runs from the phone into exactly one of the two rooms. It stands for one Windows PC that holds two distinct environments, with the phone connected deliberately to only one of them. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-12",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "948de2320a851fac5c408210507a1d91179329c7f4316ecbf07ebf953072b7c7",
+    "webpSha256": "489b091f0b8c2cf60256557e8aadc1596b6c07b771814b0b4681cb9aabc6bf0d"
+  },
+  {
+    "key": "windows-route",
+    "article": "windows-wsl-coding-agents-iphone",
+    "destination": "public/blog/december2026-thirty/windows-route.webp",
+    "subject": "three long raised stone tracks run side by side across a sand-colored plain from a small graphite desktop computer miniature with a blank dark screen on the left toward a smartphone with a blank dark screen standing on a stone stand on the right; only the middle track is in use: a small ivory paper project folder with a bright orange tab rides on a tiny flat cart along it; the two outer tracks are empty, unlit graphite and clearly separate, never crossing or merging with the middle one. It stands for a project that travels between computer and phone along one chosen environment while the other environments stay apart.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/windows-wsl-coding-agents-iphone/route.png. Subject: three long raised stone tracks run side by side across a sand-colored plain from a small graphite desktop computer miniature with a blank dark screen on the left toward a smartphone with a blank dark screen standing on a stone stand on the right; only the middle track is in use: a small ivory paper project folder with a bright orange tab rides on a tiny flat cart along it; the two outer tracks are empty, unlit graphite and clearly separate, never crossing or merging with the middle one. It stands for a project that travels between computer and phone along one chosen environment while the other environments stay apart. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-12",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "f3ce73aff1242fcd2b2d80f5fbeb6286f0f8a03b1786be5f13a15e9db95c7dad",
+    "webpSha256": "e8333083a7156d33bbe8d6e55312e52a5521fbbdfd8f384ecb26f31f972b20da"
+  },
+  {
+    "key": "windows-restart",
+    "article": "windows-wsl-coding-agents-iphone",
+    "destination": "public/blog/december2026-thirty/windows-restart.webp",
+    "subject": "an architectural miniature of a quiet desk in low early-morning light falling through a tall narrow window, long soft shadows; on the desk a small graphite desktop computer with a dark blank screen and a small glowing orange power ring on its front; beside it a shallow clear glass tray holding one single small ivory card, like a clean sample workspace with one marker; a little further a smartphone with a blank dark screen on a stone stand, joined to the computer by one thin orange thread that has just been reconnected. It stands for checking, after a computer restart, that the background helper is running again and the phone reaches the right workspace.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/windows-wsl-coding-agents-iphone/restart.png. Subject: an architectural miniature of a quiet desk in low early-morning light falling through a tall narrow window, long soft shadows; on the desk a small graphite desktop computer with a dark blank screen and a small glowing orange power ring on its front; beside it a shallow clear glass tray holding one single small ivory card, like a clean sample workspace with one marker; a little further a smartphone with a blank dark screen on a stone stand, joined to the computer by one thin orange thread that has just been reconnected. It stands for checking, after a computer restart, that the background helper is running again and the phone reaches the right workspace. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-12",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "787aa0a8167b4816ee5e5ba83a625d11f76668d19e50ac58f35d4e6b5c2ba5c5",
+    "webpSha256": "e8d9f2814cb0339a9969dcb70285e5c8d6235d82d495bea6e105e5b841a771d2"
+  }
+]
