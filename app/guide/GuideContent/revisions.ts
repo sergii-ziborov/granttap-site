@@ -11,7 +11,8 @@ const revisions: ReadonlyArray<readonly [string, readonly string[]]> = [
   ["2026-11-30", ["quick-start", "pairing", "mac-app", "quotes", "members", "account-recovery", "licenses-and-purchases"]],
   ["2026-12-02", ["files-voice"]],
   ["2026-12-05", ["message-queue", "governance", "provider-sign-in", "updates"]],
-  ["2026-12-12", ["coverage", "installation", "limits", "providers"]],
+  ["2026-12-12", ["coverage", "installation"]],
+  ["2026-12-13", ["limits", "providers"]],
 ];
 
 export const guideOverviewUpdated = revisions.at(-1)![0];

@@ -51,7 +51,7 @@ test("server-renders one Personal product", async () => {
   assert.match(html, /Now on the App Store for iPhone and iPad/);
   assert.match(html, /What’s new in GrantTap\u00a01\.0\.12/);
   assert.match(html, /On the App Store · December 2, 2026/);
-  assert.match(html, /GrantTap MCP 0\.8\.243/);
+  assert.match(html, /GrantTap MCP 0\.8\.246/);
   assert.doesNotMatch(html, /GrantTap MCP 0\.8\.218|GrantTap\u00a01\.0\.9|Version 1\.0\.10 in App Review/);
   assert.match(html, /src="\/brand\/app-store-badge\.svg"/);
   assert.match(html, /Mac: GrantTap 1\.0\.10 is now on the Mac App Store, released on December 2, 2026, with Mac Local as a one-time purchase in the app\./);

@@ -4,6 +4,7 @@ import { capabilityRequirements, requirementText } from "../../ProductOffer";
 
 const path = "/agents/antigravity";
 const meshProject = capabilityRequirements.antigravityInMeshProject.mcp;
+const desktopCatalog = capabilityRequirements.antigravityDesktopCatalog.mcp;
 /** Google's CLI tutorial address answers with a permanent redirect to this page. */
 const installCli = "https://antigravity.google/docs/getting-started/?tab=cli";
 const copy = {
@@ -17,7 +18,7 @@ const copy = {
       { title: "Read progress and usage", text: "GrantTap keeps the visible conversation for tasks it starts and shows token usage when Antigravity reports it." },
     ],
     limits: [
-      "This Beta uses the installed agy CLI for text turns. Existing desktop and IDE conversations are outside its catalog.",
+      `GrantTap MCP ${desktopCatalog} or later shows local Antigravity App and IDE conversations and marks recent reported execution as working. Open these conversations in Antigravity to reply.`,
       "Native Antigravity permissions still apply. Phone approvals and attachments are outside this integration.",
       `In a Mesh Project, Antigravity needs GrantTap MCP ${meshProject} or later: until ${meshProject} it was refused in every Mesh Project. It is still refused where GrantTap cannot enforce the Project's rules on this route: the repository's or Project's restrictions, or a policy this computer has seen the Project governed by.`,
       "Google controls models, quotas and charges. A GrantTap subscription covers the GrantTap connection.",
@@ -35,7 +36,7 @@ const copy = {
       { title: "Следите за ходом и расходом", text: "GrantTap сохраняет видимую историю запущенных через него задач и показывает токены, которые сообщил Antigravity." },
     ],
     limits: [
-      "Beta использует установленный agy для текстовых ходов. Уже открытые разговоры приложения Antigravity и IDE остаются вне каталога.",
+      `GrantTap MCP ${desktopCatalog} или новее показывает локальные разговоры Antigravity App и IDE. Статус «Работает» появляется при недавнем событии выполнения. Чтобы ответить, откройте разговор в Antigravity.`,
       "Действуют разрешения Antigravity. Подтверждения инструментов с телефона и вложения пока недоступны.",
       `В проекте Mesh Antigravity требует GrantTap MCP ${meshProject} или новее: до ${meshProject} он отклонялся в любом проекте Mesh. Он по-прежнему отклоняется там, где GrantTap не может исполнить правила проекта на этом маршруте: ограничения репозитория или проекта либо политику, под которой этот компьютер видел проект.`,
       "Модели, квоты и их стоимость определяет Google. Подписка GrantTap оплачивает связь GrantTap.",

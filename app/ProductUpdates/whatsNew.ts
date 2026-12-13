@@ -53,13 +53,13 @@ const helperHighlights: Record<OfferLocale, string[]> = {
     "On Windows, sign-in, updates and chats sent from the phone start Claude Code, Codex and the other agents, and the helper updates itself there.",
     "If the computer runs out of memory, disk space or process slots before an agent starts, GrantTap explains the wait and retries the launch by itself; after 30 minutes without a final answer the computer reports the delay.",
     "A hook waits 110 seconds for your decision instead of 60, and a Claude chat continued from the phone keeps the permission mode chosen on the computer.",
-    "A Google Antigravity task in a repository of a Mesh Project starts instead of being refused, and a message to a chat whose folder was deleted continues in the closest folder that still exists.",
+    "Local Antigravity App and IDE conversations appear in the task catalog. GrantTap shows reported active execution and existing conversations can be opened in Antigravity to reply.",
   ],
   ru: [
     "На Windows вход, обновления и чаты, отправленные с телефона, запускают Claude Code, Codex и другие агенты, а помощник обновляется там сам.",
     "Если компьютеру не хватает памяти, места на диске или слотов процессов до запуска агента, GrantTap объясняет ожидание и сам повторяет запуск; через 30 минут без итогового ответа компьютер сообщает о задержке.",
     "Hook ждёт вашего решения 110 секунд вместо 60, а чат Claude, продолженный с телефона, сохраняет режим разрешений, выбранный на компьютере.",
-    "Задача Google Antigravity в репозитории проекта Mesh запускается, а не отклоняется, а сообщение в чат, чья папка удалена, продолжается в ближайшей существующей папке.",
+    "В каталоге появились локальные разговоры Antigravity App и IDE. GrantTap показывает подтверждённое выполнение. Чтобы ответить в существующем разговоре, откройте его в Antigravity.",
   ],
 };
 

@@ -35,7 +35,7 @@ type PublishedVersion = { version: string; publishedOn: string };
  * follows the Mac app's availability.
  */
 export const releaseAvailability = {
-  checkedOn: "2026-12-12",
+  checkedOn: "2026-12-13",
   ios: { state: "live" as StoreState, storeURL: appStoreListingURL as string | null, submittedOn: null as string | null,
     version: "1.0.12", publishedOn: "2026-12-08" as string | null, firstPublishedOn: "2026-11-13" as string | null,
     previous: { version: "1.0.11", publishedOn: "2026-12-02" } as PublishedVersion | null,
@@ -44,7 +44,7 @@ export const releaseAvailability = {
     version: "1.0.10", publishedOn: "2026-12-02" as string | null, firstPublishedOn: "2026-11-24" as string | null,
     previous: { version: "1.0.7", publishedOn: "2026-11-27" } as PublishedVersion | null,
     inReview: null as VersionInReview | null },
-  mcp: { channel: "npm", version: "0.8.243", publishedOn: "2026-12-11" },
+  mcp: { channel: "npm", version: "0.8.246", publishedOn: "2026-12-13" },
   managedPurchases: "live" as StoreState, macLocalPurchase: "live" as StoreState,
 } as const;
 
@@ -67,6 +67,7 @@ export const capabilityRequirements = {
   antigravity: { app: "1.0.12", appBuild: "353", mcp: "0.8.234", beta: true },
   /** Until MCP 0.8.243 the Antigravity route was refused in every Mesh Project (its adapter README). */
   antigravityInMeshProject: { app: "1.0.12", appBuild: "353", mcp: "0.8.243", beta: true },
+  antigravityDesktopCatalog: { app: "1.0.12", appBuild: "353", mcp: "0.8.246", beta: true },
 } as const satisfies Record<string, Requirement>;
 
 export type Capability = keyof typeof capabilityRequirements;

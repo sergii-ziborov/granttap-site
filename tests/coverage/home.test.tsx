@@ -61,7 +61,7 @@ test("the home page says GrantTap 1.0.12 and its previous release are on the App
   expect(within(news).getAllByRole("article")).toHaveLength(3);
   expect(within(news).getByText(/on the App Store since November 13, 2026\. Version 1\.0\.12 arrived on December 8, 2026/)).toBeTruthy();
   expect(within(news).getByRole("link", { name: "Download on the App Store" }).getAttribute("href")).toBe("https://apps.apple.com/app/id6809739366");
-  expect(within(news).getByRole("heading", { name: "GrantTap MCP 0.8.243" })).toBeTruthy();
+  expect(within(news).getByRole("heading", { name: "GrantTap MCP 0.8.246" })).toBeTruthy();
   expect(within(news).getByText("On npm for your computer")).toBeTruthy();
   expect(within(news).getByRole("link", { name: "See the full version history →" }).getAttribute("href")).toBe("/support#version-history");
   expect(within(news).getByText("On the App Store · December 2, 2026")).toBeTruthy();

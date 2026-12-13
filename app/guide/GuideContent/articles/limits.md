@@ -32,8 +32,9 @@ TestFlight — способ распространения Apple beta-сборк
 | «Токены по инструментам», Mesh → Skills, перестановка и правка сообщений очереди на компьютере (GrantTap 1.0.11 на телефоне) | 0.8.223 или новее |
 | Google Antigravity CLI, Beta (GrantTap 1.0.12, сборка 353 или новее, на телефоне) | 0.8.234 или новее |
 | Google Antigravity CLI в репозитории проекта Mesh | 0.8.243 или новее |
+| Разговоры Antigravity App и IDE в каталоге задач | 0.8.246 или новее |
 
-Текущий опубликованный в npm GrantTap MCP — 0.8.243 (11 декабря 2026). Как обновить компьютер, описано в [Обновлениях](/guide/updates) и [Devices](/guide/device-management#update-mcp).
+Текущий опубликованный в npm GrantTap MCP — 0.8.246 (13 декабря 2026). Как обновить компьютер, описано в [Обновлениях](/guide/updates) и [Devices](/guide/device-management#update-mcp).
 
 ## Разная глубина интеграций {#providers}
 
