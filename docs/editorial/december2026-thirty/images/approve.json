@@ -1,0 +1,41 @@
+[
+  {
+    "key": "approve-cover",
+    "article": "agent-approve-vs-granttap",
+    "destination": "public/blog/december2026-thirty/approve-cover.webp",
+    "subject": "two balanced, equally attractive miniature environments stand on two matching low round stone plinths side by side, separated by a narrow strip of sand: on the left plinth, a compact focused decision desk, a single small graphite lectern holding a neat row of three round tokens, one graphite, one pale stone and one bright orange, with a tiny smartwatch with a plain dark blank face resting at its foot; on the right plinth, slightly wider, a broader project workspace, three miniature desktop workstations with plain blank screens arranged in a shallow arc around a small shared stone table, joined to it by thin orange cords. It stands for a choice between a focused approvals tool and a wider workspace for projects that span several computers.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/agent-approve-vs-granttap/cover.png. Subject: two balanced, equally attractive miniature environments stand on two matching low round stone plinths side by side, separated by a narrow strip of sand: on the left plinth, a compact focused decision desk, a single small graphite lectern holding a neat row of three round tokens, one graphite, one pale stone and one bright orange, with a tiny smartwatch with a plain dark blank face resting at its foot; on the right plinth, slightly wider, a broader project workspace, three miniature desktop workstations with plain blank screens arranged in a shallow arc around a small shared stone table, joined to it by thin orange cords. It stands for a choice between a focused approvals tool and a wider workspace for projects that span several computers. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-13",
+    "tool": "OpenAI Codex CLI codex-cli 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1672,
+    "height": 941,
+    "originalSha256": "1e99a2627a3ad0f2b8a54dc75f846136a68276e1f980c63728a614c498bb869a",
+    "webpSha256": "1a33fc1c19df59de8bcfd7b886dbd9a027c94c41f506667d75c12cd5c3d834d6"
+  },
+  {
+    "key": "approve-doors",
+    "article": "agent-approve-vs-granttap",
+    "destination": "public/blog/december2026-thirty/approve-doors.webp",
+    "subject": "three distinct miniature doorways stand side by side in a row on a long low stone slab, seen from a slight angle: on the left an open arch of pale stone with soft light passing through, in the middle a half-open graphite door with one small glowing bright orange lamp mounted above it, on the right a closed solid graphite door; in front of the slab a single small sealed paper parcel sits on a tiny wooden cart, and three faint grooves in the sand fan out from the cart toward the three doorways. It stands for one agent action being routed to allow, to a person for review, or to deny.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/agent-approve-vs-granttap/doors.png. Subject: three distinct miniature doorways stand side by side in a row on a long low stone slab, seen from a slight angle: on the left an open arch of pale stone with soft light passing through, in the middle a half-open graphite door with one small glowing bright orange lamp mounted above it, on the right a closed solid graphite door; in front of the slab a single small sealed paper parcel sits on a tiny wooden cart, and three faint grooves in the sand fan out from the cart toward the three doorways. It stands for one agent action being routed to allow, to a person for review, or to deny. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-13",
+    "tool": "OpenAI Codex CLI codex-cli 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "3468766b28d3c7f71b6ace70a21746c57f608e34e48e9b24f45820b15038a9b6",
+    "webpSha256": "fcdbca3d86281ff26ffc6969aa93a758354e53da4bf9ba9957ceab4d3aa5802f"
+  },
+  {
+    "key": "approve-evening",
+    "article": "agent-approve-vs-granttap",
+    "destination": "public/blog/december2026-thirty/approve-evening.webp",
+    "subject": "a quiet evening still life in warm dusk light on a low stone desk: a small open laptop miniature with a plain softly glowing blank screen keeps working on the right; on the left a small smartwatch with a plain dark blank face lies on a round stone tray, with one bright orange bead resting beside it; between them stands a small glass hourglass whose sand has fully run into the lower bulb; long soft shadows stretch across the sand-coloured floor and a tall window opening behind shows a calm amber sky. It stands for one deliberate, timed decision taken away from the desk instead of a stream of constant alerts, and for a request that has waited past its window.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/agent-approve-vs-granttap/evening.png. Subject: a quiet evening still life in warm dusk light on a low stone desk: a small open laptop miniature with a plain softly glowing blank screen keeps working on the right; on the left a small smartwatch with a plain dark blank face lies on a round stone tray, with one bright orange bead resting beside it; between them stands a small glass hourglass whose sand has fully run into the lower bulb; long soft shadows stretch across the sand-coloured floor and a tall window opening behind shows a calm amber sky. It stands for one deliberate, timed decision taken away from the desk instead of a stream of constant alerts, and for a request that has waited past its window. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-13",
+    "tool": "OpenAI Codex CLI codex-cli 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "c4e2285453c672ff255fd9a1a21c0adf5362c4431a098d7a283a5e97baddf1b3",
+    "webpSha256": "01694e405c72ee2d01fd9ef4674d7dd90edfd22c56d7d53cad97feadcc4817ec"
+  }
+]

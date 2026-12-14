@@ -1,4 +1,4 @@
-import { decemberThirtyFirstBatch } from "./stories/december2026-thirty";
+import { decemberThirtyFirstBatch, decemberThirtySecondBatch } from "./stories/december2026-thirty";
 import { practicalFiveStories } from "./stories/practical2026-five";
 import { seoGuideStories } from "./stories/seo2026-guides";
 import { octoberNextFiveStories } from "./stories/october2026-next-five";
@@ -33,6 +33,7 @@ export type { BlogArticle, BlogLocale } from "./articleTypes";
 
 export const articles: BlogArticle[] = [
   ...decemberThirtyFirstBatch,
+  ...decemberThirtySecondBatch,
   ...decemberFiveStories,
   ...novemberAiStories,
   ...novemberReleaseStories,

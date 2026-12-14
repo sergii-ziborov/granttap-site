@@ -12,16 +12,28 @@ import lostphone from "../../../docs/editorial/december2026-thirty/images/lostph
 import notify from "../../../docs/editorial/december2026-thirty/images/notify.json";
 import watch from "../../../docs/editorial/december2026-thirty/images/watch.json";
 import windows from "../../../docs/editorial/december2026-thirty/images/windows.json";
+import approve from "../../../docs/editorial/december2026-thirty/images/approve.json";
+import ebusy from "../../../docs/editorial/december2026-thirty/images/ebusy.json";
+import recover from "../../../docs/editorial/december2026-thirty/images/recover.json";
+import relay from "../../../docs/editorial/december2026-thirty/images/relay.json";
+import remote from "../../../docs/editorial/december2026-thirty/images/remote.json";
+import { decemberThirtyFirstBatch, decemberThirtySecondBatch } from "../stories/december2026-thirty";
 
-const images = [...antigravity, ...lostphone, ...notify, ...watch, ...windows];
+const images = [...antigravity, ...lostphone, ...notify, ...watch, ...windows,
+  ...approve, ...ebusy, ...recover, ...relay, ...remote];
 const slugs = [...new Set(images.map(image => image.article))];
 const stories = articles.filter(article => slugs.includes(article.slug));
 const locales = ["en", "ru"] as const;
 const allSlugs = new Set(articles.map(article => article.slug));
 const guidePaths = new Set(guideCatalog.map(page => `/guide/${page.slug}`));
 
-it("publishes five bilingual stories without reusing existing editorial slots", () => {
-  expect(stories).toHaveLength(5);
+it("publishes ten bilingual stories in two releases without reusing existing editorial slots", () => {
+  expect(stories).toHaveLength(10);
+  for (const batch of [decemberThirtyFirstBatch, decemberThirtySecondBatch]) {
+    expect(batch).toHaveLength(5);
+    expect(new Set(batch.map(article => article.publishedOn)).size).toBe(1);
+  }
+  expect(decemberThirtyFirstBatch[0].publishedOn).not.toBe(decemberThirtySecondBatch[0].publishedOn);
   for (const article of stories) {
     expect(articles.filter(other => other.date === article.date)).toEqual([article]);
     expect(article.publishedOn).toBeDefined();
@@ -34,7 +46,7 @@ it("publishes five bilingual stories without reusing existing editorial slots", 
 });
 
 it("keeps the full editorial text and matching links in both languages", () => {
-  expect(stories).toHaveLength(5);
+  expect(stories).toHaveLength(10);
   for (const article of stories) {
     const localizedLinks = locales.map(locale => {
       const copy = article[locale];
@@ -58,9 +70,9 @@ it("keeps the full editorial text and matching links in both languages", () => {
   }
 });
 
-it("ships fifteen distinct generated illustrations with matching WebP hashes", () => {
-  expect(stories).toHaveLength(5);
-  expect(new Set(images.map(image => image.originalSha256)).size).toBe(15);
+it("ships thirty distinct generated illustrations with matching WebP hashes", () => {
+  expect(stories).toHaveLength(10);
+  expect(new Set(images.map(image => image.originalSha256)).size).toBe(30);
   for (const article of stories) {
     const paths = [article.cover, article.inlineIllustration, article.additionalIllustration];
     const provenance = images.filter(image => image.article === article.slug);

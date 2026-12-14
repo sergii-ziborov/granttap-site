@@ -1,0 +1,41 @@
+[
+  {
+    "key": "remote-cover",
+    "article": "claude-code-remote-control-vs-granttap",
+    "destination": "public/blog/december2026-thirty/remote-cover.webp",
+    "subject": "two separate calm scenes on one long sand-colored table, divided by generous empty space. On the left, a smartphone with a plain dark blank screen stands upright on a low round stone plinth, joined by a single thin glowing orange thread to one small graphite desktop workstation miniature with a blank dark monitor. On the right, an identical phone on its own plinth is joined by three thin orange threads to three different small workstation miniatures: a graphite desk with a blank monitor, a pale stone tower computer and a closed laptop resting on a stone block. It stands for one phone following a single session on one computer, compared with one phone coordinating several agents on several computers.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/claude-code-remote-control-vs-granttap/cover.png. Subject: two separate calm scenes on one long sand-colored table, divided by generous empty space. On the left, a smartphone with a plain dark blank screen stands upright on a low round stone plinth, joined by a single thin glowing orange thread to one small graphite desktop workstation miniature with a blank dark monitor. On the right, an identical phone on its own plinth is joined by three thin orange threads to three different small workstation miniatures: a graphite desk with a blank monitor, a pale stone tower computer and a closed laptop resting on a stone block. It stands for one phone following a single session on one computer, compared with one phone coordinating several agents on several computers. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-13",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "a58febf96eccde4a2a985d60259b966a3b37ab654ec7204c5ce2348374377acd",
+    "webpSha256": "2a100ed162bd1781859dc8967f44b80cbabe0a251e71129e59ed5a3d4da6d9f4"
+  },
+  {
+    "key": "remote-places",
+    "article": "claude-code-remote-control-vs-granttap",
+    "destination": "public/blog/december2026-thirty/remote-places.webp",
+    "subject": "a deep perspective scene: in the foreground a small personal desk miniature made of warm sand-colored paper with a blank dark monitor, a glowing orange desk lamp, a stone mug and a closed notebook; far away in the background, across an open expanse of pale sand, a cool grey stone hall with tall glass walls, behind which stand neat rows of identical graphite cabinets; a line of flat round stepping stones crosses the sand between the desk and the hall, with no arrows and no lines. Warm light falls on the desk, cool light on the distant hall. It stands for an agent session that runs on your own desk compared with one that runs in a managed computing room far away.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/claude-code-remote-control-vs-granttap/places.png. Subject: a deep perspective scene: in the foreground a small personal desk miniature made of warm sand-colored paper with a blank dark monitor, a glowing orange desk lamp, a stone mug and a closed notebook; far away in the background, across an open expanse of pale sand, a cool grey stone hall with tall glass walls, behind which stand neat rows of identical graphite cabinets; a line of flat round stepping stones crosses the sand between the desk and the hall, with no arrows and no lines. Warm light falls on the desk, cool light on the distant hall. It stands for an agent session that runs on your own desk compared with one that runs in a managed computing room far away. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-13",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "332079f4e7d26ba067d5855bf2a1fc2faf127f64ea1cdbf0ce8752db3128e4dc",
+    "webpSha256": "ed64888bafb65770f9aca97cb0ecb248dfa619cda50ec2735285d64f70be58c7"
+  },
+  {
+    "key": "remote-away",
+    "article": "claude-code-remote-control-vs-granttap",
+    "destination": "public/blog/december2026-thirty/remote-away.webp",
+    "subject": "two parallel miniature scenes side by side. On the left, a miniature train compartment of matte graphite and sand paper with a window showing soft blurred hills; on its small fold-out table lies a smartphone with a plain dark blank screen and one small glowing orange dot at its edge. On the right, separated by a clean gap, a tidy home desk at dusk with a workstation whose blank monitor glows softly, a small orange lamp switched on and a stone coaster; the computer is clearly awake. It stands for a decision taken on the move while the work keeps running on a computer that stays awake at home.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/claude-code-remote-control-vs-granttap/away.png. Subject: two parallel miniature scenes side by side. On the left, a miniature train compartment of matte graphite and sand paper with a window showing soft blurred hills; on its small fold-out table lies a smartphone with a plain dark blank screen and one small glowing orange dot at its edge. On the right, separated by a clean gap, a tidy home desk at dusk with a workstation whose blank monitor glows softly, a small orange lamp switched on and a stone coaster; the computer is clearly awake. It stands for a decision taken on the move while the work keeps running on a computer that stays awake at home. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-13",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1672,
+    "height": 941,
+    "originalSha256": "6a6c78e6707a80877db291e13b77b9fd04cc094da0e070122e1702f2f00327ef",
+    "webpSha256": "fc241da8f3409ad7bae408f4b4b21f07e9c16dcbc34848414f59d2a54d9b04a1"
+  }
+]

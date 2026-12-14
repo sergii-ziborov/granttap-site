@@ -1,0 +1,41 @@
+[
+  {
+    "key": "recover-cover",
+    "article": "recover-unwanted-coding-agent-edits-git",
+    "destination": "public/blog/december2026-thirty/recover-cover.webp",
+    "subject": "a long row of blank ivory paper panels stands upright like a folding screen across a low sand-coloured table; one panel in the middle has a clean rectangular piece missing, and the matching paper piece hangs just above the gap from a thin graphite miniature crane arm, about to be set back exactly into place; the neighbouring panels carry small bright orange paper flags and folded corners that stay untouched. It stands for restoring one damaged part of a project while the person's own nearby changes stay exactly where they are.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/recover-unwanted-coding-agent-edits-git/cover.png. Subject: a long row of blank ivory paper panels stands upright like a folding screen across a low sand-coloured table; one panel in the middle has a clean rectangular piece missing, and the matching paper piece hangs just above the gap from a thin graphite miniature crane arm, about to be set back exactly into place; the neighbouring panels carry small bright orange paper flags and folded corners that stay untouched. It stands for restoring one damaged part of a project while the person's own nearby changes stay exactly where they are. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-13",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "e85abb1e2860d9ab5c4f30b83036c34d94f091b7d69480ad051851f5ca377d64",
+    "webpSha256": "36e05e060e39d80ad07b31dc0c0f8c51c661a9bdf959550ecfda6b1bfd8e885b"
+  },
+  {
+    "key": "recover-history",
+    "article": "recover-unwanted-coding-agent-edits-git",
+    "destination": "public/blog/december2026-thirty/recover-history.webp",
+    "subject": "a miniature branching track of pale wooden rails crosses a sand surface, one main line with two gentle side branches; small identical closed stone boxes sit at regular stops along the rails, while one box lies tilted off the rails in the sand; a large round magnifying lens on a slim graphite stand with an orange rim hovers over one particular stop near the beginning of the main line. It stands for looking back along saved history and choosing one known good point to restore from, not a technical diagram.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/recover-unwanted-coding-agent-edits-git/history.png. Subject: a miniature branching track of pale wooden rails crosses a sand surface, one main line with two gentle side branches; small identical closed stone boxes sit at regular stops along the rails, while one box lies tilted off the rails in the sand; a large round magnifying lens on a slim graphite stand with an orange rim hovers over one particular stop near the beginning of the main line. It stands for looking back along saved history and choosing one known good point to restore from, not a technical diagram. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-13",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "24f8d2350ba40bb09ae4d33f2c6be829ba53c18ab43360f2d0a6f0f7de41116e",
+    "webpSha256": "b6b154490def18132ea103dbd991931d1bb7f7ee5cf29680a4c4fad32952317e"
+  },
+  {
+    "key": "recover-bench",
+    "article": "recover-unwanted-coding-agent-edits-git",
+    "destination": "public/blog/december2026-thirty/recover-bench.webp",
+    "subject": "a small graphite workbench seen from a slight angle: on its left a shallow stone tray holds one cube-shaped module that has just been lifted out of a miniature stone building and set back square; on its right, behind a low clear glass partition, a separate cluster of bright orange blocks rests safely under a small glass dome; in the sand in front of the bench lies an empty faint outline where a block once stood and left nothing behind. It stands for repairing one part while another person's work stays separated, and for the limit that something never saved cannot be brought back.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/recover-unwanted-coding-agent-edits-git/bench.png. Subject: a small graphite workbench seen from a slight angle: on its left a shallow stone tray holds one cube-shaped module that has just been lifted out of a miniature stone building and set back square; on its right, behind a low clear glass partition, a separate cluster of bright orange blocks rests safely under a small glass dome; in the sand in front of the bench lies an empty faint outline where a block once stood and left nothing behind. It stands for repairing one part while another person's work stays separated, and for the limit that something never saved cannot be brought back. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-13",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "1a3003f1a06980743f094599486344c5aae6045572001a81dc5eaa28dd72b549",
+    "webpSha256": "c05fd500a884aeb35201424792bd120877ea11116d87f060f25f7ec395f87540"
+  }
+]

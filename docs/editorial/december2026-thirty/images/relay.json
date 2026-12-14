@@ -1,0 +1,41 @@
+[
+  {
+    "key": "relay-cover",
+    "article": "self-hosted-granttap-relay-operations",
+    "destination": "public/blog/december2026-thirty/relay-cover.webp",
+    "subject": "in the center, a small graphite server cabinet miniature stands on a raised square stone plinth under a simple open paper canopy, one small bright orange indicator light glowing on its front; on the left, on a low plinth, a closed graphite laptop; on the right, on another low plinth, a smartphone with a plain dark blank screen lying face-up; a thin continuous graphite rail runs from the laptop through the cabinet to the phone; at the foot of the cabinet sits a small open tray of tidy maintenance tools, a tiny wrench, a spare fuse and a small orange oil can. It stands for a privately run relay between a computer and a phone that its owner keeps up.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/self-hosted-granttap-relay-operations/cover.png. Subject: in the center, a small graphite server cabinet miniature stands on a raised square stone plinth under a simple open paper canopy, one small bright orange indicator light glowing on its front; on the left, on a low plinth, a closed graphite laptop; on the right, on another low plinth, a smartphone with a plain dark blank screen lying face-up; a thin continuous graphite rail runs from the laptop through the cabinet to the phone; at the foot of the cabinet sits a small open tray of tidy maintenance tools, a tiny wrench, a spare fuse and a small orange oil can. It stands for a privately run relay between a computer and a phone that its owner keeps up. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-13",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "9ee759b6f0fa3a3b63af2692530d7e2b0141552e7461b1fe32bfb3fe38843842",
+    "webpSha256": "fa70cde42a2e10de3db93d1546965135802a8fc4fb65849c9a95b4887df7803c"
+  },
+  {
+    "key": "relay-backup",
+    "article": "self-hosted-granttap-relay-operations",
+    "destination": "public/blog/december2026-thirty/relay-backup.webp",
+    "subject": "on the left, a small graphite server cabinet miniature on a stone plinth keeps running, a small orange indicator light glowing on its front; on the right, a low open stone shelf holds a neat row of identical small sealed graphite boxes with plain unmarked faces, and a new box with a thin bright orange edge is being slid into the next empty slot by a small mechanical paper arm; a thin paper ribbon runs from the cabinet to the new box; the oldest box at the far end of the row tips gently off the shelf onto the sand. It stands for an online copy of a live database taken while the service keeps working, with old copies retired after a fixed period.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/self-hosted-granttap-relay-operations/backup.png. Subject: on the left, a small graphite server cabinet miniature on a stone plinth keeps running, a small orange indicator light glowing on its front; on the right, a low open stone shelf holds a neat row of identical small sealed graphite boxes with plain unmarked faces, and a new box with a thin bright orange edge is being slid into the next empty slot by a small mechanical paper arm; a thin paper ribbon runs from the cabinet to the new box; the oldest box at the far end of the row tips gently off the shelf onto the sand. It stands for an online copy of a live database taken while the service keeps working, with old copies retired after a fixed period. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-13",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "170fb5e317e7895a760127871811bd3e23e7ec12d1108231330475ec45c89c24",
+    "webpSha256": "10901434aed56b440576bf067e954268d3190976d1a871b8175a8a2b4589b01a"
+  },
+  {
+    "key": "relay-restore",
+    "article": "self-hosted-granttap-relay-operations",
+    "destination": "public/blog/december2026-thirty/relay-restore.webp",
+    "subject": "seen from a high three-quarter angle: in the foreground, a sturdy sealed storage box made of stone and paper stands open, its lid leaning beside it, and small graphite modules from inside are laid out in a neat grid on the sand; behind it, a fresh graphite server cabinet miniature is being reassembled on a clean stone plinth, half its modules already in place and its orange indicator just lit; to one side stands an empty, dusty plinth with only a faint square outline where an old cabinet used to be; on a separate plinth at the right edge a smartphone with a plain dark blank screen holds a small bright orange key that stays with it, outside the box. It stands for rebuilding a relay from a stored backup after an outage, while the keys stay on the owner's devices.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/self-hosted-granttap-relay-operations/restore.png. Subject: seen from a high three-quarter angle: in the foreground, a sturdy sealed storage box made of stone and paper stands open, its lid leaning beside it, and small graphite modules from inside are laid out in a neat grid on the sand; behind it, a fresh graphite server cabinet miniature is being reassembled on a clean stone plinth, half its modules already in place and its orange indicator just lit; to one side stands an empty, dusty plinth with only a faint square outline where an old cabinet used to be; on a separate plinth at the right edge a smartphone with a plain dark blank screen holds a small bright orange key that stays with it, outside the box. It stands for rebuilding a relay from a stored backup after an outage, while the keys stay on the owner's devices. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-13",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "09c1d6c63378e8fef0834c3df8ae3b83498007416216faf9f51ac5547846b8e5",
+    "webpSha256": "28888c6a96fac0fc361cd1eafa5e24ca90cbcca8a49ad27fc939edbbcd4ed439"
+  }
+]

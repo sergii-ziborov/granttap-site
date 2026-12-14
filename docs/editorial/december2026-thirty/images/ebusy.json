@@ -1,0 +1,41 @@
+[
+  {
+    "key": "ebusy-cover",
+    "article": "granttap-windows-npm-ebusy-update",
+    "destination": "public/blog/december2026-thirty/ebusy-cover.webp",
+    "subject": "a calm architectural miniature of a small graphite desktop workstation on a sand-colored stone platform; in front of it a sealed ivory package box sits on a low round stone plinth, held gently but firmly at its side by a small graphite mechanical clamp whose arm leads back to a compact running gear mechanism with one softly glowing orange indicator light; a large round magnifying lens on a slim stand is placed beside the clamp, aimed at the clamp's hinge rather than at the box. It stands for a software package that cannot be replaced while a running process still holds it, and for identifying that holder before moving anything.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/granttap-windows-npm-ebusy-update/cover.png. Subject: a calm architectural miniature of a small graphite desktop workstation on a sand-colored stone platform; in front of it a sealed ivory package box sits on a low round stone plinth, held gently but firmly at its side by a small graphite mechanical clamp whose arm leads back to a compact running gear mechanism with one softly glowing orange indicator light; a large round magnifying lens on a slim stand is placed beside the clamp, aimed at the clamp's hinge rather than at the box. It stands for a software package that cannot be replaced while a running process still holds it, and for identifying that holder before moving anything. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-13",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "9d246eb850e0b69ac2c7fe469566b76d4786622ebd65354b32a724b2dc88cdf4",
+    "webpSha256": "c09636d430dc8770734fe8a50ad2947f369173591f6b5e5f0a443380d52837d7"
+  },
+  {
+    "key": "ebusy-holder",
+    "article": "granttap-windows-npm-ebusy-update",
+    "destination": "public/blog/december2026-thirty/ebusy-holder.webp",
+    "subject": "seen from slightly above, a wide sand-colored tabletop covered with many small graphite and stone gears of different sizes standing still in loose rows; on the left a closed ivory folder with a tiny brass padlock rests on a stone block, and a single thin bright orange thread runs from the folder across the table to exactly one gear far to the right, which turns and glows faintly orange; a large round magnifying glass on a slim stand hovers over that one gear, while every other gear stays untouched and grey. It stands for tracing a locked folder to the one process that holds it, among many processes that have nothing to do with it.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/granttap-windows-npm-ebusy-update/holder.png. Subject: seen from slightly above, a wide sand-colored tabletop covered with many small graphite and stone gears of different sizes standing still in loose rows; on the left a closed ivory folder with a tiny brass padlock rests on a stone block, and a single thin bright orange thread runs from the folder across the table to exactly one gear far to the right, which turns and glows faintly orange; a large round magnifying glass on a slim stand hovers over that one gear, while every other gear stays untouched and grey. It stands for tracing a locked folder to the one process that holds it, among many processes that have nothing to do with it. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-13",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "32ff35cad30aba50dcdc3a4065c11f72d3f559cb07667c97c1dfa7a13642c291",
+    "webpSha256": "e462e67532e5eb1f236f974def4b1dd00e1ffb2a2451e0bd49efa4530fb9f80d"
+  },
+  {
+    "key": "ebusy-swap",
+    "article": "granttap-windows-npm-ebusy-update",
+    "destination": "public/blog/december2026-thirty/ebusy-swap.webp",
+    "subject": "a short stone conveyor belt standing still, with a small graphite stop lever lowered at its start; above the belt a slim graphite gantry crane lifts a worn, slightly faded sand-colored package box away, while a crisp new ivory package box sealed with a single bright orange band waits on the belt in the exact spot the old one occupied; at the end of the belt stands one small graphite desktop workstation whose round power ring is dim, waiting to resume. It stands for pausing only the related process, swapping the old installed package for the new one, and then letting the computer resume.",
+    "prompt": "Use your built-in image generation tool to create one wide 16:9 landscape editorial illustration and save it as a PNG at /tmp/site-art/granttap-windows-npm-ebusy-update/swap.png. Subject: a short stone conveyor belt standing still, with a small graphite stop lever lowered at its start; above the belt a slim graphite gantry crane lifts a worn, slightly faded sand-colored package box away, while a crisp new ivory package box sealed with a single bright orange band waits on the belt in the exact spot the old one occupied; at the end of the belt stands one small graphite desktop workstation whose round power ring is dim, waiting to resume. It stands for pausing only the related process, swapping the old installed package for the new one, and then letting the computer resume. Style: tactile matte paper and softly lit architectural 3D miniature, warm ivory and sand background, graphite and stone forms, restrained bright orange accents, precise soft shadows, calm premium magazine composition with generous empty space. Conceptual illustration, not an app screenshot. Absolutely no text, no letters, no numbers, no code, no logos, no brand marks, no QR codes, no watermark, no people, no hands, no faces. Do not draw it with code; use the image generation tool, then copy or move the generated file to that exact path. Reply with the saved path only.",
+    "generatedOn": "2026-12-13",
+    "tool": "OpenAI Codex CLI 0.167.0 headless codex exec with its built-in image generation tool",
+    "width": 1664,
+    "height": 936,
+    "originalSha256": "9f60fe92264bcd516f175f7aac158a41f9b321dd3b713d1b403e7c89588a7015",
+    "webpSha256": "902c8e02c97352af6606c2e6c0cb4ce3f98d21d5530aba6a4dd434717d00e223"
+  }
+]
