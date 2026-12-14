@@ -47,7 +47,7 @@ describe("what's new", () => {
       expect(versionHistory(locale).links![0].href).toContain(helperRelease.version);
     }
     expect(releaseAvailability.ios).toMatchObject({ version: "1.0.12", publishedOn: "2026-12-08", firstPublishedOn: "2026-11-13", inReview: null });
-    expect(helperRelease.version).toBe("0.8.246");
+    expect(helperRelease.version).toBe("0.8.247");
     expect(releaseAvailability.mac).toMatchObject({ state: "live", version: "1.0.10", publishedOn: "2026-12-02", firstPublishedOn: "2026-11-24", inReview: null });
     expect(releaseAvailability.macLocalPurchase).toBe("live");
   });

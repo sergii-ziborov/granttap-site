@@ -34,7 +34,7 @@ TestFlight — способ распространения Apple beta-сборк
 | Google Antigravity CLI в репозитории проекта Mesh | 0.8.243 или новее |
 | Разговоры Antigravity App и IDE в каталоге задач | 0.8.246 или новее |
 
-Текущий опубликованный в npm GrantTap MCP — 0.8.246 (13 декабря 2026). Как обновить компьютер, описано в [Обновлениях](/guide/updates) и [Devices](/guide/device-management#update-mcp).
+Текущий опубликованный в npm GrantTap MCP — 0.8.247 (14 декабря 2026). Как обновить компьютер, описано в [Обновлениях](/guide/updates) и [Devices](/guide/device-management#update-mcp).
 
 ## Разная глубина интеграций {#providers}
 
