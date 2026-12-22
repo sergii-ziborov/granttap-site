@@ -22,7 +22,7 @@ export async function authorizeAccountControl(request: Request, services: Contro
   try { await reconcileSubscription(ledger, services.billing.receipts, accountId); }
   catch { return json(503, { error: "Subscription confirmation is temporarily unavailable." }); }
   const entitlement = await ledger.entitlement(accountId);
-  if (!entitlement) return json(403, { error: "An active GrantTap subscription or official test access is required." });
+  if (!entitlement) return json(403, { error: "The GrantTap app's App Store purchase or official test access is required." });
   return { accountId, entitlement };
 }
 

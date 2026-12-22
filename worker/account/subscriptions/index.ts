@@ -4,12 +4,17 @@ import { SubscriptionRetention } from "../subscription-retention";
 import { launchOffer } from "../../../app/ProductOffer";
 import { REVIEW_ACCESS_LEASE, reviewAccess, type ReviewAccess } from "../review-access";
 import { aliasTarget } from "../merge";
+import { AppPurchases, LIFETIME } from "../app-purchases";
 
 const products: Record<string, number> = Object.fromEntries(
   launchOffer.plans.map(plan => [plan.productId, plan.computers]));
 type Environment = "production" | "sandbox";
-/** `beta` is an operator's tester grant or the App Review account; `review` marks the latter. */
-type Entitlement = { source: "beta" | "subscription"; limit: number; expiresAt: number;
+/**
+ * `purchase` is the paid app's verified App Store transaction. `subscription` is a plan bought before GrantTap
+ * became a paid download; its `limit` is reported for builds up to 396 but no longer enforced. `beta` is an
+ * operator's tester grant or the App Review account; `review` marks the latter.
+ */
+type Entitlement = { source: "beta" | "subscription" | "purchase"; limit: number | null; expiresAt: number;
   revision: number; productId?: string; isTrial?: boolean; environment?: Environment; review?: true };
 type ReceiptRow = { seat_limit: number; expires_at: number; signed_date: number; revoked: number;
   product_id: string; is_trial: number };
@@ -103,13 +108,18 @@ export class ManagedSubscriptions {
     return receipts.results.find(receipt => products[receipt.product_id] === receipt.seat_limit) ?? null;
   }
 
-  /** A production plan wins, then a sandbox plan, then an operator's tester grant, then App Review access. */
+  /**
+   * A production plan wins, then a sandbox plan (both keep builds up to 396 reading their grant), then the paid
+   * app's purchase, then an operator's tester grant, then App Review access.
+   */
   async entitlement(accountId: string): Promise<Entitlement | null> {
     for (const environment of ["production", "sandbox"] as const) {
       const receipt = await this.activeReceipt(environment, accountId);
       if (receipt) return { source: "subscription", limit: receipt.seat_limit, expiresAt: receipt.expires_at,
         revision: receipt.signed_date, productId: receipt.product_id, isTrial: receipt.is_trial === 1, environment };
     }
+    const purchase = await new AppPurchases(this.db, this.now).held(accountId);
+    if (purchase) return { source: "purchase", limit: null, expiresAt: LIFETIME, revision: purchase.revision };
     const beta = await this.db.prepare(`SELECT expires_at FROM account_beta_relay_grants
       WHERE account_id=? AND expires_at>? AND revoked_at IS NULL`)
       .bind(accountId, this.now()).first<{ expires_at: number }>();
@@ -120,33 +130,39 @@ export class ManagedSubscriptions {
     return null;
   }
 
+  /**
+   * Admits any number of the account's computers while a right holds. A computer the owner turned off stays off
+   * until they turn it on again (`explicitEnable`).
+   */
   async admit(accountId: string, computerId: string, explicitEnable = false): Promise<Entitlement | null> {
     if (!COMPUTER.test(computerId)) return null;
     const right = await this.entitlement(accountId);
     if (!right) return null;
     const now = this.now();
-    // The same statement checks that a stored right still holds; App Review access is the server's own list.
-    const current = right.review ? "1" : right.source === "beta"
+    const current = this.stillHeld(right, accountId, now);
+    const expiry = Math.min(right.expiresAt, now + 5 * 60_000);
+    const result = await this.db.prepare(`
+      INSERT INTO managed_computers(computer_id,account_id,expires_at)
+      SELECT ?,?,? WHERE ${current.sql}
+        AND (?=1 OR NOT EXISTS(SELECT 1 FROM managed_computers
+          WHERE computer_id=? AND account_id=? AND revoked_at IS NOT NULL))
+      ON CONFLICT(computer_id) DO UPDATE SET expires_at=excluded.expires_at,revoked_at=NULL
+        WHERE managed_computers.account_id=excluded.account_id
+    `).bind(computerId, accountId, expiry, ...current.values, explicitEnable ? 1 : 0, computerId, accountId).run();
+    return result.meta.changes === 1 ? { ...right, expiresAt: expiry } : null;
+  }
+
+  /** The same statement checks that a stored right still holds; App Review access is the server's own list. */
+  private stillHeld(right: Entitlement, accountId: string, now: number): { sql: string; values: unknown[] } {
+    if (right.review) return { sql: "1", values: [] };
+    if (right.source === "purchase") return { sql: `EXISTS(SELECT 1 FROM account_app_purchases
+      WHERE account_id=? AND recorded_at=? AND revoked_at IS NULL)`, values: [accountId, right.revision] };
+    return { sql: right.source === "beta"
       ? `EXISTS(SELECT 1 FROM account_beta_relay_grants WHERE account_id=? AND expires_at=?
           AND revoked_at IS NULL AND expires_at>?)`
       : `EXISTS(SELECT 1 FROM ${tables[right.environment ?? "production"]}
-          WHERE account_id=? AND signed_date=? AND revoked=0 AND expires_at>?)`;
-    const expiry = Math.min(right.expiresAt, now + 5 * 60_000);
-    // The count and insertion share one SQLite statement; two last-slot requests cannot both win.
-    const result = await this.db.prepare(`
-      INSERT INTO managed_computers(computer_id,account_id,expires_at)
-      SELECT ?,?,? WHERE ${current}
-        AND (?=1 OR NOT EXISTS(SELECT 1 FROM managed_computers
-          WHERE computer_id=? AND account_id=? AND revoked_at IS NOT NULL)) AND (
-        (SELECT COUNT(*) FROM managed_computers WHERE account_id=? AND revoked_at IS NULL)<?
-        OR ? IN (SELECT computer_id FROM managed_computers WHERE account_id=? AND revoked_at IS NULL
-          ORDER BY position LIMIT ?))
-      ON CONFLICT(computer_id) DO UPDATE SET expires_at=excluded.expires_at,revoked_at=NULL
-        WHERE managed_computers.account_id=excluded.account_id
-    `).bind(computerId, accountId, expiry, ...right.review ? [] : [accountId, right.revision, now],
-      explicitEnable ? 1 : 0, computerId, accountId,
-      accountId, right.limit, computerId, accountId, right.limit).run();
-    return result.meta.changes === 1 ? { ...right, expiresAt: expiry } : null;
+          WHERE account_id=? AND signed_date=? AND revoked=0 AND expires_at>?)`,
+    values: [accountId, right.revision, now] };
   }
 
   async release(accountId: string, computerId: string): Promise<boolean> {

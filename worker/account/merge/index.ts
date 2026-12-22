@@ -23,11 +23,12 @@ export function nothingElseHeld(accountId: string, only: OnlyDevice = {}, now = 
       AND NOT EXISTS(SELECT 1 FROM sessions WHERE account_id=? AND expires_at>? AND token_hash<>?)
       AND NOT EXISTS(SELECT 1 FROM account_subscriptions WHERE account_id=?)
       AND NOT EXISTS(SELECT 1 FROM account_sandbox_subscriptions WHERE account_id=?)
+      AND NOT EXISTS(SELECT 1 FROM account_app_purchases WHERE account_id=?)
       AND NOT EXISTS(SELECT 1 FROM account_beta_relay_grants WHERE account_id=?)
       AND NOT EXISTS(SELECT 1 FROM account_login_tokens WHERE account_id=?)
       AND NOT EXISTS(SELECT 1 FROM account_web_keys WHERE account_id=?)`,
   values: [accountId, only.machineId ?? "", accountId, now, only.sessionHash ?? "", accountId, accountId, accountId,
-    accountId, accountId] };
+    accountId, accountId, accountId] };
 }
 
 /** `nothingElseHeld` as it stands now, for the decision; the write checks it again. */
@@ -131,6 +132,7 @@ function mergeStatements(db: D1Database, from: string, into: string, now: number
       position=position+(SELECT COALESCE(MAX(position),0) FROM managed_computers) WHERE account_id=?`, into, from),
     move("account_subscriptions"),
     move("account_sandbox_subscriptions"),
+    move("account_app_purchases"),
     move("account_testflight_transactions"),
     // One tester grant per account: the one that is active and lasts longer wins.
     run(`DELETE FROM account_beta_relay_grants WHERE account_id=? AND EXISTS(SELECT 1 FROM account_beta_relay_grants f

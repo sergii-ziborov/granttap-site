@@ -7,6 +7,7 @@ import { routeMachineApi } from "./machine-api";
 import { AccountBetaRelay } from "./beta-relay";
 import { AccountDeviceInvites, routeDeviceInvites } from "./device-invites";
 import { routeManagedSubscriptions, type ManagedBilling } from "./subscriptions/api";
+import { routeAppPurchases } from "./app-purchases/api";
 import { routeControlAccess } from "./control-access";
 import { routePasswordAccess } from "./password-access";
 import { routeLoginTokens } from "./login-tokens";
@@ -112,6 +113,7 @@ export async function handleAccountApi(request: Request, db: D1Database,
     ?? await routeBrowserTokenAccess(request, db, auth)
     ?? await routeLoginTokens(request, db, auth)
     ?? await routeControlAccess(request, { db, auth, billing })
+    ?? await routeAppPurchases(request, { db, auth, receipts: billing?.receipts })
     ?? await routeManagedSubscriptions(request, { db, auth, machines, billing })
     // Before the machine API, which would read `machines/automatic` as a signed-in account's computer.
     ?? await routeAutomaticAccounts(request, { db, auth, machines, storageSecret })

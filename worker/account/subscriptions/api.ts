@@ -69,8 +69,9 @@ export async function routeManagedSubscriptions(request: Request,
       // The runtime reads `code` to tell a computer with no plan from one its plan does not cover.
       return await ledger.entitlement(identity.accountId)
         ? json(403, { code: "seat_limit",
-          error: "The plan's computer limit is reached, or this computer was turned off in the account's computer list." })
-        : json(403, { code: "no_subscription", error: "This GrantTap account has no active subscription for the relay." });
+          error: "This computer was turned off in the account's computer list." })
+        : json(403, { code: "no_subscription",
+          error: "This GrantTap account has no App Store purchase or grant for the relay yet. Open GrantTap on your iPhone or Mac signed in to this account." });
     }
     if (!await new AccountMachineEndpoints(services.db).publish(identity, body.room, body.publicKey)) {
       return json(403, { error: "Computer access was revoked." });

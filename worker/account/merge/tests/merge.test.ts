@@ -35,6 +35,8 @@ async function fullAccount(f: ReturnType<typeof mergeFixture>, into: string) {
   f.sql("INSERT INTO subscription_retention_grants(account_id,product_id,nonce,signed_at,expires_at) VALUES(?,'p','n',0,0)", from);
   f.sql("INSERT INTO subscription_cancellation_feedback(account_id,feedback_id,reason,encrypted_comment,created_at) VALUES(?,'f','other','x',0)", from);
   f.sql("INSERT INTO account_testflight_transactions(app_transaction_id,account_id,expires_at) VALUES('apple',?,0)", from);
+  f.sql(`INSERT INTO account_app_purchases(app_transaction_id,account_id,original_purchase_date,receipt_created_at,recorded_at)
+    VALUES('paid',?,1,1,1)`, from);
   f.sql("INSERT INTO account_web_keys(account_id,encrypted_bundle,computers,stored_from,created_at) VALUES(?,'sealed','[]','phone',0)", from);
   f.sql("INSERT INTO account_web_key_revocations(account_id,public_key,revoked_at) VALUES(?,'shared',0),(?,'own',0),(?,'shared',0)", from, from, into);
   f.sql("INSERT INTO ceremonies(id,kind,challenge,account_id,expires_at) VALUES('ceremony','add-passkey','c',?,?)", from, Date.now() + 60_000);
@@ -81,7 +83,8 @@ describe("merging an automatic account", () => {
       { computer_id: "into-computer", account_id: into }, { computer_id: p.first.id, account_id: into },
       { computer_id: p.second.id, account_id: into }]);
     for (const table of ["account_subscriptions", "account_sandbox_subscriptions", "subscription_retention_grants",
-      "subscription_cancellation_feedback", "account_testflight_transactions", "recovery_requests"]) {
+      "subscription_cancellation_feedback", "account_testflight_transactions", "account_app_purchases",
+      "recovery_requests"]) {
       expect(owned(f, table, into), table).toBe(1);
     }
     expect(f.all("SELECT account_id,expires_at FROM account_beta_relay_grants")).toEqual([{ account_id: into, expires_at: 2 }]);

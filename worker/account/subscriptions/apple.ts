@@ -1,11 +1,15 @@
 import { Environment, SignedDataVerifier } from "@apple/app-store-server-library";
-import type { JWSTransactionDecodedPayload } from "@apple/app-store-server-library";
+import type { AppTransaction, JWSTransactionDecodedPayload } from "@apple/app-store-server-library";
 
 export interface AppleReceipts {
   transaction(signedData: string): Promise<JWSTransactionDecodedPayload>;
   /** Purchases Apple signed for the Sandbox: TestFlight and App Review. */
   sandboxTransaction?(signedData: string): Promise<JWSTransactionDecodedPayload>;
   notification(signedData: string): Promise<JWSTransactionDecodedPayload | null>;
+  /** The paid app's StoreKit `AppTransaction`, signed by Apple for the App Store (bundle and app ID checked). */
+  appTransaction?(signedData: string): Promise<AppTransaction>;
+  /** The same for a TestFlight or App Review install. */
+  sandboxAppTransaction?(signedData: string): Promise<AppTransaction>;
   refresh?(originalId: string): Promise<JWSTransactionDecodedPayload[]>;
 }
 
@@ -18,6 +22,8 @@ export function appleReceipts(roots: Buffer[]): AppleReceipts {
   return {
     transaction: data => verifier.verifyAndDecodeTransaction(data),
     sandboxTransaction: data => sandbox.verifyAndDecodeTransaction(data),
+    appTransaction: data => verifier.verifyAndDecodeAppTransaction(data),
+    sandboxAppTransaction: data => sandbox.verifyAndDecodeAppTransaction(data),
     notification: async data => {
       const outer = await verifier.verifyAndDecodeNotification(data);
       const transaction = outer.data?.signedTransactionInfo;

@@ -41,7 +41,7 @@ async function authorizeUpgrade(request: IncomingMessage, socket: Duplex, head: 
   if (!response?.ok) return refuse(socket, response?.status ?? 503);
   const value = await response.json();
   if (typeof value.accountId !== "string" || !Number.isFinite(value.access?.expiresAt)) return refuse(socket, 503);
-  if ((accounts.get(value.accountId) ?? 0) >= 8) return refuse(socket, 429, "account-connections", value.access.source === "subscription" ? "subscriber" : "beta");
+  if ((accounts.get(value.accountId) ?? 0) >= 8) return refuse(socket, 429, "account-connections", value.access.source === "beta" ? "beta" : "subscriber");
   const admission = await options.admitClient?.(request);
   if (admission && !admission.allowed) return refuse(socket, 429, admission.reason, admission.category);
   if (socket.destroyed || (accounts.get(value.accountId) ?? 0) >= 8) {
