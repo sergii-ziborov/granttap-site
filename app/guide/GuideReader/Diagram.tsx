@@ -8,7 +8,7 @@ const diagrams: Record<string, { title: string; caption: string; steps: { title:
     caption: "Схема, а не замер скорости. Нажмите на этап: каждый отвечает на свой вопрос.",
     steps: [
       { title: "Телефон", symbol: "01", text: "Операция сохранена на устройстве. У неё есть собственный ID и исходный чат. Клавиатура может уже закрыться; сеть ещё проверяется.", href: "/guide/message-delivery#route" },
-      { title: "Реле", symbol: "02", text: "Saved on relay: зашифрованный пакет сохранён. Компьютер может быть офлайн. Это ещё не получение агентом.", href: "/guide/message-delivery#receipts" },
+      { title: "Реле", symbol: "02", text: "Waiting for the computer: зашифрованный пакет отправлен. Компьютер может быть офлайн. Это ещё не получение агентом.", href: "/guide/message-delivery#receipts" },
       { title: "Компьютер", symbol: "03", text: "Mac подтвердил получение. Модуль проверяет маршрут и правила; агент может ждать нативного разрешения или освобождения чата.", href: "/guide/message-queue" },
       { title: "Агент", symbol: "04", text: "Есть связанная активность провайдера. Это подтверждает начало работы, но ещё не её успешный итог.", href: "/guide/message-delivery#receipts" },
       { title: "История", symbol: "05", text: "Ответ возвращается через историю. Открытый экран на ПК может обновиться позднее; видимость в UI и приём сообщения — разные события.", href: "/guide/providers" },

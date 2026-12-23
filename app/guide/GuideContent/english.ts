@@ -91,7 +91,7 @@ Create one harmless question in a scratch task. Observe the iPhone first, then r
     summary: "Read relay, computer and agent receipts to decide what to do with a waiting message or incomplete reply.",
     body: `## Open the original receipt
 
-Tap the status of the message you sent. Saved on relay means the encrypted message reached the relay. Received by computer means the computer acknowledged it. Agent activity is later evidence from the native run. Check the chat history for the answer or progress you expect.
+Tap the status of the message you sent. Waiting for the computer means the encrypted message left your phone. Received by computer means the computer acknowledged it. Agent activity is later evidence from the native run. Check the chat history for the answer or progress you expect.
 
 ## Decide based on the last confirmed step
 
