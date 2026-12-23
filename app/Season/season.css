@@ -1,0 +1,19 @@
+.new-year { position: absolute; inset: 0 0 auto; height: 760px; overflow: hidden; pointer-events: none; z-index: 0; }
+.new-year-garland { position: absolute; inset: 0 0 auto; width: 100%; height: 76px; }
+.new-year-garland path { fill: none; stroke: #4c4f47; stroke-width: 1.6; }
+.new-year-garland rect { fill: #4c4f47; }
+.new-year-garland .bulb { color: #ffb45c; animation: new-year-glow 3.5s ease-in-out infinite; }
+.new-year-garland .coral { color: #ff6b3d; }
+.new-year-garland .cream { color: #ffe3b0; }
+.new-year-garland .mint { color: #7fd6a4; }
+.new-year-garland ellipse { fill: currentColor; }
+.new-year-garland .halo { fill: currentColor; opacity: .2; }
+.new-year-snow i { position: absolute; top: -8px; border-radius: 50%; background: #dfe6ea; opacity: 0;
+  animation: new-year-fall 18s linear infinite; }
+.new-year-greeting { margin: 0 0 14px; color: var(--orange); font-weight: 700; font-size: 1.05rem; }
+.new-year + .site-header { margin-top: 48px; }
+@keyframes new-year-glow { 50% { opacity: .42; } }
+@keyframes new-year-fall { 8% { opacity: .55; } 80% { opacity: .35; } to { transform: translate(24px, 760px); opacity: 0; } }
+@media (max-width: 700px) { .new-year-garland { height: 62px; } .new-year-snow i:nth-child(2n) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .new-year-garland .bulb { animation: none; } .new-year-snow { display: none; } }
+.home-page { position: relative; display: flow-root; }
