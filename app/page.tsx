@@ -14,7 +14,7 @@ export default async function Home(props: PublicPageProps = {}) {
       logo: `${siteOrigin}/brand/apple-touch-icon.png`, founder: { "@type": "Person", name: "Serhii Ziborov" } },
     { "@type": "WebSite", "@id": `${siteOrigin}/#website`, name: "GrantTap", url: siteOrigin,
       inLanguage: ["en", "ru"], publisher: { "@id": `${siteOrigin}/#organization` } },
-    { "@type": "SoftwareApplication", name: "GrantTap", url: siteOrigin,
+    { "@type": "SoftwareApplication", name: "GrantTap", alternateName: ["GrantTap: Coding Agents Remote", "GrantTap: пульт для AI-агентов"], url: siteOrigin,
       operatingSystem: "iOS 15.0 or later, iPadOS 15.0 or later, watchOS", applicationCategory: "DeveloperApplication",
       description: copy[locale].hero, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       softwareVersion: releaseAvailability.ios.version,

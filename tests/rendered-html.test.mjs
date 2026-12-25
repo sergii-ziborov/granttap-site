@@ -27,8 +27,8 @@ test("server-renders one Personal product", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /Claude Code and Codex/);
-  assert.match(html, /Within reach on iPhone/);
+  assert.match(html, /remote control for AI coding agents/);
+  assert.match(html, /On your iPhone/);
   assert.match(html, /Claude Code · Codex · Cursor · Grok Build/);
   assert.match(html, />Cursor<\/strong>/);
   assert.match(html, />Grok Build<\/strong>/);
@@ -48,7 +48,7 @@ test("server-renders one Personal product", async () => {
   assert.match(html, /Native E2EE/);
   assert.match(html, /Get GrantTap on the App Store\./);
   assert.match(html, /href="https:\/\/apps\.apple\.com\/app\/id6809739366"[^>]*>Download on the App Store</);
-  assert.match(html, /Now on the App Store for iPhone and iPad/);
+  assert.match(html, /Claude Code · Codex · Cursor and more/);
   assert.match(html, /What’s new in GrantTap\u00a01\.0\.12/);
   assert.match(html, /On the App Store · December 2, 2026/);
   assert.match(html, /GrantTap MCP 0\.8\.247/);
@@ -57,13 +57,13 @@ test("server-renders one Personal product", async () => {
   assert.match(html, /Mac: GrantTap 1\.0\.10 is now on the Mac App Store, released on December 2, 2026, with Mac Local as a one-time purchase in the app\./);
   assert.match(html, /GrantTap on Mac · On the Mac App Store/);
   assert.doesNotMatch(html, /GrantTap is available by TestFlight invitation|GrantTap for Mac is available by TestFlight invitation/);
-  assert.match(html, /Within reach on iPhone/);
+  assert.match(html, /On your iPhone/);
   assert.match(html, /Managed access from/);
   assert.doesNotMatch(html, /Planned managed access|iPhone and iPad (?:is in|was submitted to) App Review/);
   assert.doesNotMatch(html, /we are addressing review feedback/);
   assert.match(html, /iphone-command-center\.png/);
   assert.match(html, /apple-watch-approval\.png/);
-  assert.match(html, /content="Free on the App Store for iPhone and iPad/i);
+  assert.match(html, /content="Control Claude Code, Codex, Cursor and other coding agents/i);
   assert.doesNotMatch(html, /Enterprise|GrantTap Web|Open account|browser workspace|organization policy|scheduler|Copilot/i);
   assert.doesNotMatch(html, /href="\/enterprise/);
   assert.match(html, /<a class="nav-account" href="\/account">Sign in<\/a>/);
@@ -73,16 +73,16 @@ test("server-renders one Personal product", async () => {
 
 test("Russian homepage is complete in server HTML with matching SEO metadata", async () => {
   const html = await (await render("https://granttap.com/?lang=ru")).text();
-  assert.match(html, /<main lang="ru">/);
-  assert.match(html, /Под рукой на iPhone/);
-  assert.match(html, /Уже в App Store для iPhone и iPad/);
+  assert.match(html, /<main lang="ru"/);
+  assert.match(html, /На вашем iPhone/);
+  assert.match(html, /Claude Code · Codex · Cursor и другие/);
   assert.match(html, /Что нового в GrantTap\u00a01\.0\.12/);
   assert.match(html, /В App Store · 2 декабря 2026/);
   assert.doesNotMatch(html, /Версия 1\.0\.10 на проверке App Review/);
   assert.match(html, /Mac: GrantTap 1\.0\.10 теперь в Mac App Store/);
   assert.doesNotMatch(html, /Mac: GrantTap 1\.0\.[0-9] на проверке App Review/);
   assert.doesNotMatch(html, /GrantTap доступен по приглашению в TestFlight/);
-  assert.match(html, /<title>GrantTap: Claude Code и Codex с iPhone, iPad и Mac.*?<\/title>/);
+  assert.match(html, /<title>GrantTap: пульт для AI-агентов на iPhone, iPad и Mac.*?<\/title>/);
   assert.match(html, /href="https:\/\/granttap\.com\/\?lang=ru"/);
 });
 

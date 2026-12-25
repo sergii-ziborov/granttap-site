@@ -5,9 +5,9 @@ const iosVersion = releaseAvailability.ios.version;
 export const copy = {
   en: {
     cta: "Free on the App Store",
-    eyebrow: "Now on the App Store for iPhone and iPad",
-    heroTitle: "Claude Code. Codex.",
-    heroAccent: "Within reach on iPhone.",
+    eyebrow: "Claude Code · Codex · Cursor and more",
+    heroTitle: "Remote control for your coding agents.",
+    heroAccent: "On your iPhone.",
     hero: "Your coding agents keep working on your computers. GrantTap brings their questions, approvals and progress to your iPhone and iPad, with quick decisions on Apple Watch. Answer, allow or deny, and send the next message from anywhere.",
     heroRelease: `Version ${iosVersion} · Free download`,
     heroReleaseLink: "What’s new",
@@ -120,9 +120,9 @@ export const copy = {
   },
   ru: {
     cta: "Бесплатно в App Store",
-    eyebrow: "Уже в App Store для iPhone и iPad",
-    heroTitle: "Claude Code. Codex.",
-    heroAccent: "Под рукой на iPhone.",
+    eyebrow: "Claude Code · Codex · Cursor и другие",
+    heroTitle: "Пульт для ваших AI-агентов.",
+    heroAccent: "На вашем iPhone.",
     hero: "Ваши coding-агенты работают на ваших компьютерах. GrantTap приносит их вопросы, запросы на подтверждение и ход работы на iPhone и iPad, а быстрые решения — на Apple Watch. Отвечайте, разрешайте или запрещайте и отправляйте следующее сообщение откуда угодно.",
     heroRelease: `Версия ${iosVersion} · Бесплатно`,
     heroReleaseLink: "Что нового",

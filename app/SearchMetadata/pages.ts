@@ -5,8 +5,8 @@ import { iphoneCopy } from "../iphone/copy";
 type PageCopy = { title: LocalizedText; description: LocalizedText; updated: string };
 export const publicPageCopy: Record<string, PageCopy> = {
   "/": {
-    title: { en: "GrantTap: Claude Code and Codex on iPhone, iPad & Mac", ru: "GrantTap: Claude Code и Codex с iPhone, iPad и Mac" },
-    description: { en: "Free on the App Store for iPhone and iPad. Follow Claude Code, Codex, Cursor, Grok Build and Google Antigravity on your computers with an end-to-end encrypted connection.", ru: "Бесплатно в App Store для iPhone и iPad. Следите за Claude Code, Codex, Cursor, Grok Build и Google Antigravity на своих компьютерах со сквозным шифрованием." }, updated: "2026-11-18",
+    title: { en: "GrantTap: remote control for AI coding agents", ru: "GrantTap: пульт для AI-агентов на iPhone, iPad и Mac" },
+    description: { en: "Control Claude Code, Codex, Cursor and other coding agents on your computers from iPhone, iPad and Apple Watch. End-to-end encrypted. Free on the App Store.", ru: "Управляйте Claude Code, Codex, Cursor и другими coding-агентами на своих компьютерах с iPhone, iPad и Apple Watch. Сквозное шифрование. Бесплатно в App Store." }, updated: "2026-12-26",
   },
   "/iphone": { title: { en: iphoneCopy.en.seoTitle, ru: iphoneCopy.ru.seoTitle },
     description: { en: iphoneCopy.en.description, ru: iphoneCopy.ru.description }, updated: "2026-11-18" },

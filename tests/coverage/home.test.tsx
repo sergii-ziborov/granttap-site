@@ -7,7 +7,7 @@ test("renders the Personal product journey and locale control", async () => {
   const user = userEvent.setup();
   render(await Home({ searchParams: Promise.resolve({}) }));
 
-  expect(screen.getByRole("heading", { name: /Claude Code.*Codex.*Within reach/i })).toBeTruthy();
+  expect(screen.getByRole("heading", { name: /Remote control for your coding agents.*On your iPhone/i })).toBeTruthy();
   const providers = screen.getByRole("region", { name: "Supported providers" });
   expect(within(providers).getByRole("link", { name: "Claude Code" })).toBeTruthy();
   expect(within(providers).getByRole("link", { name: "Codex" })).toBeTruthy();
@@ -54,7 +54,7 @@ test("renders the Personal product journey and locale control", async () => {
 
 test("the home page says GrantTap 1.0.12 and its previous release are on the App Store", async () => {
   render(await Home({ searchParams: Promise.resolve({}) }));
-  expect(screen.getByText("Now on the App Store for iPhone and iPad")).toBeTruthy();
+  expect(screen.getByText("Claude Code · Codex · Cursor and more")).toBeTruthy();
   expect(screen.getByText(/Version 1\.0\.12 · Free download/)).toBeTruthy();
   expect(screen.getByRole("link", { name: "What’s new ↓" }).getAttribute("href")).toBe("#whats-new");
   const news = screen.getByRole("region", { name: "What’s new in GrantTap\u00a01.0.12" });
@@ -78,7 +78,7 @@ test("a Russian journal link opens the product and returns to the Russian journa
   window.localStorage.clear();
   window.history.replaceState(null, "", "/?lang=ru");
   const view = render(await Home({ searchParams: Promise.resolve({ lang: "ru" }) }));
-  expect(await screen.findByRole("heading", { name: /Claude Code.*Codex/i })).toBeTruthy();
+  expect(await screen.findByRole("heading", { name: /Пульт для ваших AI-агентов/i })).toBeTruthy();
   expect(within(screen.getByRole("navigation", { name: "Основная навигация" })).getByRole("link", { name: "Блог" }).getAttribute("href")).toBe("/blog?lang=ru");
   view.unmount();
   window.history.replaceState(null, "", "/");

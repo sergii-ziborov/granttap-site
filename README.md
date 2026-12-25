@@ -1,6 +1,6 @@
 # GrantTap
 
-> **All your coding agents. One live control center.**
+> **Remote control for your AI coding agents.**
 
 GrantTap brings local coding work into one clear view across Mac, iPhone, iPad,
 and Apple Watch. See what needs your attention, decide from the right device,
