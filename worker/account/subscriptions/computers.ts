@@ -41,5 +41,5 @@ export async function routeManagedComputers(request: Request, ledger: ManagedSub
   try { await reconcileSubscription(ledger, receipts, account); }
   catch { return json(503, { error: "Apple subscription confirmation is temporarily unavailable." }); }
   return await ledger.admit(account, computerId, true) ? json(200, { enabled: true })
-    : json(403, { error: "No active managed access or the computer limit has been reached." });
+    : json(403, { error: "This account has no App Store purchase or grant for the relay yet." });
 }

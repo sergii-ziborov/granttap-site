@@ -17,6 +17,7 @@ export async function purgeAutomaticAccounts(db: D1Database, now = Date.now(), l
     SELECT a.account_id FROM account_automatic a WHERE a.created_at<=? AND ${automaticAccountSql("a.account_id")}
       AND NOT EXISTS(SELECT 1 FROM account_subscriptions WHERE account_id=a.account_id)
       AND NOT EXISTS(SELECT 1 FROM account_sandbox_subscriptions WHERE account_id=a.account_id)
+      AND NOT EXISTS(SELECT 1 FROM account_app_purchases WHERE account_id=a.account_id)
       AND NOT EXISTS(SELECT 1 FROM account_beta_relay_grants WHERE account_id=a.account_id
         AND revoked_at IS NULL AND expires_at>?)
       AND NOT EXISTS(SELECT 1 FROM account_login_tokens WHERE account_id=a.account_id

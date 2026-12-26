@@ -53,13 +53,14 @@ describe("managed subscription admission", () => {
   });
 
   it.each([["solo", 2], ["", 5], ["studio", 15]] as const)(
-    "enforces the %s tier atomically and reconnects stable computers", async (tier, limit) => {
+    "no longer limits the %s plan to %d computers and reconnects stable computers", async (tier, limit) => {
       const { service, transaction } = setup();
       const product = `com.ziborov.granttap.personal${tier ? `.${tier}` : ""}.monthly`;
       expect(await service.acceptVerified(account, transaction(product))).toBe(true);
+      expect((await service.entitlement(account))?.limit).toBe(limit);
       const seats = await Promise.all(Array.from({ length: limit + 4 }, (_, id) =>
         service.admit(account, computer(id))));
-      expect(seats.filter(Boolean)).toHaveLength(limit);
+      expect(seats.filter(Boolean)).toHaveLength(limit + 4);
       expect(await service.admit(account, computer(0))).not.toBeNull();
       expect(await service.admit(other, computer(0))).toBeNull();
     });
@@ -74,12 +75,12 @@ describe("managed subscription admission", () => {
     expect(await service.admit(account, computer(1))).toBeNull();
   });
 
-  it("applies upgrades and downgrades without deleting computer identity or history", async () => {
+  it("keeps every computer through a downgrade, an upgrade and history, and stops at expiry", async () => {
     const { db, service, transaction, advance } = setup();
     await service.acceptVerified(account, transaction("com.ziborov.granttap.personal.monthly"));
     for (let id = 0; id < 5; id++) await service.admit(account, computer(id));
     await service.acceptVerified(account, transaction(undefined, { signedDate: 1_100, purchaseDate: 200 }));
-    expect(await service.admit(account, computer(2))).toBeNull();
+    expect(await service.admit(account, computer(2))).not.toBeNull();
     expect(await service.admit(account, computer(0))).not.toBeNull();
     expect(db.sqlite.prepare("SELECT COUNT(*) AS count FROM managed_computers").get()?.count).toBe(5);
     await service.acceptVerified(account, transaction("com.ziborov.granttap.personal.studio.monthly", { signedDate: 1_200 }));

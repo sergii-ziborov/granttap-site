@@ -12,8 +12,8 @@ describe("removing unused automatic accounts", () => {
     const sql = (text: string, ...values: unknown[]) => f.sqlite.sqlite.prepare(text).run(...values as []);
     const old = Date.now() - 31 * DAY;
     const accounts: Record<string, string> = {};
-    for (const name of ["idle", "young", "passkey", "password", "receipt", "sandbox", "session", "seen", "revoked",
-      "tester", "token", "ended-tester", "ended-token"]) {
+    for (const name of ["idle", "young", "passkey", "password", "receipt", "sandbox", "purchase", "session", "seen",
+      "revoked", "tester", "token", "ended-tester", "ended-token"]) {
       const created = await f.computer(name, `198.51.100.${Object.keys(accounts).length + 1}`);
       accounts[name] = created.accountId;
       if (name !== "young") {
@@ -27,6 +27,8 @@ describe("removing unused automatic accounts", () => {
       sql(`INSERT INTO ${table}(original_id,account_id,transaction_id,product_id,seat_limit,purchase_date,signed_date,expires_at)
         VALUES(?,?,'t','p',2,0,0,0)`, name, accounts[name]);
     }
+    sql(`INSERT INTO account_app_purchases(app_transaction_id,account_id,original_purchase_date,receipt_created_at,
+      recorded_at) VALUES('paid',?,1,1,1)`, accounts.purchase);
     sql("INSERT INTO sessions(token_hash,account_id,expires_at) VALUES(?,?,?)",
       createHash("sha256").update("live").digest("hex"), accounts.session, Date.now() + DAY);
     sql("INSERT INTO sessions(token_hash,account_id,expires_at) VALUES(?,?,?)",
@@ -51,7 +53,8 @@ describe("removing unused automatic accounts", () => {
     expect(await purgeAutomaticAccounts(f.db)).toBe(0);
     const left = new Set(f.sqlite.sqlite.prepare("SELECT id FROM accounts").all().map(row => row.id));
     for (const name of ["idle", "revoked", "ended-tester", "ended-token"]) expect(left.has(accounts[name]), name).toBe(false);
-    for (const name of ["young", "passkey", "password", "receipt", "sandbox", "session", "seen", "tester", "token"]) {
+    for (const name of ["young", "passkey", "password", "receipt", "sandbox", "purchase", "session", "seen", "tester",
+      "token"]) {
       expect(left.has(accounts[name]), name).toBe(true);
     }
     expect(left.has("legacy")).toBe(true);
